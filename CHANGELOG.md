@@ -9,6 +9,10 @@ Versioning once 1.0 is out.
 
 - Fixed: raw bakes no longer put a PHP line newer than 8.5 in the required test matrix; newer supported lines go to Preflight php-test's `php_advisory_version` (allowed to fail).
 
+### Security
+
+- Security: symfony/http-client 7.4.25 in the lock (CVE-2026-133750, CVE-2026-133757, CVE-2026-133758, CVE-2026-134792). Lock only; no code change.
+
 ### Changed
 
 - Changed: Sourdough's own CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the smoke bakes) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.

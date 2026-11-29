@@ -16,6 +16,10 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 - Fixed: raw bakes no longer put a PHP line newer than 8.5 in the required test matrix; newer supported lines go to Preflight php-test's `php_advisory_version` (allowed to fail).
 
+### Security [#](https://sourdough.apps.wayne.edu/docs/changelog.html#security)
+
+- Security: symfony/http-client 7.4.25 in the lock (CVE-2026-133750, CVE-2026-133757, CVE-2026-133758, CVE-2026-134792). Lock only; no code change.
+
 ### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
 - Changed: Sourdough's own CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the smoke bakes) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
@@ -356,7 +360,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Fixed: the Playbook wiring no longer drops a template's own composer config keys.
 - Fixed: the raw template ships `stubs/wayne-ui.php`, a static-analysis stub for the run-time WayneUI functions (`wsu_shell_start`, `wsu_shell_end`) that `phpstan.neon` scans through `scanFiles`, so `composer ci` in a freshly baked raw app no longer fails with function-not-found errors for functions that arrive only with the fetched `public/wayne-ui.php`.
 
-### Security [#](https://sourdough.apps.wayne.edu/docs/changelog.html#security)
+### Security [#](https://sourdough.apps.wayne.edu/docs/changelog.html#security-1)
 
 - Security: the front-page deploy layer moves to Symfony 7.4.23 (symfony/http-foundation and symfony/yaml advisories, including CVE-2026-118514).
 
