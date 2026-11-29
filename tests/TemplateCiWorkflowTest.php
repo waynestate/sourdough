@@ -91,6 +91,6 @@ final class TemplateCiWorkflowTest extends TestCase
         preg_match('/^workflow:\n(?:(?:[ ].*\n|\n)*?)(?=^[A-Za-z0-9_-]+:)/m', $ci, $m);
         self::assertNotEmpty($m[0] ?? '', 'the pipeline has a workflow block');
 
-        return $m[0];
+        return $m[0] ?? '';
     }
 }
