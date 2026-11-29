@@ -26,7 +26,7 @@ sourdough --version
 Expected for the current release:
 
 ```
-Sourdough 1.0.0
+Sourdough 1.1.0
 ```
 
 Then read the section for the version you are moving to.

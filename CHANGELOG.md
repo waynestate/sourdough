@@ -5,6 +5,8 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.1.0 (2026-11-29)
+
 ### Fixed
 
 - Fixed: raw bakes no longer put a PHP line newer than 8.5 in the required test matrix; newer supported lines go to Preflight php-test's `php_advisory_version` (allowed to fail).
