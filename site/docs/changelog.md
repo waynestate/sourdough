@@ -12,6 +12,8 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+## 1.1.0 (2026-11-29) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-1-0-2026-11-29)
+
 ### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
 
 - Fixed: raw bakes no longer put a PHP line newer than 8.5 in the required test matrix; newer supported lines go to Preflight php-test's `php_advisory_version` (allowed to fail).
