@@ -59,12 +59,25 @@ include:
 # the proxy they come straight from Docker Hub. To force Docker Hub (a group
 # with the proxy turned off), set IMAGE_PREFIX to docker.io in Settings >
 # CI/CD > Variables. Composer downloads are cached under a fixed key.
+# Branch pipelines only (D-177): an open merge request no longer runs a second
+# pipeline for the same commit; GitLab's "Pipelines must succeed" check reads
+# the branch pipeline. A newer push cancels the older pipeline's jobs, except
+# .deploy, which stays interruptible: false. Every job still runs on every
+# push: the stack's own fast and full split (D-176) needs a nightly schedule a
+# new app may never create, so apps keep the whole proofing bench.
 workflow:
+  auto_cancel:
+    on_new_commit: interruptible
   rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
     - if: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
       variables:
         IMAGE_PREFIX: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
     - when: always
+
+default:
+  interruptible: true
 
 variables:
   IMAGE_PREFIX: docker.io

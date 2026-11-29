@@ -70,7 +70,9 @@ final class TemplateCiGatesTest extends TestCase
     /**
      * A pipeline schedule is the generated app's nightly run: the workflow
      * ends in `when: always`, so a schedule reruns the whole pipeline, the
-     * PHP 8.3, 8.4 and 8.5 test matrix included (BEST_PRACTICES 4.13).
+     * PHP 8.3, 8.4 and 8.5 test matrix included (BEST_PRACTICES 4.13). Since
+     * D-177 the workflow skips the merge request pipeline too, and nothing
+     * else.
      */
     #[DataProvider('pipelines')]
     public function testScheduledPipelinesRunTheTestMatrix(string $file): void
@@ -84,10 +86,19 @@ final class TemplateCiGatesTest extends TestCase
         self::assertStringContainsString('/preflight/php-test@', $ci, $message . ': the pipeline includes Preflight\'s php-test component');
 
         // The workflow block reads from `workflow:` to the next top-level
-        // key; it must never skip a pipeline, and its last rule runs every
-        // pipeline, scheduled ones included.
+        // key; it must skip no pipeline but the merge request one, and its
+        // last rule runs every pipeline, scheduled ones included.
         $workflow = self::workflowBlock($ci);
-        self::assertStringNotContainsString('when: never', $workflow, $message . ': the workflow block must not skip any pipeline');
+        $withoutMergeRequests = str_replace(
+            "    - if: \$CI_PIPELINE_SOURCE == \"merge_request_event\"\n      when: never\n",
+            '',
+            $workflow,
+        );
+        self::assertStringNotContainsString(
+            'when: never',
+            $withoutMergeRequests,
+            $message . ': the workflow block must not skip any pipeline but the merge request one (D-177)',
+        );
         self::assertMatchesRegularExpression(
             '/-\s+when:\s*always\s*$/',
             $workflow,

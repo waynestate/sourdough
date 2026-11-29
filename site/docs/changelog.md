@@ -22,6 +22,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
+- Changed: every shape's pipeline runs branch pipelines only (no duplicate merge request pipeline) and auto-cancels superseded pipelines (`default: interruptible: true`; `.deploy` stays uninterruptible). Every job still runs on every push (D-177).
 - Changed: Sourdough's own CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the smoke bakes) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
 - Changed: the five templates pin Preflight 0.13.0 (axe-core 4.14.1). They keep the app pipeline shape: a schedule stays the app's full nightly run, since D-176's fast and full tiers are for the stack's own repos.
 

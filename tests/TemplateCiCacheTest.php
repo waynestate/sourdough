@@ -40,9 +40,11 @@ final class TemplateCiCacheTest extends TestCase
         $ci = self::read($file);
 
         self::assertMatchesRegularExpression('/^variables:\n(?:  .*\n)*  IMAGE_PREFIX: docker\.io\n/m', $ci);
+        // The cache-proxy prefix rule stays in the workflow block (D-177 added the branch-only rule around it).
+        self::assertStringContainsString("workflow:\n", $ci);
         self::assertStringContainsString(
-            "workflow:\n  rules:\n    - if: \$CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX\n      variables:\n"
-            . "        IMAGE_PREFIX: \$CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX\n    - when: always\n",
+            "    - if: \$CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX\n      variables:\n"
+            . "        IMAGE_PREFIX: \$CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX\n",
             $ci,
         );
     }
