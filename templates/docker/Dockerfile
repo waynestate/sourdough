@@ -12,7 +12,7 @@
 
 FROM composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 AS composer-bin
 
-FROM php:8.5-cli-trixie@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554 AS dev
+FROM php:8.5-cli-trixie@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618 AS dev
 # The dev container runs as root on purpose: it is local only, and Docker Desktop
 # bind mounts show files as root-owned, so a non-root user cannot write .env,
 # storage or bootstrap/cache.
