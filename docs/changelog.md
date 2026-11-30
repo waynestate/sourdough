@@ -12,6 +12,10 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+### Changed
+
+- Changed: Preflight 0.13.1 (commit 332e965) in Sourdough's own pipeline, the five templates and the GitHub workflow (was 0.13.0): the a11y image moves to Playwright v1.65.1-noble, and the local a11y scripts and checker packages follow with @axe-core/playwright 4.14.1 and Playwright 1.65.1 (axe-core stays 4.14.1, the vendored check.mjs is unchanged).
+
 ## 1.1.0 (2026-11-29)
 
 ### Fixed
