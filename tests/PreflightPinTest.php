@@ -20,9 +20,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class PreflightPinTest extends TestCase
 {
-    private const TAG = '0.13.0';
+    private const TAG = '0.13.1';
 
-    private const SHA = '80ff4e366d6d7af1b95c29c7d4303b4cb90a863c';
+    private const SHA = '332e96555524504c84867f3cfec3e3ca5d8ba652';
 
     /** Preflight 0.3.0's components that pull from Docker Hub and take image_prefix. */
     private const DOCKER_HUB_COMPONENTS = [
