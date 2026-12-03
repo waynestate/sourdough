@@ -53,6 +53,14 @@ Generated apps clone Playbook as a plain `git` Composer repository with the deve
 
 **How to verify:** `composer install` on a machine with only your git sign-in.
 
+The raw shapes' `composer serve` also sets `SESAME_FAKE_ALLOWED=true`, so a fresh bake signs in with SESAME's fake driver instead of crashing with `FakeDriverInProduction`; the raw `.env.example` lists the switch for Docker and Parity runs, which read the file.
+
+**What changes for an app baked with an older version:**
+
+- `composer.json` (the raw and raw-vue shapes only): the `serve` script gains `"@putenv SESAME_FAKE_ALLOWED=true"`, right after `"@putenv APP_ENV=local"`. Without it, `composer serve` still crashes with `FakeDriverInProduction`, because the raw app has no dotenv loader and the fake driver refuses to boot without the switch.
+
+**Steps:** in each raw app, add the line to the `serve` script in `composer.json`, then `composer serve` and open http://localhost:8000.
+
 ## 1.0.0 (2026-11-24)
 
 The first stable release. From here the project follows Semantic Versioning: a breaking change to a bake, a command or a file's contract waits for 2.0. The commands, the shapes and the `.sourdough.json` file are the same as in 0.6.1 apart from what the changelog lists under 1.0.0 (the raw PHP shape requires PROCTOR `^0.18` and ADVISOR `^0.4`, and Playwright is pinned to 1.65.0).
