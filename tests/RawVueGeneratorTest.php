@@ -51,6 +51,10 @@ final class RawVueGeneratorTest extends TestCase
         self::assertFileExists($target . '/scripts/release.sh');
         self::assertStringContainsString('/api/me', (string) file_get_contents($target . '/public/index.php'));
 
+        // The raw template's example environment lands too, fake driver
+        // switch included.
+        self::assertStringContainsString("\nSESAME_FAKE_ALLOWED=true\n", (string) file_get_contents($target . '/.env.example'));
+
         // No placeholder survives.
         foreach ($this->allFiles($target) as $file) {
             self::assertStringNotContainsString('{{app_name}}', (string) file_get_contents($file), $file);
@@ -78,6 +82,29 @@ final class RawVueGeneratorTest extends TestCase
         self::assertStringContainsString('http_response_code(401)', $index);
         self::assertStringContainsString("<meta property=\"csp-nonce\" nonce=\"<?= \$nonce ?>\">", $index);
         self::assertStringContainsString('data-app-name="My Cool App"', $index);
+    }
+
+    /**
+     * The overlay ships no composer.json and no README of its own, so the
+     * raw template's serve story lands as-is: the script sets both switches
+     * the fake driver needs, and the README says a plain php -S needs both
+     * set by hand.
+     */
+    public function testKeepsTheRawServeStory(): void
+    {
+        $target = $this->generate();
+        $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertSame([
+            'Composer\\Config::disableProcessTimeout',
+            '@putenv APP_ENV=local',
+            '@putenv SESAME_FAKE_ALLOWED=true',
+            '@php -S localhost:8000 -t public',
+        ], $composer['scripts']['serve']);
+
+        $readme = (string) file_get_contents($target . '/README.md');
+        self::assertStringContainsString('sets `APP_ENV=local` and `SESAME_FAKE_ALLOWED=true`', $readme);
+        self::assertStringContainsString('needs both set by hand', $readme);
     }
 
     public function testWiresWayneUiFromThePinnedVuePackageAndTheLayeredDist(): void

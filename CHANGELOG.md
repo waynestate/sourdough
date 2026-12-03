@@ -8,6 +8,10 @@ Versioning once 1.0 is out.
 ### Changed
 
 - Changed: generated apps list Playbook as a `git` Composer repository instead of `vcs`, so Composer clones it with the developer's own git sign-in and no personal access token is needed; the `gitlab-domains` config entry is no longer generated; `sourdough new`'s access check probes with `git ls-remote` first and falls back to a Composer token (which needs the `read_api` and `read_repository` scopes); every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH` (`gitlab-ci-token` and the job token) instead of the GitLab API token form. Apps made by older versions change one line in composer.json (see Upgrading).
+
+### Fixed
+
+- Fixed: the raw shapes' `composer serve` now also sets `SESAME_FAKE_ALLOWED=true`, so a fresh raw app no longer crashes with `FakeDriverInProduction`; `.env.example` lists it for Docker and Parity runs. Apps already baked: add `"@putenv SESAME_FAKE_ALLOWED=true"` to the `serve` script (see Upgrading).
 - Changed: Preflight 0.13.1 (commit 332e965) in Sourdough's own pipeline, the five templates and the GitHub workflow (was 0.13.0): the a11y image moves to Playwright v1.65.1-noble, and the local a11y scripts and checker packages follow with @axe-core/playwright 4.14.1 and Playwright 1.65.1 (axe-core stays 4.14.1, the vendored check.mjs is unchanged).
 
 ## 1.1.0 (2026-11-29)

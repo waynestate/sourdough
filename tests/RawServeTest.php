@@ -32,15 +32,30 @@ final class RawServeTest extends TestCase
     {
         $template = json_decode((string) file_get_contents(__DIR__ . '/../templates/raw/composer.json'), true, 512, JSON_THROW_ON_ERROR);
 
+        // The fake driver needs both switches: APP_ENV=local picks it,
+        // SESAME_FAKE_ALLOWED=true lets it boot. The raw app has no dotenv
+        // loader, so the script sets both itself.
         self::assertSame([
             'Composer\\Config::disableProcessTimeout',
             '@putenv APP_ENV=local',
+            '@putenv SESAME_FAKE_ALLOWED=true',
             '@php -S localhost:8000 -t public',
         ], $template['scripts']['serve']);
         self::assertSame(
-            'Start the local dev server on http://localhost:8000 with APP_ENV=local, so SESAME uses its fake driver.',
+            'Start the local dev server on http://localhost:8000 with APP_ENV=local and SESAME_FAKE_ALLOWED=true, so SESAME uses its fake driver.',
             $template['scripts-descriptions']['serve'],
         );
+
+        // The example environment carries the switch for the runs that read
+        // the file (Docker and Parity); composer serve sets it itself.
+        $env = (string) file_get_contents(__DIR__ . '/../templates/raw/.env.example');
+        self::assertStringContainsString("\nSESAME_FAKE_ALLOWED=true\n", $env);
+
+        // The README says the script sets both, and a plain php -S needs
+        // both set by hand.
+        $readme = (string) file_get_contents(__DIR__ . '/../templates/raw/README.md');
+        self::assertStringContainsString('sets `APP_ENV=local` and `SESAME_FAKE_ALLOWED=true`', $readme);
+        self::assertStringContainsString('needs both set by hand', $readme);
     }
 
     public function testBakedAppKeepsTheServeScriptAfterTest(): void
@@ -54,10 +69,11 @@ final class RawServeTest extends TestCase
         self::assertSame([
             'Composer\\Config::disableProcessTimeout',
             '@putenv APP_ENV=local',
+            '@putenv SESAME_FAKE_ALLOWED=true',
             '@php -S localhost:8000 -t public',
         ], $composer['scripts']['serve']);
         self::assertSame(
-            'Start the local dev server on http://localhost:8000 with APP_ENV=local, so SESAME uses its fake driver.',
+            'Start the local dev server on http://localhost:8000 with APP_ENV=local and SESAME_FAKE_ALLOWED=true, so SESAME uses its fake driver.',
             $composer['scripts-descriptions']['serve'],
         );
     }

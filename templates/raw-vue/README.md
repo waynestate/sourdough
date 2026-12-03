@@ -36,10 +36,11 @@ The app ships with a `package-lock.json`, and CI and the release script install 
 dependency with `npm install`, then commit `package.json` and `package-lock.json` together: `npm ci` stops when they
 disagree.
 
-`composer serve` sets `APP_ENV=local` for you, so the app signs in with
-SESAME's fake driver; a plain `php -S localhost:8000 -t public` would boot
-as production instead, because the front controller defaults `APP_ENV` to
-production when it is unset.
+`composer serve` sets `APP_ENV=local` and `SESAME_FAKE_ALLOWED=true` for
+you, so the app signs in with SESAME's fake driver. A plain
+`php -S localhost:8000 -t public` needs both set by hand: the front
+controller defaults `APP_ENV` to production when it is unset, and the
+fake driver refuses to boot without `SESAME_FAKE_ALLOWED=true`.
 
 ### Run it like Citadel
 
