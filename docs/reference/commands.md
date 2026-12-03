@@ -61,9 +61,9 @@ Other refusals, all exit `1`: invalid flags, a non-empty target, a model that gi
 
 ### Playbook access check
 
-By default the generated app requires `waynestate/playbook` (WSU's private shared-values package on git.wayne.edu): the VCS repository, the package in `require`, `config.gitlab-domains` so Composer sends your token to git.wayne.edu, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access.
+By default the generated app requires `waynestate/playbook` (WSU's private shared-values package on git.wayne.edu): a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the package in `require`, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access.
 
-Before writing anything, `sourdough new` checks that this machine can read the package (a Composer credential, then a direct git probe):
+Before writing anything, `sourdough new` checks that this machine can read the package (a direct git probe first, then a Composer token as the fallback):
 
 | Situation | Behavior |
 |---|---|

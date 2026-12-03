@@ -9,16 +9,17 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Every app shape's pipeline can install the private Playbook package:
- * the top-level COMPOSER_AUTH variable tells Composer to sign in to
- * git.wayne.edu with the job's own CI token, sent as GitLab's JOB-TOKEN
- * header (D-169). No stored secret: the token is the job's, it dies with
- * the pipeline, and the project must sit in a group Playbook's job-token
- * allowlist admits (enterprise-apps is). A shape that loses the variable
- * fails here, before its composer install is turned away at the door.
+ * the top-level COMPOSER_AUTH variable makes the job's own CI token the
+ * password of an http-basic login for git.wayne.edu, so Composer's git
+ * clone of the private Playbook package signs in with it (D-169). No
+ * stored secret: the token is the job's, it dies with the pipeline, and
+ * the project must sit in a group Playbook's job-token allowlist admits
+ * (enterprise-apps is). A shape that loses the variable fails here,
+ * before its composer install is turned away at the door.
  */
 final class TemplateCiPlaybookAuthTest extends TestCase
 {
-    private const COMPOSER_AUTH_LINE = "  COMPOSER_AUTH: '{\"gitlab-token\":{\"git.wayne.edu\":{\"username\":\"gitlab-ci-token\",\"token\":\"\$CI_JOB_TOKEN\"}}}'";
+    private const COMPOSER_AUTH_LINE = "  COMPOSER_AUTH: '{\"http-basic\":{\"git.wayne.edu\":{\"username\":\"gitlab-ci-token\",\"password\":\"\$CI_JOB_TOKEN\"}}}'";
 
     /** @return iterable<string, array{string}> */
     public static function pipelines(): iterable

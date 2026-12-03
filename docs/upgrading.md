@@ -31,6 +31,28 @@ Sourdough 1.1.0
 
 Then read the section for the version you are moving to.
 
+## Unreleased
+
+Generated apps clone Playbook as a plain `git` Composer repository with the developer's own git sign-in, and no personal access token step: the generator writes the repository as `type: git` and drops `config.gitlab-domains`, and every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH`.
+
+**What changes for an app baked with an older version:**
+
+- `composer.json`: the Playbook repository `"type": "vcs"` becomes `"type": "git"` (and `config.gitlab-domains` may be deleted), so Composer clones the package with your own git sign-in instead of the GitLab API.
+- `.gitlab-ci.yml`: the top-level `COMPOSER_AUTH` variable becomes the http-basic form, the three lines, comment included, as in the templates:
+
+  ```yaml
+  # Playbook is private on git.wayne.edu (D-169): the job's own CI token is the password of an http-basic
+  # login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
+  # Top level, so the included Preflight jobs get it too. No stored secret.
+  COMPOSER_AUTH: '{"http-basic":{"git.wayne.edu":{"username":"gitlab-ci-token","password":"$CI_JOB_TOKEN"}}}'
+  ```
+
+**Breaking:** none. **Deprecated:** none.
+
+**Steps:** in each app, on a clean git tree, make the two changes above, then `composer update waynestate/playbook --no-install`, so the lock entry no longer carries an API archive URL, then `composer ci`.
+
+**How to verify:** `composer install` on a machine with only your git sign-in.
+
 ## 1.0.0 (2026-11-24)
 
 The first stable release. From here the project follows Semantic Versioning: a breaking change to a bake, a command or a file's contract waits for 2.0. The commands, the shapes and the `.sourdough.json` file are the same as in 0.6.1 apart from what the changelog lists under 1.0.0 (the raw PHP shape requires PROCTOR `^0.18` and ADVISOR `^0.4`, and Playwright is pinned to 1.65.0).

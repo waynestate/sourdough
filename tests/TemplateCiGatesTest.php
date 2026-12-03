@@ -166,10 +166,10 @@ final class TemplateCiGatesTest extends TestCase
      */
     public function testCredentialRuleAllowsOnlyTheJobTokenReference(): void
     {
-        $jobToken = "  COMPOSER_AUTH: '{\"gitlab-token\":{\"git.wayne.edu\":{\"username\":\"gitlab-ci-token\",\"token\":\"\$CI_JOB_TOKEN\"}}}'";
+        $jobToken = "  COMPOSER_AUTH: '{\"http-basic\":{\"git.wayne.edu\":{\"username\":\"gitlab-ci-token\",\"password\":\"\$CI_JOB_TOKEN\"}}}'";
         self::assertSame([], self::credentialLines($jobToken), 'the job-token COMPOSER_AUTH line stores no secret');
 
-        $glpat = "  COMPOSER_AUTH: '{\"gitlab-token\":{\"git.wayne.edu\":\"glpat-abc123\"}}'";
+        $glpat = "  COMPOSER_AUTH: '{\"http-basic\":{\"git.wayne.edu\":{\"username\":\"x\",\"password\":\"glpat-abc123\"}}}'";
         self::assertSame([$glpat], self::credentialLines($glpat), 'a glpat token in the value is refused');
 
         $literal = '  DEPLOY_TOKEN: abc123';
@@ -295,7 +295,9 @@ final class TemplateCiGatesTest extends TestCase
      * a literal value, a reference to anything but the job token, or
      * credential-looking text such as a glpat token. A value that references
      * only $CI_JOB_TOKEN carries the job's own token, which dies with the
-     * pipeline, so it is allowed.
+     * pipeline, so it is allowed, including as a password: the COMPOSER_AUTH
+     * line signs Composer in to git.wayne.edu with the job token as the
+     * http-basic password, and no other value may sit in a password.
      *
      * @return list<string>
      */
@@ -307,11 +309,12 @@ final class TemplateCiGatesTest extends TestCase
                 continue;
             }
             $value = trim($m[1]);
-            if (1 === preg_match('/glpat-|password|secret/i', $value)) {
+            if (1 !== preg_match_all('/\$\{?([A-Za-z_][A-Za-z0-9_]*)/', $value, $refs)) {
                 $offending[] = $line;
                 continue;
             }
-            if (1 !== preg_match_all('/\$\{?([A-Za-z_][A-Za-z0-9_]*)/', $value, $refs)) {
+            $onlyJobToken = [] !== $refs[1] && [] === array_diff($refs[1], ['CI_JOB_TOKEN']);
+            if (1 === preg_match('/glpat-|secret/i', $value) || (1 === preg_match('/password/i', $value) && !$onlyJobToken)) {
                 $offending[] = $line;
                 continue;
             }
