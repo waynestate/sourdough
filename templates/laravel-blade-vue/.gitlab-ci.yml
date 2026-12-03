@@ -82,9 +82,10 @@ default:
 variables:
   IMAGE_PREFIX: docker.io
   COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.cache/composer"
-  # Playbook is private on git.wayne.edu (D-169): Composer authenticates with this job's own token, sent as
-  # GitLab's JOB-TOKEN header. Top level, so the included Preflight jobs get it too. No stored secret.
-  COMPOSER_AUTH: '{"gitlab-token":{"git.wayne.edu":{"username":"gitlab-ci-token","token":"$CI_JOB_TOKEN"}}}'
+  # Playbook is private on git.wayne.edu (D-169): the job's own CI token is the password of an http-basic
+  # login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
+  # Top level, so the included Preflight jobs get it too. No stored secret.
+  COMPOSER_AUTH: '{"http-basic":{"git.wayne.edu":{"username":"gitlab-ci-token","password":"$CI_JOB_TOKEN"}}}'
   npm_config_cache: "$CI_PROJECT_DIR/.cache/npm"
 
 # Every dependency download goes through a cache. The key is fixed, not a

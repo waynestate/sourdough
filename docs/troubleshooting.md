@@ -27,9 +27,9 @@ http://localhost:8000 shows the app, and http://localhost:8000/api/me answers JS
 
 ### `sourdough new` refuses before writing anything: no read access to Playbook
 
-Cause: by default the generated app requires `waynestate/playbook`, WSU's private shared-values package on git.wayne.edu. Before writing anything, `sourdough new` checks that this machine can read the package (a Composer credential, then a direct git probe); without read access it refuses with exit `1` and prints the how-to.
+Cause: by default the generated app requires `waynestate/playbook`, WSU's private shared-values package on git.wayne.edu. Before writing anything, `sourdough new` checks that this machine can read the package (a direct git probe first, then a Composer token as the fallback); without read access it refuses with exit `1` and prints the how-to.
 
-Fix: follow the printed how-to to get read access, then rerun the same command.
+Fix: if `git clone https://git.wayne.edu/enterprise-apps/playbook.git` works for you there is nothing to set up; if git cannot sign in, sign in to git.wayne.edu with Git Credential Manager (or ask Enterprise Applications for read access if you cannot see enterprise-apps/playbook); only as a last resort create a personal access token with the `read_api` and `read_repository` scopes and run `composer config --global gitlab-token.git.wayne.edu "<your-token>"`.
 
 Check:
 
@@ -41,6 +41,14 @@ sourdough new my-app --dry-run --json
 
 > [!WARNING]
 > `--no-playbook` skips the Playbook wiring and is for CI and automated tests only. WSU apps need Playbook.
+
+### composer install says Invalid credentials for git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook
+
+Cause: the app was made by an older Sourdough whose composer.json lists Playbook as `vcs`, which makes Composer use the GitLab API and need a token with `read_api`.
+
+Fix: in composer.json change the Playbook repository `"type": "vcs"` to `"type": "git"` (you can delete `config.gitlab-domains` too), then `composer install`.
+
+Check: `composer install` completes and `composer playbook` shows the package.
 
 ### git.wayne.edu is unreachable during the access check
 
