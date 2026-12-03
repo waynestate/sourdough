@@ -33,12 +33,12 @@ sourdough --version
 Expected for the current release:
 
 ```
-Sourdough 1.1.0
+Sourdough 1.1.1
 ```
 
 Then read the section for the version you are moving to.
 
-## Unreleased [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#unreleased)
+## 1.1.1 (2026-12-03) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-1-1-2026-12-03)
 
 Generated apps clone Playbook as a plain `git` Composer repository with the developer's own git sign-in, and no personal access token step: the generator writes the repository as `type: git` and drops `config.gitlab-domains`, and every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH`.
 
@@ -58,6 +58,14 @@ Generated apps clone Playbook as a plain `git` Composer repository with the deve
 **Steps:** in each app, on a clean git tree, make the two changes above, then `composer update waynestate/playbook --no-install`, so the lock entry no longer carries an API archive URL, then `composer ci`.
 
 **How to verify:** `composer install` on a machine with only your git sign-in.
+
+The raw shapes' `composer serve` also sets `SESAME_FAKE_ALLOWED=true`, so a fresh bake signs in with SESAME's fake driver instead of crashing with `FakeDriverInProduction`; the raw `.env.example` lists the switch for Docker and Parity runs, which read the file.
+
+**What changes for an app baked with an older version:**
+
+- `composer.json` (the raw and raw-vue shapes only): the `serve` script gains `"@putenv SESAME_FAKE_ALLOWED=true"`, right after `"@putenv APP_ENV=local"`. Without it, `composer serve` still crashes with `FakeDriverInProduction`, because the raw app has no dotenv loader and the fake driver refuses to boot without the switch.
+
+**Steps:** in each raw app, add the line to the `serve` script in `composer.json`, then `composer serve` and open [http://localhost:8000](http://localhost:8000).
 
 ## 1.0.0 (2026-11-24) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-0-0-2026-11-24)
 
