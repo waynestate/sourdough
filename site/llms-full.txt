@@ -75,7 +75,7 @@ Options:
 
 Exit codes: `0` done, `1` refused (invalid flags, non-empty target, not available, model gave up), `2` tool error.
 
-By default the generated app requires `waynestate/playbook` (WSU's private shared-values package on git.wayne.edu): the VCS repository, the package in `require`, `config.gitlab-domains` so Composer sends your token to git.wayne.edu, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access. Before writing anything, `sourdough new` checks that this machine can read the package (a Composer credential, then a direct git probe); without read access it refuses with exit `1` and prints the how-to, and if it cannot reach git.wayne.edu it still generates the app but warns that `composer install` will need the connection. Non-interactive runs and CI environments skip the check. `--dry-run` runs the check but never refuses, and its JSON plan carries a `playbook` key with the mode, the access status and the probe that answered. After generation the Next steps point at `composer playbook`. `--playbook` is kept for compatibility and changes nothing; `--no-playbook` skips all of it. The two flags together are refused with exit `1`.
+By default the generated app requires `waynestate/playbook` (WSU's private shared-values package on git.wayne.edu): a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the package in `require`, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access. Before writing anything, `sourdough new` checks that this machine can read the package (a direct git probe first, then a Composer token as the fallback); without read access it refuses with exit `1` and prints the how-to, and if it cannot reach git.wayne.edu it still generates the app but warns that `composer install` will need the connection. Non-interactive runs and CI environments skip the check. `--dry-run` runs the check but never refuses, and its JSON plan carries a `playbook` key with the mode, the access status and the probe that answered. After generation the Next steps point at `composer playbook`. `--playbook` is kept for compatibility and changes nothing; `--no-playbook` skips all of it. The two flags together are refused with exit `1`.
 
 Generated apps ship with ADVISOR wired in by default: `waynestate/advisor` lands in `require-dev`, `.mcp.json` is git-ignored (a client config starts a program for whoever opens the project), and the README gains an "ADVISOR" section. The Next steps print the install line once dependencies are in:
 
@@ -836,6 +836,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 #### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
+- Changed: generated apps list Playbook as a `git` Composer repository instead of `vcs`, so Composer clones it with the developer's own git sign-in and no personal access token is needed; the `gitlab-domains` config entry is no longer generated; `sourdough new`'s access check probes with `git ls-remote` first and falls back to a Composer token (which needs the `read_api` and `read_repository` scopes); every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH` (`gitlab-ci-token` and the job token) instead of the GitLab API token form. Apps made by older versions change one line in composer.json (see Upgrading).
 - Changed: Preflight 0.13.1 (commit 332e965) in Sourdough's own pipeline, the five templates and the GitHub workflow (was 0.13.0): the a11y image moves to Playwright v1.65.1-noble, and the local a11y scripts and checker packages follow with @axe-core/playwright 4.14.1 and Playwright 1.65.1 (axe-core stays 4.14.1, the vendored check.mjs is unchanged).
 
 ### 1.1.0 (2026-11-29) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-1-0-2026-11-29)
@@ -1577,7 +1578,7 @@ Citadel deploys an app with a Quick Update, so a baked pipeline holds no deploy 
 
 A job that extends it never runs for a merge request and runs only on a protected branch or tag, the only refs where GitLab hands a job its protected variables. One deploy runs at a time, and a newer pipeline never cancels one halfway. `tests/TemplateCiGatesTest.php` fails Sourdough's suite when a shape's job deploys (`stage: deploy` or `environment:`) without extending `.deploy`, when a component input references any variable but the GitLab host and `IMAGE_PREFIX`, or when the file sets a variable named like a credential.
 
-The rest are project settings, so each generated README lists them under "Pipeline": protect `main` and the release tags; keep each deploy credential in a protected, masked (or masked and hidden) variable; never put a credential in the file or a component's inputs; keep the job token allowlist on and add other projects by name; read a fork's merge request before running its pipeline in the project; prefer the deploy target's own secret store for anything long-lived. The pipeline also needs the project to sit in a group that Playbook's job-token allowlist admits (enterprise-apps is, D-169): the file's `COMPOSER_AUTH` variable signs Composer in to git.wayne.edu with the job's own CI token, sent as GitLab's JOB-TOKEN header, so `composer install` can fetch the private Playbook package with no stored secret. All of it works on GitLab Community Edition. Protected environments, which would add an approval step, are a paid tier feature, so the file does not rely on them.
+The rest are project settings, so each generated README lists them under "Pipeline": protect `main` and the release tags; keep each deploy credential in a protected, masked (or masked and hidden) variable; never put a credential in the file or a component's inputs; keep the job token allowlist on and add other projects by name; read a fork's merge request before running its pipeline in the project; prefer the deploy target's own secret store for anything long-lived. The pipeline also needs the project to sit in a group that Playbook's job-token allowlist admits (enterprise-apps is, D-169): the file's `COMPOSER_AUTH` variable signs Composer in to git.wayne.edu with the job's own CI token as the password of an http-basic login, so `composer install` can fetch the private Playbook package with no stored secret. All of it works on GitLab Community Edition. Protected environments, which would add an approval step, are a paid tier feature, so the file does not rely on them.
 
 ### Is the app still fed? [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#is-the-app-still-fed)
 
@@ -2393,7 +2394,7 @@ From a machine where `sourdough` is installed (see [Install](https://sourdough.a
 ### What you built [#](https://sourdough.apps.wayne.edu/docs/guides/quick-start.html#what-you-built)
 
 - A Wayne State app with the stack already wired in: SESAME (auth), HELMET (baseline runtime), PROCTOR (checks), and the Preflight CI components.
-- Playbook wiring by default: the VCS repository, the package in `require`, `config.gitlab-domains` so Composer sends your token to git.wayne.edu, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section.
+- Playbook wiring by default: a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the package in `require`, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section.
 - ADVISOR in `require-dev`, a git-ignored `.mcp.json`, and an "ADVISOR" README section.
 - Squire's deploy kit, and a "Run it like Citadel" README subsection: the [Parity](https://git.wayne.edu/enterprise-apps/parity) commands that run the app on Citadel's own PHP image, proxy and MySQL 5.6.51. Parity is a separate install; `parity init --from-squire` reads the kit and writes `parity.json`, so Sourdough bakes none.
 - `.sourdough/manifest.json`, the starter's memory: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` (Sourdough owns it and will update it) or `seeded` (Sourdough wrote it once and you own it now: `.env.example`, `README.md`, and `package-lock.json` on the shapes with a front end).
@@ -3115,9 +3116,9 @@ Other refusals, all exit `1`: invalid flags, a non-empty target, a model that gi
 
 #### Playbook access check [#](https://sourdough.apps.wayne.edu/docs/reference/commands.html#playbook-access-check)
 
-By default the generated app requires `waynestate/playbook` (WSU's private shared-values package on git.wayne.edu): the VCS repository, the package in `require`, `config.gitlab-domains` so Composer sends your token to git.wayne.edu, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access.
+By default the generated app requires `waynestate/playbook` (WSU's private shared-values package on git.wayne.edu): a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the package in `require`, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access.
 
-Before writing anything, `sourdough new` checks that this machine can read the package (a Composer credential, then a direct git probe):
+Before writing anything, `sourdough new` checks that this machine can read the package (a direct git probe first, then a Composer token as the fallback):
 
 | Situation | Behavior |
 | --- | --- |
@@ -3896,7 +3897,7 @@ sourdough new my-app --inertia
 | Part | What lands in the app |
 | --- | --- |
 | Stack packages | HELMET `^1.3`, SESAME `^0.7`, PROCTOR `^0.15`, and in the Laravel shapes CREED `^0.1.8` (PROCTOR's `composer proctor` script is plain `proctor check`: PROCTOR refuses `--policy` in CI since 0.6 and finds CREED's released policy in `vendor/waynestate/creed` by itself; 0.7 adds `proctor gate`, which the Squire kit's release script runs; 0.8 fails a deploy script with Windows line endings; 0.9 fails two paths that differ only by case; 0.10 warns on a secret-looking `VITE_` variable; 0.11 adds `--record`; 0.12 warns when `composer.json` sets no release cooldown and when git does not track `composer.lock`; 0.13 compares the release cooldown with the CREED policy; 0.14 warns when a script in `scripts/` has no `.ps1` or `.sh` twin). The raw shapes also require Guzzle and `nyholm/psr7`, the HTTP client and factory the cas driver checks tickets with |
-| Playbook | `waynestate/playbook` in `require`, the VCS repository, `config.gitlab-domains` so Composer sends your token to git.wayne.edu, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access |
+| Playbook | `waynestate/playbook` in `require`, a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access |
 | ADVISOR | `waynestate/advisor` in `require-dev`, `.mcp.json` git-ignored (a client config starts a program for whoever opens the project), a README "ADVISOR" section; install with `php vendor/bin/advisor install --client=claude --write` |
 | Preflight | `.gitlab-ci.yml` pins the Preflight CI components to the 0.13.1 release SHA (`332e96555524504c84867f3cfec3e3ca5d8ba652`, with the tag in a trailing comment), which PROCTOR's `preflight-pinned` check accepts on every PROCTOR the shapes allow (0.4 to 0.7 want a 40-hex SHA; 0.8 also takes a release tag). The includes pass no `image` inputs, so each component runs its own default image, pinned by digest inside that release, and the ones that pull from Docker Hub pass `image_prefix: "${IMAGE_PREFIX}"`, so the components and the app's own jobs pull through the same Dependency Proxy rule (`a11y` pulls Playwright's image from Microsoft's registry and takes none) |
 | CI gates | every shape's `.gitlab-ci.yml` includes Preflight's `sbom` (Composer SBOM), `secret-detection` (Gitleaks) and `a11y` (axe-core at WCAG 2.2 AA over `a11y-site/`, which the `a11y-pages` job fills by booting the app with SESAME's fake driver and saving each page in `A11Y_PATHS`), and carries a hidden `.deploy` template that runs only on protected refs and never for a merge request; the three Laravel shapes also include `mysql56-migrate`, which runs `php artisan migrate` against a real MySQL 5.6.51 service on an `amd64`-tagged runner, because the tests' SQLite accepts DDL that 5.6 rejects. `tests/TemplateCiGatesTest.php` holds all five shapes to it; see [CI](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-accessibility-gate) |
@@ -3984,9 +3985,9 @@ composer serve
 
 #### `sourdough new` refuses before writing anything: no read access to Playbook [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#sourdough-new-refuses-before-writing-anything-no-read-access-to-playbook)
 
-Cause: by default the generated app requires `waynestate/playbook`, WSU's private shared-values package on git.wayne.edu. Before writing anything, `sourdough new` checks that this machine can read the package (a Composer credential, then a direct git probe); without read access it refuses with exit `1` and prints the how-to.
+Cause: by default the generated app requires `waynestate/playbook`, WSU's private shared-values package on git.wayne.edu. Before writing anything, `sourdough new` checks that this machine can read the package (a direct git probe first, then a Composer token as the fallback); without read access it refuses with exit `1` and prints the how-to.
 
-Fix: follow the printed how-to to get read access, then rerun the same command.
+Fix: if `git clone https://git.wayne.edu/enterprise-apps/playbook.git` works for you there is nothing to set up; if git cannot sign in, sign in to git.wayne.edu with Git Credential Manager (or ask Enterprise Applications for read access if you cannot see enterprise-apps/playbook); only as a last resort create a personal access token with the `read_api` and `read_repository` scopes and run `composer config --global gitlab-token.git.wayne.edu "<your-token>"`.
 
 Check:
 
@@ -3999,6 +4000,14 @@ sourdough new my-app --dry-run --json
 Warning
 
 `--no-playbook` skips the Playbook wiring and is for CI and automated tests only. WSU apps need Playbook.
+
+#### composer install says Invalid credentials for git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#composer-install-says-invalid-credentials-for-git-wayne-edu-api-v4-projects-enterprise-apps-2fplaybook)
+
+Cause: the app was made by an older Sourdough whose composer.json lists Playbook as `vcs`, which makes Composer use the GitLab API and need a token with `read_api`.
+
+Fix: in composer.json change the Playbook repository `"type": "vcs"` to `"type": "git"` (you can delete `config.gitlab-domains` too), then `composer install`.
+
+Check: `composer install` completes and `composer playbook` shows the package.
 
 #### git.wayne.edu is unreachable during the access check [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#git-wayne-edu-is-unreachable-during-the-access-check)
 
@@ -4408,6 +4417,27 @@ Sourdough 1.1.0
 ```
 
 Then read the section for the version you are moving to.
+
+### Unreleased [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#unreleased)
+
+Generated apps clone Playbook as a plain `git` Composer repository with the developer's own git sign-in, and no personal access token step: the generator writes the repository as `type: git` and drops `config.gitlab-domains`, and every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH`.
+
+**What changes for an app baked with an older version:**
+
+- `composer.json`: the Playbook repository `"type": "vcs"` becomes `"type": "git"` (and `config.gitlab-domains` may be deleted), so Composer clones the package with your own git sign-in instead of the GitLab API.
+- `.gitlab-ci.yml`: the top-level `COMPOSER_AUTH` variable becomes the http-basic form, the three lines, comment included, as in the templates:
+  ```yaml
+  # Playbook is private on git.wayne.edu (D-169): the job's own CI token is the password of an http-basic
+  # login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
+  # Top level, so the included Preflight jobs get it too. No stored secret.
+  COMPOSER_AUTH: '{"http-basic":{"git.wayne.edu":{"username":"gitlab-ci-token","password":"$CI_JOB_TOKEN"}}}'
+  ```
+
+**Breaking:** none. **Deprecated:** none.
+
+**Steps:** in each app, on a clean git tree, make the two changes above, then `composer update waynestate/playbook --no-install`, so the lock entry no longer carries an API archive URL, then `composer ci`.
+
+**How to verify:** `composer install` on a machine with only your git sign-in.
 
 ### 1.0.0 (2026-11-24) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-0-0-2026-11-24)
 
