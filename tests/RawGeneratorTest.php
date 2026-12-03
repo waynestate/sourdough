@@ -492,14 +492,14 @@ final class RawGeneratorTest extends TestCase
         $target = $this->generateFromRealTemplate();
         $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
 
-        // Playbook is required by default now: the package, the VCS
-        // repository and the gitlab-domains entry that lets composer send
-        // the token to git.wayne.edu.
+        // Playbook is required by default now: the package and the git
+        // repository composer clones with the developer's own git sign-in.
         self::assertSame('^0.3', $composer['require']['waynestate/playbook']);
         self::assertSame([
-            ['type' => 'vcs', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
+            ['type' => 'git', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
         ], $composer['repositories']);
-        self::assertSame(['git.wayne.edu'], $composer['config']['gitlab-domains']);
+        // No gitlab-domains entry: a git repository needs none.
+        self::assertArrayNotHasKey('gitlab-domains', $composer['config'] ?? []);
         // The suggest stays, so a developer who removes the require still
         // sees what the package is for.
         self::assertSame("WSU's shared values; private, git.wayne.edu", $composer['suggest']['waynestate/playbook']);
@@ -513,16 +513,19 @@ final class RawGeneratorTest extends TestCase
         $readme = (string) file_get_contents($target . '/README.md');
         self::assertStringContainsString('## WSU values (PLAYBOOK)', $readme);
         self::assertStringContainsString('You need read access before `composer install` works.', $readme);
+        self::assertStringContainsString('git clone https://git.wayne.edu/enterprise-apps/playbook.git', $readme);
+        self::assertStringContainsString('read_api', $readme);
+        self::assertStringContainsString('read_repository', $readme);
         self::assertStringContainsString('Windows PowerShell:', $readme);
         self::assertStringContainsString('Linux or macOS:', $readme);
-        self::assertStringContainsString('composer config --global --append gitlab-domains git.wayne.edu', $readme);
         self::assertStringContainsString('composer config --global gitlab-token.git.wayne.edu "<your-token>"', $readme);
         self::assertStringContainsString("composer config --global gitlab-token.git.wayne.edu '<your-token>'", $readme);
         self::assertStringContainsString('Then run this command again.', $readme);
-        // The old fetch-by-curl instructions are gone with Suggest mode.
+        // The old fetch-by-curl instructions are gone with Suggest mode, and
+        // the gitlab-domains commands are gone with the git repository.
         self::assertStringNotContainsString('curl --fail', $readme);
         self::assertStringNotContainsString('$env:GITLAB_TOKEN', $readme);
-        self::assertStringNotContainsString('git clone https://git.wayne.edu/enterprise-apps/playbook.git', $readme);
+        self::assertStringNotContainsString('gitlab-domains', $readme);
 
         // The section sits before the Handbook section, which stays last.
         $sectionPos = strpos($readme, '## WSU values (PLAYBOOK)');
@@ -538,12 +541,12 @@ final class RawGeneratorTest extends TestCase
         $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
 
         self::assertSame([
-            ['type' => 'vcs', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
+            ['type' => 'git', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
         ], $composer['repositories']);
         self::assertSame('^0.3', $composer['require']['waynestate/playbook']);
-        // The token is only sent to git.wayne.edu, never to Packagist.
-        self::assertSame(['git.wayne.edu'], $composer['config']['gitlab-domains']);
-        // The template's own config keys survive the merge.
+        // No gitlab-domains entry: a git repository needs none.
+        self::assertArrayNotHasKey('gitlab-domains', $composer['config'] ?? []);
+        // The template's own config section survives, in order and content.
         self::assertSame(['phpstan/extension-installer' => true], $composer['config']['allow-plugins']);
         // The default wiring stays in place under Require mode.
         self::assertSame("WSU's shared values; private, git.wayne.edu", $composer['suggest']['waynestate/playbook']);

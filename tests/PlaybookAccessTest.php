@@ -42,62 +42,67 @@ final class PlaybookAccessTest extends TestCase
         self::assertSame([], $this->calls);
     }
 
-    public function testComposerAuthEnvMeansAccessWithoutGit(): void
+    public function testGitSuccessWinsEvenWhenComposerHoldsAToken(): void
     {
-        $run = $this->fakeRun(['git' => [0, '']]);
+        // The git probe is the main path: with a working git sign-in the
+        // Composer token is never consulted, so composer never runs.
+        $run = $this->fakeRun(['composer' => [0, 'should-not-run'], 'git' => [0, '']]);
+        $env = $this->cleanEnv();
+        $env['COMPOSER_AUTH'] = '{"gitlab-token":{"git.wayne.edu":"x"}}';
+        $result = (new PlaybookAccess($run, $env))->detect();
+
+        self::assertSame('access', $result['status']);
+        self::assertSame('git', $result['via']);
+        self::assertSame(1, count($this->calls));
+        self::assertSame('git', $this->calls[0]['argv'][0]);
+    }
+
+    public function testGitSuccessNeverConsultsComposer(): void
+    {
+        $run = $this->fakeRun(['composer' => [0, 'should-not-run'], 'git' => [0, '']]);
+        $result = (new PlaybookAccess($run, $this->cleanEnv()))->detect();
+
+        self::assertSame('access', $result['status']);
+        self::assertSame('git', $result['via']);
+        foreach ($this->calls as $call) {
+            self::assertNotSame('composer', $call['argv'][0]);
+        }
+    }
+
+    public function testGitRefusalFallsBackToComposerAuthEnv(): void
+    {
+        $run = $this->fakeRun(['composer' => [0, 'should-not-run'], 'git' => [128, 'fatal: Authentication failed for \'https://git.wayne.edu/enterprise-apps/playbook.git\'']]);
         $env = $this->cleanEnv();
         $env['COMPOSER_AUTH'] = '{"gitlab-token":{"git.wayne.edu":"x"}}';
         $result = (new PlaybookAccess($run, $env))->detect();
 
         self::assertSame('access', $result['status']);
         self::assertSame('composer-auth', $result['via']);
-        foreach ($this->calls as $call) {
-            self::assertNotSame('git', $call['argv'][0]);
-        }
+        self::assertSame('git could not sign in, but Composer carries a token for git.wayne.edu (the fallback).', $result['detail']);
+        // The token was found in COMPOSER_AUTH, so no composer command ran.
+        self::assertSame(['git'], array_map(static fn(array $call): string => $call['argv'][0], $this->calls));
     }
 
-    public function testEmptyComposerAuthFallsThroughToGit(): void
-    {
-        $run = $this->fakeRun(['composer' => [1, ''], 'git' => [0, '']]);
-        $env = $this->cleanEnv();
-        $env['COMPOSER_AUTH'] = '';
-        $result = (new PlaybookAccess($run, $env))->detect();
-
-        self::assertSame('access', $result['status']);
-        self::assertSame('git', $result['via']);
-        self::assertSame('composer', $this->calls[0]['argv'][0]);
-        self::assertSame('git', $this->calls[1]['argv'][0]);
-    }
-
-    public function testAuthJsonInComposerHomeMeansAccess(): void
+    public function testGitRefusalFallsBackToAuthJsonInComposerHome(): void
     {
         $home = $this->tempDir();
         file_put_contents($home . '/auth.json', '{"gitlab-token":{"git.wayne.edu":"x"}}');
-        $run = $this->fakeRun(['composer' => [0, 'should-not-run']]);
+        $run = $this->fakeRun(['composer' => [0, 'should-not-run'], 'git' => [128, 'fatal: Authentication failed']]);
         $result = (new PlaybookAccess($run, ['COMPOSER_HOME' => $home]))->detect();
 
         self::assertSame('access', $result['status']);
         self::assertSame('composer-auth', $result['via']);
-        self::assertSame([], $this->calls);
+        self::assertSame(['git'], array_map(static fn(array $call): string => $call['argv'][0], $this->calls));
     }
 
-    public function testComposerConfigTokenMeansAccess(): void
+    public function testGitRefusalFallsBackToComposerConfigToken(): void
     {
-        $run = $this->fakeRun(['composer' => [0, "token\n"], 'git' => [0, 'should-not-run']]);
+        $run = $this->fakeRun(['composer' => [0, "token\n"], 'git' => [128, 'fatal: Authentication failed']]);
         $result = (new PlaybookAccess($run, $this->cleanEnv()))->detect();
 
         self::assertSame('access', $result['status']);
         self::assertSame('composer-auth', $result['via']);
-        self::assertSame('composer', $this->calls[0]['argv'][0]);
-    }
-
-    public function testGitSuccessMeansAccessViaGit(): void
-    {
-        $run = $this->fakeRun(['composer' => [1, ''], 'git' => [0, '']]);
-        $result = (new PlaybookAccess($run, $this->cleanEnv()))->detect();
-
-        self::assertSame('access', $result['status']);
-        self::assertSame('git', $result['via']);
+        self::assertSame(['git', 'composer'], array_map(static fn(array $call): string => $call['argv'][0], $this->calls));
     }
 
     public function testGitAuthFailureMeansNoAccess(): void
@@ -109,22 +114,30 @@ final class PlaybookAccessTest extends TestCase
         self::assertNull($result['via']);
     }
 
-    public function testGitDnsFailureMeansOffline(): void
+    public function testGitDnsFailureMeansOfflineWithoutConsultingComposer(): void
     {
-        $run = $this->fakeRun(['composer' => [1, ''], 'git' => [128, 'Could not resolve host: git.wayne.edu']]);
+        // Offline is not a refusal: the host was never reached, so the
+        // Composer token fallback is not consulted either.
+        $run = $this->fakeRun(['composer' => [0, 'should-not-run'], 'git' => [128, 'Could not resolve host: git.wayne.edu']]);
         $result = (new PlaybookAccess($run, $this->cleanEnv()))->detect();
 
         self::assertSame('offline', $result['status']);
         self::assertNull($result['via']);
+        foreach ($this->calls as $call) {
+            self::assertNotSame('composer', $call['argv'][0]);
+        }
     }
 
-    public function testGitTimeoutMeansOffline(): void
+    public function testGitTimeoutMeansOfflineWithoutConsultingComposer(): void
     {
-        $run = $this->fakeRun(['composer' => [1, ''], 'git' => [124, 'timeout']]);
+        $run = $this->fakeRun(['composer' => [0, 'should-not-run'], 'git' => [124, 'timeout']]);
         $result = (new PlaybookAccess($run, $this->cleanEnv()))->detect();
 
         self::assertSame('offline', $result['status']);
         self::assertNull($result['via']);
+        foreach ($this->calls as $call) {
+            self::assertNotSame('composer', $call['argv'][0]);
+        }
     }
 
     public function testGitCallDisablesTerminalPrompts(): void
@@ -155,14 +168,31 @@ final class PlaybookAccessTest extends TestCase
         self::assertTrue(PlaybookAccess::installed($appDir));
     }
 
-    public function testHowToCoversTheTokenAndBothShells(): void
+    public function testHowToLeadsWithGitSignInAndKeepsTheTokenFallback(): void
     {
-        $text = implode("\n", PlaybookAccess::howTo());
+        $lines = PlaybookAccess::howTo();
+        $text = implode("\n", $lines);
 
+        // The first line is the intro; the last is the closing sentence the
+        // README renderer pops off.
+        self::assertStringContainsString('private package on git.wayne.edu', $lines[0]);
+        self::assertSame('Then run this command again.', end($lines));
+
+        // The main path is the developer's own git sign-in, no token.
+        self::assertStringContainsString('git clone https://git.wayne.edu/enterprise-apps/playbook.git', $text);
+        self::assertStringContainsString('Git Credential Manager', $text);
+        self::assertStringContainsString('no token is needed', $text);
+
+        // The token remains only as the fallback, with both scopes.
+        self::assertStringContainsString('read_api', $text);
         self::assertStringContainsString('read_repository', $text);
         self::assertStringContainsString('gitlab-token.git.wayne.edu', $text);
         self::assertStringContainsString('Windows PowerShell:', $text);
         self::assertStringContainsString('Linux or macOS:', $text);
+
+        // A git repository needs no gitlab-domains entry, so the old
+        // --append gitlab-domains commands are gone.
+        self::assertStringNotContainsString('gitlab-domains', $text);
         self::assertStringNotContainsString("\u{2014}", $text);
         self::assertStringNotContainsString("\u{2013}", $text);
     }

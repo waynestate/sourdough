@@ -273,9 +273,9 @@ final class GeneratorSupport
      * - Suggest and Require: composer.json gets a suggest for the package,
      *   .env.example lists the seven setting names, and the README gains a
      *   "WSU values (PLAYBOOK)" section.
-     * - Require additionally adds the VCS repository, the package under
-     *   require, and the gitlab-domains config entry that lets composer
-     *   read the private host.
+     * - Require additionally adds the git repository, so composer clones
+     *   Playbook with the developer's own git sign-in, and the package
+     *   under require.
      * - None leaves the app untouched.
      *
      * Files the template does not ship are skipped, so a custom template
@@ -308,13 +308,14 @@ final class GeneratorSupport
 
     /**
      * Add the Playbook wiring to the app's composer.json: a suggest entry in
-     * every mode, and in Require mode the VCS repository (after authors,
-     * where composer.json convention puts it), the package under require,
-     * the gitlab-domains config entry that lets composer read
-     * git.wayne.edu with the developer's token, and a `playbook` script
-     * (with its scripts-descriptions entry) that shows whether Playbook is
-     * installed. Existing scripts keep their order; playbook goes last, and
-     * an existing playbook entry is left alone.
+     * every mode, and in Require mode the git repository (after authors,
+     * where composer.json convention puts it), so composer clones Playbook
+     * with the developer's own git sign-in, the package under require, and
+     * a `playbook` script (with its scripts-descriptions entry) that shows
+     * whether Playbook is installed. Existing scripts keep their order;
+     * playbook goes last, and an existing playbook entry is left alone. The
+     * template's own config section is left exactly as it is, in order and
+     * content: a git repository needs no extra config.
      *
      * @throws \RuntimeException when the file is not valid JSON or cannot be written
      */
@@ -330,7 +331,7 @@ final class GeneratorSupport
         }
 
         if (PlaybookMode::Require === $mode) {
-            $repository = ['type' => 'vcs', 'url' => RawGenerator::PLAYBOOK_REPO_URL];
+            $repository = ['type' => 'git', 'url' => RawGenerator::PLAYBOOK_REPO_URL];
             $withRepositories = [];
             foreach ($composer as $key => $value) {
                 $withRepositories[$key] = $value;
@@ -350,39 +351,9 @@ final class GeneratorSupport
             $require[RawGenerator::PLAYBOOK_PACKAGE] = RawGenerator::PLAYBOOK_VERSION;
             $composer['require'] = $require;
 
-            // Composer only sends the gitlab-token credential to hosts it
-            // knows are GitLab; without this entry the private VCS
-            // repository above would still fail to fetch.
-            $config = $composer['config'] ?? [];
-            if (!is_array($config)) {
-                throw new \RuntimeException(sprintf('"%s" has no usable config section.', $path));
-            }
-            $domains = $config['gitlab-domains'] ?? [];
-            if (!is_array($domains)) {
-                throw new \RuntimeException(sprintf('"%s" has no usable gitlab-domains entry.', $path));
-            }
-            if (!in_array(PlaybookAccess::HOST, $domains, true)) {
-                $domains[] = PlaybookAccess::HOST;
-            }
-            $config['gitlab-domains'] = $domains;
-            $withConfig = [];
-            foreach ($composer as $key => $value) {
-                // The merged config lands after the require sections, so
-                // the template's own config entry is not copied here.
-                if ('config' === $key) {
-                    continue;
-                }
-                $withConfig[$key] = $value;
-                // Keep the usual composer.json order: config after the
-                // require sections, before everything else.
-                if ('require-dev' === $key || ('require' === $key && !array_key_exists('require-dev', $composer))) {
-                    $withConfig['config'] = $config;
-                }
-            }
-            if (!array_key_exists('config', $withConfig)) {
-                $withConfig['config'] = $config;
-            }
-            $composer = $withConfig;
+            // No config changes: with a git repository composer clones
+            // Playbook with the developer's own git sign-in, so the
+            // template's own config section (if any) stays exactly as it is.
 
             // The app gets a composer playbook script that shows whether
             // Playbook is installed. Existing scripts keep their order and
@@ -525,7 +496,7 @@ final class GeneratorSupport
             'git clone https://git.wayne.edu/enterprise-apps/playbook.git',
             '```',
             '',
-            'Or install it: `composer require waynestate/playbook` after adding the VCS repository (token in `auth.json`).',
+            'Or install it: `composer require waynestate/playbook` after adding the git repository (token in `auth.json`).',
             '',
             'A fetched `.env.playbook` is plain `KEY=value` lines: copy the ones you need into `.env`.',
             '',

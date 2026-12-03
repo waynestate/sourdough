@@ -48,14 +48,8 @@ final class PlaybookAccess
             ];
         }
 
-        if ($this->composerHasCredential()) {
-            return [
-                'status' => 'access',
-                'via' => 'composer-auth',
-                'detail' => 'Composer already carries a credential for git.wayne.edu.',
-            ];
-        }
-
+        // The git probe is the main path: composer clones Playbook with the
+        // developer's own git sign-in, so no token is needed.
         $gitEnv = array_merge($this->env, [
             'GIT_TERMINAL_PROMPT' => '0',
             'GCM_INTERACTIVE' => 'never',
@@ -82,6 +76,17 @@ final class PlaybookAccess
                 'status' => 'offline',
                 'via' => null,
                 'detail' => 'Could not reach git.wayne.edu from this machine.',
+            ];
+        }
+
+        // Git reached the host but refused this machine. Only then look for a
+        // Composer token as the fallback; no composer command runs when git
+        // signed in or the host was unreachable.
+        if ($this->composerHasCredential()) {
+            return [
+                'status' => 'access',
+                'via' => 'composer-auth',
+                'detail' => 'git could not sign in, but Composer carries a token for git.wayne.edu (the fallback).',
             ];
         }
 
@@ -124,13 +129,12 @@ final class PlaybookAccess
     {
         return [
             "Playbook holds Wayne State's shared settings for apps; it is a private package on git.wayne.edu.",
-            'Sign in to https://git.wayne.edu; if you cannot see enterprise-apps/playbook, ask Enterprise Applications for read access.',
-            'Create a personal access token with the `read_repository` scope (Preferences, Access Tokens).',
+            'If `git clone https://git.wayne.edu/enterprise-apps/playbook.git` works for you, you\'re done: Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login), and no token is needed.',
+            'If you cannot see enterprise-apps/playbook, ask Enterprise Applications for read access.',
+            'Only if git cannot sign in on this machine: create a personal access token with the `read_api` and `read_repository` scopes (Preferences, Access Tokens) and give it to Composer:',
             'Windows PowerShell:',
-            'composer config --global --append gitlab-domains git.wayne.edu',
             'composer config --global gitlab-token.git.wayne.edu "<your-token>"',
             'Linux or macOS:',
-            'composer config --global --append gitlab-domains git.wayne.edu',
             "composer config --global gitlab-token.git.wayne.edu '<your-token>'",
             'Then run this command again.',
         ];

@@ -30,10 +30,11 @@ use Waynestate\Sourdough\PlaybookMode;
  * has a .npmrc gets the line merged in, not overwritten.
  *
  * Then the generator wires Playbook into the app per the chosen mode: by
- * default it requires the package (VCS repository, require entry and the
- * gitlab-domains config entry), lists its values in .env.example and
- * documents them in the README; Suggest keeps the old suggest-only wiring
- * for library mode; None leaves the app untouched.
+ * default it requires the package (git repository and require entry, so
+ * composer clones it with the developer's own git sign-in), lists its
+ * values in .env.example and documents them in the README; Suggest keeps
+ * the old suggest-only wiring for library mode; None leaves the app
+ * untouched.
  *
  * The app ships ADVISOR by default: waynestate/advisor under require-dev,
  * .mcp.json git-ignored and an "ADVISOR" section in the README. With
