@@ -567,11 +567,11 @@ final class NewCommandTest extends TestCase
         $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame('^0.3', $composer['require']['waynestate/playbook']);
         self::assertSame([
-            ['type' => 'vcs', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
+            ['type' => 'git', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
         ], $composer['repositories']);
-        // Composer must be told git.wayne.edu is a GitLab host or the token
-        // is never sent to it.
-        self::assertSame(['git.wayne.edu'], $composer['config']['gitlab-domains']);
+        // No gitlab-domains entry: with a git repository composer clones
+        // Playbook with the developer's own git sign-in.
+        self::assertArrayNotHasKey('gitlab-domains', $composer['config'] ?? []);
         // The default wiring stays in place under --playbook.
         self::assertSame("WSU's shared values; private, git.wayne.edu", $composer['suggest']['waynestate/playbook']);
 
@@ -648,7 +648,7 @@ final class NewCommandTest extends TestCase
         self::assertStringContainsString('Then run this command again.', $tester->getDisplay());
     }
 
-    public function testPlaybookAccessGeneratesRequireWithGitlabDomains(): void
+    public function testPlaybookAccessGeneratesRequireWithTheGitRepository(): void
     {
         $parent = $this->makeTempDir();
         $target = $parent . '/demo';
@@ -662,9 +662,11 @@ final class NewCommandTest extends TestCase
         $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame('^0.3', $composer['require']['waynestate/playbook']);
         self::assertSame([
-            ['type' => 'vcs', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
+            ['type' => 'git', 'url' => 'https://git.wayne.edu/enterprise-apps/playbook.git'],
         ], $composer['repositories']);
-        self::assertSame(['git.wayne.edu'], $composer['config']['gitlab-domains']);
+        // No gitlab-domains entry: with a git repository composer clones
+        // Playbook with the developer's own git sign-in.
+        self::assertArrayNotHasKey('gitlab-domains', $composer['config'] ?? []);
     }
 
     public function testPlaybookOfflineWarnsAndGenerates(): void

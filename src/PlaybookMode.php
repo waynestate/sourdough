@@ -24,9 +24,9 @@ enum PlaybookMode: string
     case Suggest = 'suggest';
 
     /**
-     * The default for generated apps: everything Suggest does, plus the VCS
-     * repository, waynestate/playbook under require, and the gitlab-domains
-     * config entry that lets composer read the private host.
+     * The default for generated apps: everything Suggest does, plus the git
+     * repository (composer clones it with the developer's own git sign-in)
+     * and waynestate/playbook under require.
      */
     case Require = 'require';
 
