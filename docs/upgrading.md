@@ -31,7 +31,7 @@ Sourdough 1.1.1
 
 Then read the section for the version you are moving to.
 
-## Unreleased
+## 1.1.1 (2026-12-03)
 
 Generated apps clone Playbook as a plain `git` Composer repository with the developer's own git sign-in, and no personal access token step: the generator writes the repository as `type: git` and drops `config.gitlab-domains`, and every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH`.
 
