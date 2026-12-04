@@ -10,7 +10,7 @@ generator: Squire agent-ready
 
 All notable changes to Sourdough are recorded here. The format follows Keep a Changelog; the project follows Semantic Versioning once 1.0 is out.
 
-## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
+## 1.1.2 (2026-12-04) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-1-2-2026-12-04)
 
 ### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
 
