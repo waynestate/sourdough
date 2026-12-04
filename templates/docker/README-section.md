@@ -16,7 +16,7 @@ The app is at http://localhost:8000. `composer dev-down` stops it and `composer 
 The base images are pinned by digest in `Dockerfile`. The database is MySQL 8.4 LTS; Citadel still runs MySQL 5.6, which is
 older than Laravel 13 supports, and PROCTOR's mysql56 check covers that gap. This Docker setup stays for the app's own local
 work; Parity (https://git.wayne.edu/enterprise-apps/parity) is for the Citadel runtime. To run the same folder on Citadel's own
-image, proxy and MySQL 5.6.51, run `parity init --from-squire` once, then `parity up`, `parity test`, `parity down`.
+image, proxy and MySQL 5.6.51, run `parity init --mysql` once, then `parity up`, `parity test`, `parity down`.
 
 Production image: `docker build --target prod --secret id=composer_auth,src=auth.json -t myapp .` Playbook credentials go in as a
 BuildKit secret (a Composer auth file), never a build argument. The image runs as a non-root user and listens on 8080.

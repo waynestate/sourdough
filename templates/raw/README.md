@@ -45,16 +45,17 @@ Linux; nothing in this app needs it. After `composer install` has written
 `composer.lock` (the release script refuses to run without it):
 
 ```bash
-parity init --from-squire
+parity init
 parity up
 parity test
 parity down
 ```
 
-Run `parity init --from-squire` once: it reads this app's Squire kit,
-never a password, and writes `parity.json`, the app's Citadel settings;
-commit it. Then `parity up`, `parity test` and `parity down` repeat as
-often as you like.
+Run `parity init` once: it reads this folder (the public folder,
+`build.sh`, `deployments/` and the health check), never a password, and
+writes `parity.json`, the app's Citadel settings; commit it. Then
+`parity up`, `parity test` and `parity down` repeat as often as you
+like.
 
 Citadel sets no `APP_ENV`, so the front controller boots as production
 there and under Parity alike: `/up` answers `ok`, but a page comes back

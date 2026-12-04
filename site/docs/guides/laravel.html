@@ -67,8 +67,8 @@
 </code></pre>
 <p>The <code>FROM</code> lines in the generated <code>Dockerfile</code> are the app's own images, for everyday work. Citadel's own image is Parity's job (below).</p>
 <h2 id="run-it-like-citadel-parity">Run it like Citadel: <span class="docs-heading-tail"><span>Parity</span><a class="docs-heading-link" aria-label="Link to this section" href="#run-it-like-citadel-parity">#</a></span></h2>
-<p>Neither flag is Citadel. <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/parity">Parity</a> is: it runs the same folder on Citadel's PHP image with its <code>php.ini</code> and <code>vhost.conf</code>, Citadel's proxy, MySQL 5.6.51, <code>build.sh</code>, the deployments, and Laravel's scheduler as Citadel's cron entry, on Windows, macOS and Linux with Podman or Docker. It is a separate install, not a flag, and Sourdough bakes no <code>parity.json</code>: <code>parity init --from-squire</code> reads the app's Squire kit once and writes <code>parity.json</code>, the app's Citadel settings, which you commit. Every Laravel README ends &quot;Run it locally&quot; with &quot;Run it like Citadel&quot;, which comes down to:</p>
-<pre tabindex="0"><code class="language-bash">parity init --from-squire
+<p>Neither flag is Citadel. <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/parity">Parity</a> is: it runs the same folder on Citadel's PHP image with its <code>php.ini</code> and <code>vhost.conf</code>, Citadel's proxy, MySQL 5.6.51, <code>build.sh</code>, the deployments, and Laravel's scheduler as Citadel's cron entry, on Windows, macOS and Linux with Podman or Docker. It is a separate install, not a flag, and Sourdough bakes no <code>parity.json</code>: <code>parity init --mysql</code> reads the folder once and writes <code>parity.json</code>, the app's Citadel settings, which you commit. Every Laravel README ends &quot;Run it locally&quot; with &quot;Run it like Citadel&quot;, which comes down to:</p>
+<pre tabindex="0"><code class="language-bash">parity init --mysql
 parity up
 parity test
 parity down
