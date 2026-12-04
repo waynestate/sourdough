@@ -81,7 +81,7 @@ Sail is Laravel's Docker setup for local work. It is a development tool only; it
 The app is at http://localhost:8000. The database is MySQL 8.4 LTS; Citadel still runs MySQL 5.6, which is older than Laravel 13
 supports, and PROCTOR's mysql56 check covers that gap. Sail stays for this Laravel-native work; Parity is for the Citadel runtime.
 To run the same folder on Citadel's own image, proxy and MySQL 5.6.51, use Parity (https://git.wayne.edu/enterprise-apps/parity):
-run `parity init --from-squire` once, then `parity up`, `parity test`, `parity down`.
+run `parity init --mysql` once, then `parity up`, `parity test`, `parity down`.
 
 Windows: Sail's `sail` script is a shell script, so run it from WSL2. Without WSL2, generate the app with `--docker` instead.
 README;

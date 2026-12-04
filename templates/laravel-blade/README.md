@@ -38,20 +38,22 @@ release script refuses a front end without a lock file:
 
 ```bash
 npm install
-parity init --from-squire
+parity init --mysql
 parity up
 parity test
 parity down
 ```
 
-Run `parity init --from-squire` once: it reads this app's Squire kit,
-never a password, and writes `parity.json`, the app's Citadel settings;
+Run `parity init --mysql` once: it reads this folder (the public folder,
+`build.sh`, `deployments/`, Laravel's `/up` health check and its
+scheduler), never a password, and writes `parity.json`, the app's
+Citadel settings, with MySQL 5.6 (`--mysql` is Citadel's "MySQL: yes");
 commit it. Then `parity up`, `parity test` and `parity down` repeat as
-often as you like. The first `parity up` runs `scripts/release.sh` inside
-Citadel's image, as Citadel's first deployment does: Composer, the
-front-end build, the migrations and `optimize`. That takes a few minutes;
-if Parity stops waiting for the health check, run `parity up` again. Same
-dough, Citadel's oven.
+often as you like. The first `parity up` runs `scripts/release.sh`
+inside Citadel's image, as Citadel's first deployment does: Composer,
+the front-end build, the migrations and `optimize`. That takes a few
+minutes; if Parity stops waiting for the health check, run `parity up`
+again. Same dough, Citadel's oven.
 
 ## Tests
 

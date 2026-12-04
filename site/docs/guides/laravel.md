@@ -51,10 +51,10 @@ The `FROM` lines in the generated `Dockerfile` are the app's own images, for eve
 
 ## Run it like Citadel: Parity [#](https://sourdough.apps.wayne.edu/docs/guides/laravel.html#run-it-like-citadel-parity)
 
-Neither flag is Citadel. [Parity](https://git.wayne.edu/enterprise-apps/parity) is: it runs the same folder on Citadel's PHP image with its `php.ini` and `vhost.conf`, Citadel's proxy, MySQL 5.6.51, `build.sh`, the deployments, and Laravel's scheduler as Citadel's cron entry, on Windows, macOS and Linux with Podman or Docker. It is a separate install, not a flag, and Sourdough bakes no `parity.json`: `parity init --from-squire` reads the app's Squire kit once and writes `parity.json`, the app's Citadel settings, which you commit. Every Laravel README ends "Run it locally" with "Run it like Citadel", which comes down to:
+Neither flag is Citadel. [Parity](https://git.wayne.edu/enterprise-apps/parity) is: it runs the same folder on Citadel's PHP image with its `php.ini` and `vhost.conf`, Citadel's proxy, MySQL 5.6.51, `build.sh`, the deployments, and Laravel's scheduler as Citadel's cron entry, on Windows, macOS and Linux with Podman or Docker. It is a separate install, not a flag, and Sourdough bakes no `parity.json`: `parity init --mysql` reads the folder once and writes `parity.json`, the app's Citadel settings, which you commit. Every Laravel README ends "Run it locally" with "Run it like Citadel", which comes down to:
 
 ```bash
-parity init --from-squire
+parity init --mysql
 parity up
 parity test
 parity down

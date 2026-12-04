@@ -20,11 +20,12 @@ use Waynestate\Sourdough\PlaybookMode;
  * with Parity, inside "Run it locally", beside the everyday bench.
  *
  * Parity is a separate install, so Sourdough bakes no parity.json: the
- * README names `parity init --from-squire` once, then `parity up`,
- * `parity test` and `parity down`. When the kit's local-running files left
- * Squire (D-095), the section lost the commands that read them; this test
- * holds the README to the four remaining commands and the bake to the
- * absence of the five files it no longer ships.
+ * README names `parity init` once (`parity init --mysql` in the Laravel
+ * shapes), then `parity up`, `parity test` and `parity down`. When the
+ * kit's local-running files left Squire (D-095), the section lost the
+ * commands that read them; this test holds the README to the four
+ * remaining commands and the bake to the absence of the five files it
+ * no longer ships.
  */
 final class ParityReadmeTest extends TestCase
 {
@@ -74,10 +75,12 @@ final class ParityReadmeTest extends TestCase
 
         self::assertSame(1, substr_count($readme, self::HEADING), 'one Parity section');
         self::assertStringContainsString('[Parity](https://git.wayne.edu/enterprise-apps/parity)', $section);
-        foreach (['parity init --from-squire', 'parity up', 'parity test', 'parity down'] as $command) {
+        foreach (['parity init', 'parity up', 'parity test', 'parity down'] as $command) {
             self::assertStringContainsString($command, $section, $command);
         }
-        self::assertMatchesRegularExpression('/^parity init --from-squire$/m', $section, 'parity init runs as its own line');
+        $init = str_starts_with($shape, 'laravel') ? 'parity init --mysql' : 'parity init';
+        self::assertMatchesRegularExpression('/^' . preg_quote($init, '/') . '$/m', $section, 'parity init runs as its own line');
+        self::assertStringNotContainsString('--from-squire', $section, 'the bake has no Squire kit for --from-squire to read');
         self::assertStringContainsString('separate install', $section, 'Parity is never a hard dependency');
 
         // The kit's local-running files left Squire 0.12; the bake ships

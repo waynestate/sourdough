@@ -10,6 +10,12 @@ description: All notable changes to this project.
 All notable changes to Sourdough are recorded here. The format follows Keep a Changelog; the project follows Semantic
 Versioning once 1.0 is out.
 
+## Unreleased
+
+### Fixed
+
+- Fixed: every shape's README, the `--docker` and `--sail` sections and the Laravel guide said `parity init --from-squire`, which stops with "no Squire parity kit" on an app baked since Squire 0.12.0 left the kit out. They now say `parity init` (raw shapes) or `parity init --mysql` (Laravel shapes), which read the folder itself. Apps already baked: use the same command; nothing else changes.
+
 ## 1.1.1 (2026-12-03)
 
 ### Changed
