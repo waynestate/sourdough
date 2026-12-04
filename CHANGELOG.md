@@ -3,6 +3,12 @@
 All notable changes to Sourdough are recorded here. The format follows Keep a Changelog; the project follows Semantic
 Versioning once 1.0 is out.
 
+## Unreleased
+
+### Fixed
+
+- Docs: the quick start guide says `parity init` (`--mysql` in the Laravel shapes), as the baked READMEs do since 1.1.2.
+
 ## 1.1.2 (2026-12-04)
 
 ### Fixed
