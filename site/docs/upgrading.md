@@ -33,10 +33,16 @@ sourdough --version
 Expected for the current release:
 
 ```
-Sourdough 1.1.1
+Sourdough 1.1.2
 ```
 
 Then read the section for the version you are moving to.
+
+## 1.1.2 (2026-12-04) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-1-2-2026-12-04)
+
+Every shape's README said `parity init --from-squire` in "Run it like Citadel", which stops with "no Squire parity kit" on an app baked since Squire 0.12.0 left the kit out. The README now says `parity init` (raw shapes) or `parity init --mysql` (Laravel shapes).
+
+**What changes for an app baked with an older version:** nothing is required. To run it with Parity, use `parity init` (or `parity init --mysql` for a Laravel app) instead of `parity init --from-squire`, and fix the line in your README if you like.
 
 ## 1.1.1 (2026-12-03) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-1-1-2026-12-03)
 
