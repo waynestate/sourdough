@@ -366,16 +366,23 @@ final class PhpFloorTest extends TestCase
 
     /**
      * The Docker base and the Sail runtime stay pinned (by digest, moved by
-     * Renovate), but they must be a line the policy's matrix tests.
+     * Renovate), but they must be a line the policy's matrix tests. The Docker
+     * base may also be PHP 8.6, the stack's current PHP, which the policy
+     * matrix does not list yet; remove that exception when the bundled policy
+     * adds 8.6.
      */
     public function testTheDockerBaseAndSailRuntimeAreOnThePolicyMatrix(): void
     {
         $versions = PhpFloor::forPermutation(Permutation::LaravelInertia)->versions;
 
         $dockerfile = (string) file_get_contents(dirname(__DIR__) . '/templates/docker/Dockerfile');
-        self::assertSame(2, preg_match_all('/^FROM php:(\d+\.\d+)-/m', $dockerfile, $matches));
+        self::assertSame(2, preg_match_all('/^FROM php:(\d+\.\d+)(?:\.\d+)?-/m', $dockerfile, $matches));
         foreach ($matches[1] as $line) {
-            self::assertContains($line, $versions, 'the Docker base PHP ' . $line);
+            self::assertContains(
+                $line,
+                array_merge($versions, ['8.6']),
+                'the Docker base PHP ' . $line . ' (the policy matrix, or 8.6, the stack\'s current PHP by D-198, until the policy lists it)',
+            );
         }
 
         self::assertContains(SailScaffold::SAIL_RUNTIME, $versions, 'the Sail runtime');
