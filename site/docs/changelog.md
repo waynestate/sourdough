@@ -14,6 +14,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
+- Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 
 ### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
