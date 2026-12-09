@@ -12,6 +12,8 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
+
 ## 1.2.1 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-1-2026-12-09)
 
 ### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)

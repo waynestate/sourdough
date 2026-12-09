@@ -5,6 +5,8 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+- Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
+
 ## 1.2.1 (2026-12-09)
 
 ### Changed
