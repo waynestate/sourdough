@@ -47,10 +47,10 @@ sourdough --version
 Expected:
 
 ```
-Sourdough 1.2.1
+Sourdough 1.2.2
 ```
 
-The CLI is a Symfony Console application named Sourdough, version 1.2.1 (`bin/sourdough`), so `--version` prints the name and the version.
+The CLI is a Symfony Console application named Sourdough, version 1.2.2 (`bin/sourdough`), so `--version` prints the name and the version.
 
 ## Update notice [#](https://sourdough.apps.wayne.edu/docs/install.html#update-notice)
 

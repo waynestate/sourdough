@@ -5,6 +5,10 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.2 (2026-12-09)
+
+### Changed
+
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: the Squire copy in `templates/squire/` is exported on the 8.6r1 line (Squire 0.13.2): the fallback base is php:8.6.0-apache pinned by digest and the comments name 8.6r1, no longer 8.4r5. `sourdough feed` brings it to an app.
 
