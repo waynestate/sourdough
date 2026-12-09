@@ -13,16 +13,12 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 ## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
 ## 1.2.1 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-1-2026-12-09)
+
 ### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
-
-- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
-
-## 1.2.0 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-0-2026-12-09)
-
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-1)
 
 - Changed: the Laravel + Inertia template moves its lint plugin to eslint-plugin-vue ^10.0.0 (10.13.0 in its lock); the template lint config needed no change.
 - Changed: the bundled Squire kit (templates/squire) is Squire 0.13.1: a Laravel release now stops when APP_ENV is set to anything but production (D-133), so an app baked from this version fails its release on a staging APP_ENV instead of warning.
+- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 
 ## 1.2.0 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-0-2026-12-09)
 
