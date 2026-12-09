@@ -22,7 +22,7 @@ final class PreflightPinTest extends TestCase
 {
     private const TAG = '0.15.0';
 
-    private const SHA = '33c52163f1d1339110958a06aeedbf08de3a2ed4';
+    private const SHA = '8c31969773afb7666da75e6f5347a153fbe8f666';
 
     /** Preflight 0.3.0's components that pull from Docker Hub and take image_prefix. */
     private const DOCKER_HUB_COMPONENTS = [
