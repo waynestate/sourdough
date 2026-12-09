@@ -12,6 +12,10 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+### Changed
+
+- Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
+
 ### Fixed
 
 - Docs: the quick start guide says `parity init` (`--mysql` in the Laravel shapes), as the baked READMEs do since 1.1.2.
