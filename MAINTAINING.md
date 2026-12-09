@@ -70,7 +70,7 @@ With `SMOKE_FEED_FROM` set to a release (for example `0.1.6`), the gate also bak
 
 Each step prints `ok`; the first `FAIL` stops the run and shows the command's tail. A shape is claimed in the docs only when its smoke is green.
 
-Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.5, composer 2 and node 22, so the bake is identical everywhere:
+Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.6, composer 2 and node 22, so the bake is identical everywhere:
 
 Linux and macOS:
 
@@ -103,7 +103,7 @@ The `--sail` and `--docker` output is checked by tests and by the proof's oven r
 
 The base images in `templates/docker/Dockerfile` are pinned by manifest-list digest, so one pin resolves natively on amd64 and arm64. To bump a pin:
 
-1. Run `docker buildx imagetools inspect <tag>` for the tag you want (for example `php:8.5-cli-trixie`) and copy the manifest-list digest, the `sha256:` value on the top `Digest:` line, not the per-architecture digests listed below it.
+1. Run `docker buildx imagetools inspect <tag>` for the tag you want (for example `php:8.6.0-cli-trixie`) and copy the manifest-list digest, the `sha256:` value on the top `Digest:` line, not the per-architecture digests listed below it.
 2. Replace the digest on the matching `FROM` line, add a CHANGELOG line, and commit.
 
 A digest pin never moves on its own, so schedule these bumps (for example when a new patch release lands on the line) to pick up security fixes inside the image.

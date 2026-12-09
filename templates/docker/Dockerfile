@@ -12,14 +12,15 @@
 
 FROM composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 AS composer-bin
 
-FROM php:8.5-cli-trixie@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618 AS dev
+# PHP 8.6 is ZTS (Citadel's php-apache:8.6r1 is too) and ships without pecl and mbstring; mbstring is built below.
+FROM php:8.6.0-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 AS dev
 # The dev container runs as root on purpose: it is local only, and Docker Desktop
 # bind mounts show files as root-owned, so a non-root user cannot write .env,
 # storage or bootstrap/cache.
 ENV COMPOSER_ALLOW_SUPERUSER=1
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git unzip libicu-dev libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql intl zip bcmath pcntl \
+    && apt-get install -y --no-install-recommends ca-certificates curl git unzip libicu-dev libzip-dev libonig-dev \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql intl zip bcmath pcntl mbstring \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer-bin /usr/bin/composer /usr/local/bin/composer
 COPY --from=node:22.23.5-trixie@sha256:c103d7b5aa3bf627c8b98db941d52556f04e0b5d9352b3d7b6391245d26620f8 /usr/local/bin/node /usr/local/bin/node
@@ -31,10 +32,11 @@ WORKDIR /app
 EXPOSE 8000
 CMD ["sh", "-c", "[ -f vendor/autoload.php ] || composer install --no-interaction; [ -f .env ] || cp .env.example .env; grep -q '^APP_KEY=base64:' .env || php artisan key:generate --force; php artisan migrate --force; exec php artisan serve --host=0.0.0.0 --port=8000"]
 
-FROM php:8.5-apache-trixie@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1 AS prod
+# PHP 8.6 is ZTS (Citadel's php-apache:8.6r1 is too) and ships without pecl and mbstring; mbstring is built below.
+FROM php:8.6.0-apache-trixie@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff AS prod
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates git unzip libicu-dev libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql intl zip bcmath \
+    && apt-get install -y --no-install-recommends ca-certificates git unzip libicu-dev libzip-dev libonig-dev \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql intl zip bcmath mbstring \
     && a2enmod rewrite headers \
     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && sed -ri 's/Listen 80$/Listen 8080/' /etc/apache2/ports.conf \

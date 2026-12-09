@@ -1,13 +1,16 @@
-# The smoke gate image for scripts/smoke-shape.sh: php 8.5, composer 2 and
+# The smoke gate image for scripts/smoke-shape.sh: php 8.6, composer 2 and
 # node 22 in one place, so a shape can be baked and checked identically
 # everywhere. Tags are pinned; bump them deliberately.
-FROM php:8.5-cli-trixie
+FROM php:8.6.0-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
 
 # git lets Composer fall back to source installs; ca-certificates and curl
 # are needed by Composer itself; unzip lets Composer open dist archives,
-# since the php base image ships without the zip extension.
+# since the php base image ships without the zip extension. mbstring is built
+# because the php 8.6 base image ships without it and Composer's platform
+# check for Laravel and PHPUnit needs it.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git unzip \
+    && apt-get install -y --no-install-recommends ca-certificates curl git unzip libonig-dev \
+    && docker-php-ext-install -j"$(nproc)" mbstring \
     && rm -rf /var/lib/apt/lists/*
 
 # Composer 2, the same pin the CI files use.
