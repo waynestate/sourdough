@@ -321,7 +321,7 @@ final class UpdateNoticeTest extends TestCase
         copy(dirname(__DIR__) . '/../bin/sourdough', $bin . '/sourdough');
         file_put_contents($home . '/vendor/autoload.php', "<?php require '" . dirname(__DIR__) . "/../vendor/autoload.php';\n");
 
-        // 1.9.9 stays on the same major as the running 1.1.2, so the line
+        // 1.9.9 stays on the same major as the running 1.2.0, so the line
         // carries no upgrading link.
         $cacheDir = $home . '/cache';
         $file = $cacheDir . '/waynestate/sourdough/update-check.json';
@@ -342,7 +342,7 @@ final class UpdateNoticeTest extends TestCase
         $lines = array_values(array_filter(explode("\n", $stderrOn), static fn(string $line): bool => $line !== ''));
         self::assertCount(1, $lines, "stderr: {$stderrOn}");
         self::assertSame(
-            'sourdough 1.1.2 is out of date: 1.9.9 is the newest release. Update: composer update waynestate/sourdough',
+            'sourdough 1.2.0 is out of date: 1.9.9 is the newest release. Update: composer update waynestate/sourdough',
             $lines[0],
         );
     }
