@@ -26,10 +26,14 @@ sourdough --version
 Expected for the current release:
 
 ```
-Sourdough 1.2.0
+Sourdough 1.2.1
 ```
 
 Then read the section for the version you are moving to.
+
+## 1.2.1 (2026-12-09)
+
+The bundled Squire kit is 0.13.1: a Laravel release stops when `APP_ENV` is set to anything but `production` (D-133). **What changes for an app baked with an older version:** set `APP_ENV=production` in the Citadel dashboard, pre-production too, before the next release; `sourdough feed` brings the new release script.
 
 ## 1.2.0 (2026-12-09)
 
