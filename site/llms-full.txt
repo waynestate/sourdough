@@ -274,7 +274,7 @@ The `stack-composer-cache` volume keeps Composer's downloads between runs; Docke
 
 The proof harness runs that gate on every shape and every Laravel shape in each oven, one after another in Docker: it bakes each with this checkout, checks the manifest, feeds a bake of the last release forward, installs the app, runs its own suite, PROCTOR and `composer ci`, then boots it and fetches its front page. `sh scripts/proof.sh` on Linux and macOS, `.\scripts\proof.ps1` on Windows. What each run proves, and the Last run table, are on the [Proof](https://github.com/waynestate/sourdough/blob/HEAD/docs/reference/proof.md) page.
 
-The site accessibility gate runs Preflight's own a11y checker (vendored in `tools/a11y/check.mjs` from the 0.14.0 tag CI pins, held there by `tests/A11yCheckerPinTest.php`) over every page under `site/` in Docker, in light and dark at 320 px and 1280 px with the WCAG 1.4.10 reflow check: `sh scripts/a11y.sh` from Git Bash, Linux or macOS, `scripts\a11y.ps1` on Windows. It uses the same image and inputs as the a11y job in CI, so a page that passes here passes the pipeline.
+The site accessibility gate runs Preflight's own a11y checker (vendored in `tools/a11y/check.mjs` from the 0.15.0 tag CI pins, held there by `tests/A11yCheckerPinTest.php`) over every page under `site/` in Docker, in light and dark at 320 px and 1280 px with the WCAG 1.4.10 reflow check: `sh scripts/a11y.sh` from Git Bash, Linux or macOS, `scripts\a11y.ps1` on Windows. It uses the same image and inputs as the a11y job in CI, so a page that passes here passes the pipeline.
 
 #### Tests in the apps it bakes
 
@@ -470,7 +470,7 @@ Baker's percentages, roughly. The parts are Composer packages, so `composer upda
 | 75% Water | [SESAME](https://sesame.apps.wayne.edu/) | Sign-in. The fake driver in development; the cas driver in production, with `SESAME_CAS_URL` and `SESAME_SERVICE_URL`. |
 | 2% Salt | [HELMET](https://helmet.apps.wayne.edu/) | The runtime baseline: security headers, session cookie flags, trusted proxies from `HELMET_PROXIES`, and `/up` answering `200 ok`. Every shape answers `/ready` too: in the Laravel shapes it answers 503 while the database, the cache or the scheduler is down, and the raw shapes add their own checks as the app grows. |
 | 20% Levain | [PROCTOR](https://proctor.apps.wayne.edu/) | The standards check. CI runs `vendor/bin/proctor check` on every push. The release script asks `proctor gate` for a go or no-go too, as a report unless you set `SQUIRE_PROCTOR=enforce`. |
-| 1 Oven | [Preflight](https://preflight.apps.wayne.edu/) | CI from `.gitlab-ci.yml`, pinned to Preflight 0.14.0: PROCTOR, tests on PHP 8.3, 8.4 and 8.5, a Composer audit, an accessibility check of your own pages at WCAG 2.2 AA that blocks, a bill of materials and a Gitleaks secret scan. |
+| 1 Oven | [Preflight](https://preflight.apps.wayne.edu/) | CI from `.gitlab-ci.yml`, pinned to Preflight 0.15.0: PROCTOR, tests on PHP 8.3, 8.4 and 8.5, a Composer audit, an accessibility check of your own pages at WCAG 2.2 AA that blocks, a bill of materials and a Gitleaks secret scan. |
 | 1 Recipe | [CREED](https://creed.apps.wayne.edu/) | The rules the loaf is judged by. Every bake reads its PHP floor from CREED's policy, and PROCTOR grades the app against the same file. |
 | 1 Basket | Release script | `build.sh` and `scripts/release.sh` come from Squire and run on Citadel at build and release time. Off Citadel, the app reads the same environment variables on OpenShift, Coolify or raw Docker. |
 | 1 Pinch | [ADVISOR](https://advisor.apps.wayne.edu/) | For your AI assistant: the stack's MCP server, in `require-dev`, answers from the stack's own docs. `--no-advisor` leaves it out. |
@@ -835,8 +835,13 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
 ### 1.2.1 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-1-2026-12-09)
-
 #### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
+
+- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
+
+### 1.2.0 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-0-2026-12-09)
+
+#### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-1)
 
 - Changed: the Laravel + Inertia template moves its lint plugin to eslint-plugin-vue ^10.0.0 (10.13.0 in its lock); the template lint config needed no change.
 - Changed: the bundled Squire kit (templates/squire) is Squire 0.13.1: a Laravel release now stops when APP_ENV is set to anything but production (D-133), so an app baked from this version fails its release on a staging APP_ENV instead of warning.
@@ -1554,7 +1559,7 @@ Strongly recommended: a git.wayne.edu instance runner.
 
 ### On GitLab [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#on-gitlab)
 
-Preflight's `php-test` (PHP 8.3, 8.4, 8.5) and `composer-audit` components, plus a `composer-ci` job. The raw shapes add the `proctor` component; the Laravel shapes run PROCTOR in a `proctor-root` job (`composer proctor`, which is `proctor check`). On the Laravel shapes, `composer-ci` also runs `composer lint:gitlab` in `after_script`, pass or fail, and keeps Pint's findings as a Code Quality report (`pint-codequality.json`, seven days), so a merge request shows them in its widget. Every shape also includes three gates, `sbom`, `secret-detection` and `a11y`, and ships a `.deploy` template for deploy jobs; they are described below. The Laravel shapes also include `mysql56-migrate`: their tests run on SQLite, which accepts DDL that MySQL 5.6 rejects at deploy, so the job runs `php artisan migrate` against a real MySQL 5.6.51 service instead; the official 5.6 images are amd64 only, so it runs on an `amd64`-tagged runner. Every include is pinned to the Preflight 0.14.0 release commit (`55d96f52a4a4610a5ff8913e94b9dac0a5292637`), with the tag in a trailing comment. The templates keep a schedule as the app's full nightly run: they pin Preflight 0.14.0 but do not take the stack's fast and full tiers (D-176), which are for the stack's own repos.
+Preflight's `php-test` (PHP 8.3, 8.4, 8.5) and `composer-audit` components, plus a `composer-ci` job. The raw shapes add the `proctor` component; the Laravel shapes run PROCTOR in a `proctor-root` job (`composer proctor`, which is `proctor check`). On the Laravel shapes, `composer-ci` also runs `composer lint:gitlab` in `after_script`, pass or fail, and keeps Pint's findings as a Code Quality report (`pint-codequality.json`, seven days), so a merge request shows them in its widget. Every shape also includes three gates, `sbom`, `secret-detection` and `a11y`, and ships a `.deploy` template for deploy jobs; they are described below. The Laravel shapes also include `mysql56-migrate`: their tests run on SQLite, which accepts DDL that MySQL 5.6 rejects at deploy, so the job runs `php artisan migrate` against a real MySQL 5.6.51 service instead; the official 5.6 images are amd64 only, so it runs on an `amd64`-tagged runner. Every include is pinned to the Preflight 0.15.0 release commit (`8c31969773afb7666da75e6f5347a153fbe8f666`), with the tag in a trailing comment. The templates keep a schedule as the app's full nightly run: they pin Preflight 0.15.0 but do not take the stack's fast and full tiers (D-176), which are for the stack's own repos.
 
 ### One pipeline per push [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#one-pipeline-per-push)
 
@@ -1662,11 +1667,11 @@ The `a11y` component pulls Microsoft's Playwright image from mcr.microsoft.com, 
 
 ### On GitHub [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#on-github)
 
-`.github/workflows/ci.yml` calls Preflight's reusable workflow with `composer ci`, pinned to Preflight 0.14.0's release commit, the same release as the GitLab pipeline.
+`.github/workflows/ci.yml` calls Preflight's reusable workflow with `composer ci`, pinned to Preflight 0.15.0's release commit, the same release as the GitLab pipeline.
 
 ### What green means [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#what-green-means)
 
-Green means `composer ci` passed on all three PHP versions on both.
+Green means `composer ci` passed on all four PHP versions on both.
 
 ### The smoke jobs on CI [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-smoke-jobs-on-ci)
 
@@ -2973,9 +2978,9 @@ The `stack-composer-cache` volume keeps Composer's downloads between runs; Docke
 
 ### CI [#](https://sourdough.apps.wayne.edu/docs/maintaining.html#ci)
 
-- **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5) and `composer-audit` components, plus a `composer-ci` job.
-- **GitHub:** `.github/workflows/ci.yml` calls Preflight's reusable workflow with `composer ci`, pinned to Preflight 0.14.0's release commit, the same release GitLab runs.
-- Green means `composer ci` passed on all three PHP versions on both.
+- **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5, 8.6) and `composer-audit` components, plus a `composer-ci` job.
+- **GitHub:** `.github/workflows/ci.yml` calls Preflight's reusable workflow with `composer ci`, pinned to Preflight 0.15.0's release commit, the same release GitLab runs.
+- Green means `composer ci` passed on all four PHP versions on both.
 
 ### Smoke gate [#](https://sourdough.apps.wayne.edu/docs/maintaining.html#smoke-gate)
 
@@ -3931,7 +3936,7 @@ sourdough new my-app --inertia
 | Stack packages | HELMET `^1.3`, SESAME `^0.7`, PROCTOR `^0.15`, and in the Laravel shapes CREED `^0.1.8` (PROCTOR's `composer proctor` script is plain `proctor check`: PROCTOR refuses `--policy` in CI since 0.6 and finds CREED's released policy in `vendor/waynestate/creed` by itself; 0.7 adds `proctor gate`, which the Squire kit's release script runs; 0.8 fails a deploy script with Windows line endings; 0.9 fails two paths that differ only by case; 0.10 warns on a secret-looking `VITE_` variable; 0.11 adds `--record`; 0.12 warns when `composer.json` sets no release cooldown and when git does not track `composer.lock`; 0.13 compares the release cooldown with the CREED policy; 0.14 warns when a script in `scripts/` has no `.ps1` or `.sh` twin). The raw shapes also require Guzzle and `nyholm/psr7`, the HTTP client and factory the cas driver checks tickets with |
 | Playbook | `waynestate/playbook` in `require`, a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section that explains how to get read access |
 | ADVISOR | `waynestate/advisor` in `require-dev`, `.mcp.json` git-ignored (a client config starts a program for whoever opens the project), a README "ADVISOR" section; install with `php vendor/bin/advisor install --client=claude --write` |
-| Preflight | `.gitlab-ci.yml` pins the Preflight CI components to the 0.14.0 release SHA (`55d96f52a4a4610a5ff8913e94b9dac0a5292637`, with the tag in a trailing comment), which PROCTOR's `preflight-pinned` check accepts on every PROCTOR the shapes allow (0.4 to 0.7 want a 40-hex SHA; 0.8 also takes a release tag). The includes pass no `image` inputs, so each component runs its own default image, pinned by digest inside that release, and the ones that pull from Docker Hub pass `image_prefix: "${IMAGE_PREFIX}"`, so the components and the app's own jobs pull through the same Dependency Proxy rule (`a11y` pulls Playwright's image from Microsoft's registry and takes none) |
+| Preflight | `.gitlab-ci.yml` pins the Preflight CI components to the 0.15.0 release SHA (`8c31969773afb7666da75e6f5347a153fbe8f666`, with the tag in a trailing comment), which PROCTOR's `preflight-pinned` check accepts on every PROCTOR the shapes allow (0.4 to 0.7 want a 40-hex SHA; 0.8 also takes a release tag). The includes pass no `image` inputs, so each component runs its own default image, pinned by digest inside that release, and the ones that pull from Docker Hub pass `image_prefix: "${IMAGE_PREFIX}"`, so the components and the app's own jobs pull through the same Dependency Proxy rule (`a11y` pulls Playwright's image from Microsoft's registry and takes none) |
 | CI gates | every shape's `.gitlab-ci.yml` includes Preflight's `sbom` (Composer SBOM), `secret-detection` (Gitleaks) and `a11y` (axe-core at WCAG 2.2 AA over `a11y-site/`, which the `a11y-pages` job fills by booting the app with SESAME's fake driver and saving each page in `A11Y_PATHS`), and carries a hidden `.deploy` template that runs only on protected refs and never for a merge request; the three Laravel shapes also include `mysql56-migrate`, which runs `php artisan migrate` against a real MySQL 5.6.51 service on an `amd64`-tagged runner, because the tests' SQLite accepts DDL that 5.6 rejects. `tests/TemplateCiGatesTest.php` holds all five shapes to it; see [CI](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-accessibility-gate) |
 | Oracle | wired but dormant: `ORACLE_USERNAME`, `ORACLE_PASSWORD`, and either `ORACLE_TNS` or `ORACLE_HOST`, `ORACLE_PORT`, `ORACLE_SERVICE_NAME` ship commented out in `.env.example`; while they are empty, nothing connects and nothing errors. Laravel apps check the wiring with `php artisan oracle:check` |
 | PHP floor | `require.php`, `config.platform.php`, the `.gitlab-ci.yml` test matrix and the README's test-suite line, read from CREED's `policy.json` at bake time (today `^8.3`, `8.3.0`, tested on 8.3, 8.4 and 8.5). The templates carry those values as the pinned fallback for a policy that cannot be read. The Docker base and the Sail runtime stay pinned, and a test holds them to a line the matrix tests. See [The PHP floor](https://sourdough.apps.wayne.edu/docs/guides/support.html#the-php-floor) |
@@ -4181,7 +4186,7 @@ Exits 0 when the committed copy matches.
 
 #### PROCTOR's `preflight-pinned` check warns on a bare tag [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#proctor-s-preflight-pinned-check-warns-on-a-bare-tag)
 
-Cause: PROCTOR 0.4 to 0.7's `preflight-pinned` check wants a 40-hex SHA and warns on a bare tag (0.8 also accepts a full release tag such as `@0.3.0`, and still warns on a branch, `~latest` or a partial version such as `0.3`). New apps pin the Preflight CI components to the 0.14.0 release SHA (`55d96f52a4a4610a5ff8913e94b9dac0a5292637`, with the tag in a trailing comment), which every PROCTOR accepts.
+Cause: PROCTOR 0.4 to 0.7's `preflight-pinned` check wants a 40-hex SHA and warns on a bare tag (0.8 also accepts a full release tag such as `@0.3.0`, and still warns on a branch, `~latest` or a partial version such as `0.3`). New apps pin the Preflight CI components to the 0.15.0 release SHA (`8c31969773afb7666da75e6f5347a153fbe8f666`, with the tag in a trailing comment), which every PROCTOR accepts.
 
 Fix: pin the Preflight component includes to the release SHA, with the tag in a trailing comment. Moving a pin is a deliberate commit.
 

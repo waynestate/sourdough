@@ -16,7 +16,7 @@ Strongly recommended: a git.wayne.edu instance runner.
 
 ## On GitLab [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#on-gitlab)
 
-Preflight's `php-test` (PHP 8.3, 8.4, 8.5) and `composer-audit` components, plus a `composer-ci` job. The raw shapes add the `proctor` component; the Laravel shapes run PROCTOR in a `proctor-root` job (`composer proctor`, which is `proctor check`). On the Laravel shapes, `composer-ci` also runs `composer lint:gitlab` in `after_script`, pass or fail, and keeps Pint's findings as a Code Quality report (`pint-codequality.json`, seven days), so a merge request shows them in its widget. Every shape also includes three gates, `sbom`, `secret-detection` and `a11y`, and ships a `.deploy` template for deploy jobs; they are described below. The Laravel shapes also include `mysql56-migrate`: their tests run on SQLite, which accepts DDL that MySQL 5.6 rejects at deploy, so the job runs `php artisan migrate` against a real MySQL 5.6.51 service instead; the official 5.6 images are amd64 only, so it runs on an `amd64`-tagged runner. Every include is pinned to the Preflight 0.14.0 release commit (`55d96f52a4a4610a5ff8913e94b9dac0a5292637`), with the tag in a trailing comment. The templates keep a schedule as the app's full nightly run: they pin Preflight 0.14.0 but do not take the stack's fast and full tiers (D-176), which are for the stack's own repos.
+Preflight's `php-test` (PHP 8.3, 8.4, 8.5) and `composer-audit` components, plus a `composer-ci` job. The raw shapes add the `proctor` component; the Laravel shapes run PROCTOR in a `proctor-root` job (`composer proctor`, which is `proctor check`). On the Laravel shapes, `composer-ci` also runs `composer lint:gitlab` in `after_script`, pass or fail, and keeps Pint's findings as a Code Quality report (`pint-codequality.json`, seven days), so a merge request shows them in its widget. Every shape also includes three gates, `sbom`, `secret-detection` and `a11y`, and ships a `.deploy` template for deploy jobs; they are described below. The Laravel shapes also include `mysql56-migrate`: their tests run on SQLite, which accepts DDL that MySQL 5.6 rejects at deploy, so the job runs `php artisan migrate` against a real MySQL 5.6.51 service instead; the official 5.6 images are amd64 only, so it runs on an `amd64`-tagged runner. Every include is pinned to the Preflight 0.15.0 release commit (`8c31969773afb7666da75e6f5347a153fbe8f666`), with the tag in a trailing comment. The templates keep a schedule as the app's full nightly run: they pin Preflight 0.15.0 but do not take the stack's fast and full tiers (D-176), which are for the stack's own repos.
 
 ## One pipeline per push [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#one-pipeline-per-push)
 
@@ -124,11 +124,11 @@ The `a11y` component pulls Microsoft's Playwright image from mcr.microsoft.com, 
 
 ## On GitHub [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#on-github)
 
-`.github/workflows/ci.yml` calls Preflight's reusable workflow with `composer ci`, pinned to Preflight 0.14.0's release commit, the same release as the GitLab pipeline.
+`.github/workflows/ci.yml` calls Preflight's reusable workflow with `composer ci`, pinned to Preflight 0.15.0's release commit, the same release as the GitLab pipeline.
 
 ## What green means [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#what-green-means)
 
-Green means `composer ci` passed on all three PHP versions on both.
+Green means `composer ci` passed on all four PHP versions on both.
 
 ## The smoke jobs on CI [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-smoke-jobs-on-ci)
 
