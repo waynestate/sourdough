@@ -18,7 +18,7 @@ A starter you feed: `sourdough new` makes a Wayne State app with the stack alrea
 
 Checks: `composer ci` (the same command runs on GitLab and GitHub).
 
-Status: 1.1.2 (2026-12-04), MIT license: Pinstripe 0.4 in every shape (an app that joins SQL from strings fails PHPStan until it binds values instead), Pint's findings in the merge request widget on the Laravel shapes, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. What changed is in the [changelog](https://github.com/waynestate/sourdough/blob/HEAD/CHANGELOG.md); what a feed brings is in [Upgrading](https://github.com/waynestate/sourdough/blob/HEAD/docs/upgrading.md).
+Status: 1.2.0 (2026-12-09), MIT license: Pinstripe 0.4 in every shape (an app that joins SQL from strings fails PHPStan until it binds values instead), Pint's findings in the merge request widget on the Laravel shapes, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. What changed is in the [changelog](https://github.com/waynestate/sourdough/blob/HEAD/CHANGELOG.md); what a feed brings is in [Upgrading](https://github.com/waynestate/sourdough/blob/HEAD/docs/upgrading.md).
 
 Every loaf gets proofed before it ships.
 
@@ -216,7 +216,7 @@ The deploy files in your app (`build.sh`, `scripts/release.sh`, the `.squire/` c
 ```
 sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
-git add .sourdough && git commit -m "Adopt with Sourdough 1.1.2"
+git add .sourdough && git commit -m "Adopt with Sourdough 1.2.0"
 sourdough feed --dry-run
 ```
 
@@ -495,7 +495,7 @@ A starter you never feed goes flat. Every app Sourdough makes carries `.sourdoug
    Adoption papers an old course finder, taken in
    ```
    $ sourdough adopt --shape raw
-   Adopting "course-finder" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.1.2.
+   Adopting "course-finder" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.2.0.
    Compared your app with a fresh raw bake: 41 template files.
    
      yours    composer.json     differs from the template: yours, never overwritten
@@ -507,7 +507,7 @@ A starter you never feed goes flat. Every app Sourdough makes carries `.sourdoug
    
    Adopted: 35 match, 2 yours, 2 seeded, 2 missing. Wrote .sourdough/manifest.json.
    Files the template does not ship are not recorded: Sourdough never reads or touches them.
-   Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.1.2"
+   Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.2.0"
          then sourdough feed --dry-run lists the 2 files the first feed adds.
    ```
 3. Any day the poke test
@@ -521,7 +521,7 @@ A starter you never feed goes flat. Every app Sourdough makes carries `.sourdoug
    $ sourdough check
    Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
    Manifest:    clean: every managed file matches the manifest
-   Feed:        fresh: nothing to feed from Sourdough 1.1.2
+   Feed:        fresh: nothing to feed from Sourdough 1.2.0
    OK: the raw app is fed and supported.
    ```
 4. Feeding
@@ -1397,7 +1397,7 @@ Here is a small, older raw PHP app, `parking-permits`, with a hand-built `public
 
 ```
 $ sourdough adopt --shape raw
-Adopting "parking-permits" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.1.2.
+Adopting "parking-permits" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.2.0.
 Compared your app with a fresh raw bake: 36 template files.
 
   yours    composer.json              differs from the template: yours, never overwritten
@@ -1424,7 +1424,7 @@ Compared your app with a fresh raw bake: 36 template files.
 
 Adopted: 0 match, 3 yours, 1 seeded, 32 missing. Wrote .sourdough/manifest.json.
 Files the template does not ship are not recorded: Sourdough never reads or touches them.
-Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.1.2"
+Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.2.0"
       then sourdough feed --dry-run lists the 32 files the first feed adds.
 ```
 
@@ -1447,7 +1447,7 @@ A vendored Squire kit gets a note too. When `.squire.json` says an older kit tha
 
 ```
 git add .sourdough
-git commit -m "Adopt with Sourdough 1.1.2"
+git commit -m "Adopt with Sourdough 1.2.0"
 ```
 
 The adoption is its own commit, so `git revert` takes it back cleanly. Commit the manifest and do not hand-edit it: it is the starter's memory.
@@ -1462,7 +1462,7 @@ The first feed adds every `missing` file. A raw app that had lost its `.gitlab-c
 
 ```
 $ sourdough feed --dry-run
-Would feed the raw app: Sourdough 1.1.2 to 1.1.2 (dry run: nothing written)
+Would feed the raw app: Sourdough 1.2.0 to 1.2.0 (dry run: nothing written)
   add       .gitlab-ci.yml (new in the template)
   add       phpstan.neon (new in the template)
 Plan: 2 add.
@@ -1497,7 +1497,7 @@ A `yours` file is never written, merged or reported, until the day your copy equ
 
 ```
 $ sourdough feed --dry-run
-Would feed the raw app: Sourdough 1.1.2 to 1.1.2 (dry run: nothing written)
+Would feed the raw app: Sourdough 1.2.0 to 1.2.0 (dry run: nothing written)
   record    composer.json (your file now matches the template's: Sourdough manages it from here)
 Plan: 1 record.
 Run sourdough feed without --dry-run to apply it.
@@ -1918,7 +1918,7 @@ sourdough check
 ```
 Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
 Manifest:    clean: every managed file matches the manifest
-Feed:        fresh: nothing to feed from Sourdough 1.1.2
+Feed:        fresh: nothing to feed from Sourdough 1.2.0
 OK: the raw app is fed and supported.
 ```
 
@@ -2067,7 +2067,7 @@ Feed needs a manifest. An app without one gets exit `2`, with the way in: `sourd
 ```
 sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
-git add .sourdough && git commit -m "Adopt with Sourdough 1.1.2"
+git add .sourdough && git commit -m "Adopt with Sourdough 1.2.0"
 sourdough feed --dry-run
 ```
 
@@ -2837,7 +2837,7 @@ The step-by-step version is the [Quick start](https://sourdough.apps.wayne.edu/d
 
 ### Status [#](https://sourdough.apps.wayne.edu/docs/#status)
 
-Version 1.1.2 (2026-12-04), MIT license: Pinstripe 0.4 and ADVISOR 0.4 in every shape, Pint's findings in the merge request widget on the Laravel shapes, Preflight 0.5.0 pins, Squire 0.10.5's kit, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. Pinstripe 0.3 fails an app that joins SQL from strings until it binds values instead: [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html#0-4-0-2026-11-09) has the fix. The [changelog](https://sourdough.apps.wayne.edu/docs/changelog.html) lists it all, and [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html) says what a feed brings. Agents: this site ships [llms.txt](https://sourdough.apps.wayne.edu/llms.txt) for LLM readers.
+Version 1.2.0 (2026-12-09), MIT license: Pinstripe 0.4 and ADVISOR 0.4 in every shape, Pint's findings in the merge request widget on the Laravel shapes, Preflight 0.5.0 pins, Squire 0.10.5's kit, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. Pinstripe 0.3 fails an app that joins SQL from strings until it binds values instead: [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html#0-4-0-2026-11-09) has the fix. The [changelog](https://sourdough.apps.wayne.edu/docs/changelog.html) lists it all, and [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html) says what a feed brings. Agents: this site ships [llms.txt](https://sourdough.apps.wayne.edu/llms.txt) for LLM readers.
 
 **On the bench: the five loaves and the feeding schedule**
 
@@ -2898,10 +2898,10 @@ sourdough --version
 Expected:
 
 ```
-Sourdough 1.1.2
+Sourdough 1.2.0
 ```
 
-The CLI is a Symfony Console application named Sourdough, version 1.1.2 (`bin/sourdough`), so `--version` prints the name and the version.
+The CLI is a Symfony Console application named Sourdough, version 1.2.0 (`bin/sourdough`), so `--version` prints the name and the version.
 
 ### Update notice [#](https://sourdough.apps.wayne.edu/docs/install.html#update-notice)
 
@@ -3325,7 +3325,7 @@ A dry run refuses only for the first eight (the shape, the oven, the folder, the
     "name": "course-finder",
     "notes": [],
     "shape": "raw",
-    "sourdough_version": "1.1.2",
+    "sourdough_version": "1.2.0",
     "summary": {
         "match": 33,
         "missing": 1,
@@ -3432,7 +3432,7 @@ The baker's poke test: it puts together `sourdough manifest --check`, `sourdough
 ```
 Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
 Manifest:    clean: every managed file matches the manifest
-Feed:        fresh: nothing to feed from Sourdough 1.1.2
+Feed:        fresh: nothing to feed from Sourdough 1.2.0
 OK: the raw app is fed and supported.
 ```
 
@@ -4438,10 +4438,16 @@ sourdough --version
 Expected for the current release:
 
 ```
-Sourdough 1.1.2
+Sourdough 1.2.0
 ```
 
 Then read the section for the version you are moving to.
+
+### 1.2.0 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-2-0-2026-12-09)
+
+The generated Docker files (`--docker`) now run PHP 8.6.0 (ZTS) and build mbstring, and the bundled Squire kit is 0.13.0, so a new app starts on the Citadel PHP line 8.6r1.
+
+**What changes for an app baked with an older version:** nothing is required. To move on purpose, run `sourdough feed` and rebuild your image.
 
 ### 1.1.2 (2026-12-04) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-1-2-2026-12-04)
 

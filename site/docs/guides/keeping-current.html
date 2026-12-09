@@ -51,7 +51,7 @@
 </code></pre>
 <pre tabindex="0"><code>Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
 Manifest:    clean: every managed file matches the manifest
-Feed:        fresh: nothing to feed from Sourdough 1.1.2
+Feed:        fresh: nothing to feed from Sourdough 1.2.0
 OK: the raw app is fed and supported.
 </code></pre>
 <p>It writes nothing and needs no clean tree, so run it any time. Exit codes: <code>0</code> fed and supported, <code>1</code> needs attention (the app is behind its template, its shape is deprecated, or its Laravel major or PHP floor is past security support; each gets a line under <code>Needs attention:</code>), <code>2</code> tool error. Your own edits to managed files are listed and never fail it, for the reason under <a href="#check-for-drift">Check for drift</a>. <code>--json</code> gives machines the same answer. The two commands it puts together are below; <a href="../reference/commands.html#sourdough-check">Commands</a> has every line it prints.</p>
@@ -261,7 +261,7 @@ the template's version
 <p>Feed needs a manifest. An app without one gets exit <code>2</code>, with the way in: <code>sourdough adopt &lt;dir&gt; --shape &lt;shape&gt;</code> (ADR-0014). Adopt bakes the shape fresh, compares the app with it file by file, and writes the manifest the app would have had: files that match become <code>managed</code>, files that differ stay <code>yours</code> and are never touched, and files the app lacks arrive with the first feed. <a href="./adopt.html">Adopt an existing app</a> walks through it, from picking the shape to the first feed.</p>
 <pre tabindex="0"><code>sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
-git add .sourdough &amp;&amp; git commit -m &quot;Adopt with Sourdough 1.1.2&quot;
+git add .sourdough &amp;&amp; git commit -m &quot;Adopt with Sourdough 1.2.0&quot;
 sourdough feed --dry-run
 </code></pre>
 <p>A <code>yours</code> file gets no step in any feed, so the <code>sourdough-feed</code> job stays green on every release; the day your copy equals the template's, feed records it (<code>record</code>) and manages it from then on.</p>
