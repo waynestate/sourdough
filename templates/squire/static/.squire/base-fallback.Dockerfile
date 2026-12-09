@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 #
 # FALLBACK base image: an approximation of Citadel's PHP image for the app's line
-# (citadel/php-apache:8.4r5) for developers who cannot build or pull the real one. Same official php image,
+# (citadel/php-apache:8.6r1) for developers who cannot build or pull the real one. Same official php image,
 # same users, Apache modules, PHP extensions and Node 22. It leaves out what local work rarely needs: Oracle
 # Instant Client (oci8), imagick and ssmtp. It is NOT the real image, so run the real one before you trust a release.
 # On PHP 8.6 (ZTS, no pecl, no mbstring) the template restores PEAR from PHP's bundled installer, builds mbstring, and
 # builds redis 6.3.0 from its GitHub tag with the remirepo patch in .squire/fallback/patches/php8.6/ until phpredis
 # ships a release that supports 8.6; the fallback still has no oci8, imagick or ssmtp, and no xdebug or pcov on 8.6 (neither has a stable 8.6 release; Citadel's 8.6r1 has neither).
 # Build it, then pass it to .squire/Dockerfile or .squire/portable.Dockerfile as BASE_IMAGE:
-#   docker build -f .squire/base-fallback.Dockerfile -t squire/php-parity-base:8.4r5 .squire
+#   docker build -f .squire/base-fallback.Dockerfile -t squire/php-parity-base:8.6r1 .squire
 
 # Pinned by the digest of each multi-arch list, so the same bytes build on an arm64 laptop or CI runner
 # and an amd64 server. To bump one, see Image hardening in the docs: read the new list's digest with
@@ -16,7 +16,7 @@
 # Every name is written in full, registry and all, because Buildah and Podman refuse a short name (`composer:2`)
 # where their short-name mode is enforcing. Each one is a build argument, so a pull-through proxy or a mirror swaps
 # only the registry part and keeps the tag and digest (Image hardening in the docs has the recipe).
-ARG PHP_IMAGE=docker.io/library/php:8.4.27-apache@sha256:884f64b47174de2c0e813270fe7b24a18605729fcebe201302d98c38805530d0
+ARG PHP_IMAGE=docker.io/library/php:8.6.0-apache@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff
 ARG NODE_IMAGE=docker.io/library/node:22.23.5-trixie-slim@sha256:f0960f8dc047f358e3fb428f36ccba21732194fa5f0cac849f401e63e62fb9e6
 ARG COMPOSER_IMAGE=docker.io/library/composer:2.11.2@sha256:cd3a90dc5624c59a2f9ddf80dad08569f06416db31de519024f249d63bca554b
 FROM ${NODE_IMAGE} AS node

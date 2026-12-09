@@ -21,7 +21,7 @@
         "symfony/http-client": "^7.4",
         "symfony/yaml": "^7.4",
         "waynestate/creed": "^0.1.8",
-        "waynestate/squire": "^0.13.1"
+        "waynestate/squire": "^0.13.2"
     },
     "require-dev": {
         "laravel/pint": "^1.32",
