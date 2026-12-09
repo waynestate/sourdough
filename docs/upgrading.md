@@ -26,10 +26,16 @@ sourdough --version
 Expected for the current release:
 
 ```
-Sourdough 1.1.2
+Sourdough 1.2.0
 ```
 
 Then read the section for the version you are moving to.
+
+## 1.2.0 (2026-12-09)
+
+The generated Docker files (`--docker`) now run PHP 8.6.0 (ZTS) and build mbstring, and the bundled Squire kit is 0.13.0, so a new app starts on the Citadel PHP line 8.6r1.
+
+**What changes for an app baked with an older version:** nothing is required. To move on purpose, run `sourdough feed` and rebuild your image.
 
 ## 1.1.2 (2026-12-04)
 
