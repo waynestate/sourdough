@@ -834,6 +834,8 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: the Laravel + Inertia template moves its lint plugin to eslint-plugin-vue ^10.0.0 (10.13.0 in its lock); the template lint config needed no change.
+
 ### 1.2.0 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-0-2026-12-09)
 
 #### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
