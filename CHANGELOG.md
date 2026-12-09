@@ -5,7 +5,11 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.0 (2026-12-09)
+
 ### Changed
+
+- Changed: the bundled Squire kit (`templates/squire`) is Squire 0.13.0: new apps start on the Citadel PHP line 8.6r1, and the fallback base builds mbstring and phpredis on PHP 8.6 (ZTS).
 
 - Changed: the generated Docker files (`--docker`) and the smoke image run PHP 8.6.0, which is ZTS and ships without pecl and mbstring, so both images now build mbstring; the bases are pinned by multi-arch list digest, as before.
 

@@ -20,15 +20,15 @@
         "symfony/console": "^7.4",
         "symfony/http-client": "^7.4",
         "symfony/yaml": "^7.4",
-        "waynestate/creed": "^0.1.8"
+        "waynestate/creed": "^0.1.8",
+        "waynestate/squire": "^0.13"
     },
     "require-dev": {
         "laravel/pint": "^1.32",
         "league/commonmark": "^2.10",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
-        "waynestate/pinstripe": "^0.4",
-        "waynestate/squire": "^0.12"
+        "waynestate/pinstripe": "^0.4"
     },
     "config": {
         "allow-plugins": {

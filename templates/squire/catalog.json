@@ -91,6 +91,18 @@
             "appMayOwn": false
         },
         {
+            "path": ".squire/fallback/patches/php8.6/README.md",
+            "group": "images",
+            "executable": false,
+            "appMayOwn": false
+        },
+        {
+            "path": ".squire/fallback/patches/php8.6/redis-6.3.0-php86.patch",
+            "group": "images",
+            "executable": false,
+            "appMayOwn": false
+        },
+        {
             "path": ".squire/php.ini",
             "group": "images",
             "executable": false,
@@ -210,6 +222,18 @@
             "path": ".squire/fallback/citadel-deploy",
             "group": "images",
             "executable": true,
+            "appMayOwn": false
+        },
+        {
+            "path": ".squire/fallback/patches/php8.6/README.md",
+            "group": "images",
+            "executable": false,
+            "appMayOwn": false
+        },
+        {
+            "path": ".squire/fallback/patches/php8.6/redis-6.3.0-php86.patch",
+            "group": "images",
+            "executable": false,
             "appMayOwn": false
         },
         {
@@ -350,6 +374,18 @@
             "path": ".squire/fallback/citadel-deploy",
             "group": "images",
             "executable": true,
+            "appMayOwn": false
+        },
+        {
+            "path": ".squire/fallback/patches/php8.6/README.md",
+            "group": "images",
+            "executable": false,
+            "appMayOwn": false
+        },
+        {
+            "path": ".squire/fallback/patches/php8.6/redis-6.3.0-php86.patch",
+            "group": "images",
+            "executable": false,
             "appMayOwn": false
         },
         {
