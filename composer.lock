@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "667bfc93dfee1adea7c7b68b531a7e25",
+    "content-hash": "8ce03dbc554cf8251954fe96e5de1fd1",
     "packages": [
         {
             "name": "justinrainbow/json-schema",
@@ -1668,16 +1668,16 @@
         },
         {
             "name": "waynestate/squire",
-            "version": "0.13.0",
+            "version": "0.13.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/waynestate/squire.git",
-                "reference": "d8bafa40651e4e103ae02b33709dec7a42d22c29"
+                "reference": "589425c7137b13c426f38ba813f993ef0698cecb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/waynestate/squire/zipball/d8bafa40651e4e103ae02b33709dec7a42d22c29",
-                "reference": "d8bafa40651e4e103ae02b33709dec7a42d22c29",
+                "url": "https://api.github.com/repos/waynestate/squire/zipball/589425c7137b13c426f38ba813f993ef0698cecb",
+                "reference": "589425c7137b13c426f38ba813f993ef0698cecb",
                 "shasum": ""
             },
             "require": {
@@ -1724,8 +1724,8 @@
                 "issues": "https://git.wayne.edu/enterprise-apps/squire/-/issues",
                 "source": "https://github.com/waynestate/squire"
             },
-            "time": "2026-12-09T08:51:46+00:00",
-            "published-time": "2026-12-09T08:55:19+00:00"
+            "time": "2026-12-09T09:24:34+00:00",
+            "published-time": "2026-12-09T09:44:08+00:00"
         }
     ],
     "packages-dev": [
