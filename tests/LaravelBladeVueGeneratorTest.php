@@ -249,7 +249,7 @@ final class LaravelBladeVueGeneratorTest extends TestCase
 
         self::assertStringContainsString('fail "APP_KEY is not set;', $release);
         self::assertStringContainsString('fail "APP_DEBUG must be false in production', $release);
-        self::assertStringContainsString('warn "APP_ENV is \'$app_env\', not production;', $release);
+        self::assertStringContainsString('warn "APP_ENV is \'$app_env\', not production.', $release);
     }
 
     public function testGeneratedReadmeCarriesTheSupportLine(): void
