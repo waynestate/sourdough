@@ -69,7 +69,7 @@ Each step prints `ok`; the first `FAIL` stops the run and shows the command's ta
 
 `tests/FeedCommandTest.php` covers `sourdough feed` itself on every shape (and with `--sail` and `--docker`), offline, in the PHPUnit suite: an app aged to an older template, one with local edits that merge cleanly, one with a conflict, a file that already has the template's new version, an oven app baked by 0.1.6, and the refusals. It needs git on PATH and skips without it.
 
-Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.5, composer 2 and node 22, so the bake is identical everywhere:
+Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.6, composer 2 and node 22, so the bake is identical everywhere:
 
 linux
 

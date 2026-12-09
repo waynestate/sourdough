@@ -836,6 +836,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 #### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
+- Changed: the generated Docker files (`--docker`) and the smoke image run PHP 8.6.0, which is ZTS and ships without pecl and mbstring, so both images now build mbstring; the bases are pinned by multi-arch list digest, as before.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 
@@ -2679,7 +2680,7 @@ Each step prints `ok`; the first `FAIL` stops the run and shows the command's ta
 
 `tests/FeedCommandTest.php` covers `sourdough feed` itself on every shape (and with `--sail` and `--docker`), offline, in the PHPUnit suite: an app aged to an older template, one with local edits that merge cleanly, one with a conflict, a file that already has the template's new version, an oven app baked by 0.1.6, and the refusals. It needs git on PATH and skips without it.
 
-Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.5, composer 2 and node 22, so the bake is identical everywhere:
+Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.6, composer 2 and node 22, so the bake is identical everywhere:
 
 linux
 
@@ -2984,7 +2985,7 @@ With `SMOKE_FEED_FROM` set to a release (for example `0.1.6`), the gate also bak
 
 Each step prints `ok`; the first `FAIL` stops the run and shows the command's tail. A shape is claimed in the docs only when its smoke is green.
 
-Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.5, composer 2 and node 22, so the bake is identical everywhere:
+Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.6, composer 2 and node 22, so the bake is identical everywhere:
 
 Linux and macOS:
 
@@ -3017,7 +3018,7 @@ The `--sail` and `--docker` output is checked by tests and by the proof's oven r
 
 The base images in `templates/docker/Dockerfile` are pinned by manifest-list digest, so one pin resolves natively on amd64 and arm64. To bump a pin:
 
-1. Run `docker buildx imagetools inspect <tag>` for the tag you want (for example `php:8.5-cli-trixie`) and copy the manifest-list digest, the `sha256:` value on the top `Digest:` line, not the per-architecture digests listed below it.
+1. Run `docker buildx imagetools inspect <tag>` for the tag you want (for example `php:8.6.0-cli-trixie`) and copy the manifest-list digest, the `sha256:` value on the top `Digest:` line, not the per-architecture digests listed below it.
 2. Replace the digest on the matching `FROM` line, add a CHANGELOG line, and commit.
 
 A digest pin never moves on its own, so schedule these bumps (for example when a new patch release lands on the line) to pick up security fixes inside the image.
@@ -3696,7 +3697,7 @@ The run above closed the last failure, in all six oven runs: **a 0.1.6 oven bake
 
 ### Run it [#](https://sourdough.apps.wayne.edu/docs/reference/proof.html#run-it)
 
-The proof harness is a pair: `scripts/proof.sh` on Linux and macOS, `scripts/proof.ps1` on Windows. Both build the smoke image (`scripts/smoke.Dockerfile`: PHP 8.5, Composer 2.11.1, Node 22, pinned) and run every bake inside it, one after another, so the result is the same on every machine.
+The proof harness is a pair: `scripts/proof.sh` on Linux and macOS, `scripts/proof.ps1` on Windows. Both build the smoke image (`scripts/smoke.Dockerfile`: PHP 8.6, Composer 2.11.1, Node 22, pinned) and run every bake inside it, one after another, so the result is the same on every machine.
 
 sh
 
