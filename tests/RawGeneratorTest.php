@@ -447,7 +447,7 @@ final class RawGeneratorTest extends TestCase
         // tag in a trailing comment. From 0.3.0 the components add the
         // registry prefix themselves (image_prefix, here the shape's IMAGE_PREFIX),
         // and the baked includes keep the components' default images.
-        self::assertStringContainsString('332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1', $ci);
+        self::assertStringContainsString('fdf1b152c2c49212f3ed49d080d24b6318a3a00a # 0.13.2', $ci);
         self::assertStringNotContainsString('7d4f6dad9c90c4f2b2aaf50fdde2a43dbdc5def1', $ci);
         self::assertStringNotContainsString('79029cc2300702d0d450c42cc699e12af1b731f8', $ci);
         self::assertStringContainsString('      image_prefix: "${IMAGE_PREFIX}"', $ci);

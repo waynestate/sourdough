@@ -189,7 +189,7 @@ Exits 0 when the committed copy matches.
 
 ### PROCTOR's `preflight-pinned` check warns on a bare tag
 
-Cause: PROCTOR 0.4 to 0.7's `preflight-pinned` check wants a 40-hex SHA and warns on a bare tag (0.8 also accepts a full release tag such as `@0.3.0`, and still warns on a branch, `~latest` or a partial version such as `0.3`). New apps pin the Preflight CI components to the 0.13.1 release SHA (`332e96555524504c84867f3cfec3e3ca5d8ba652`, with the tag in a trailing comment), which every PROCTOR accepts.
+Cause: PROCTOR 0.4 to 0.7's `preflight-pinned` check wants a 40-hex SHA and warns on a bare tag (0.8 also accepts a full release tag such as `@0.3.0`, and still warns on a branch, `~latest` or a partial version such as `0.3`). New apps pin the Preflight CI components to the 0.13.2 release SHA (`fdf1b152c2c49212f3ed49d080d24b6318a3a00a`, with the tag in a trailing comment), which every PROCTOR accepts.
 
 Fix: pin the Preflight component includes to the release SHA, with the tag in a trailing comment. Moving a pin is a deliberate commit.
 
