@@ -8,6 +8,7 @@ Versioning once 1.0 is out.
 ### Changed
 
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
+- Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
 ## 1.2.2 (2026-12-09)
 

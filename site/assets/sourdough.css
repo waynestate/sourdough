@@ -1511,8 +1511,11 @@ h1, h2, h3 {
 }
 
 /* On the shelf the tag's string hangs from the tag itself, so the link wraps
-   the whole good (jar and tag) and repeats the good's centred grid. */
-.good__link { display: grid; justify-items: center; color: inherit; text-decoration: none; }
+   the whole good (jar and tag) and repeats the good's centred grid. It takes
+   the good's full width: a phone sizes the tag at 94% of it, and a link that
+   shrank to its jar left the tag too narrow for PROCTOR, which broke as
+   PROCTO / R. */
+.good__link { display: grid; justify-items: center; justify-self: stretch; color: inherit; text-decoration: none; }
 .good__link:focus-visible { outline: none; box-shadow: none; }
 li.good:has(.good__link:focus-visible) { outline: 3px solid var(--sd-ink); outline-offset: 2px; border-radius: 14px; }
 li.good:has(.good__link:hover) :is(.good__mark, .good__tile) { filter: brightness(1.12) saturate(1.1); }

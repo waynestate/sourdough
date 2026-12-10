@@ -15,6 +15,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 ### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
+- Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
 ## 1.2.2 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-2-2026-12-09)
 
