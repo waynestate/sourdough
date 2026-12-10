@@ -1,11 +1,11 @@
 ---
 title: Same kitchen, many ovens
-description: Where Sourdough sits among WayneUI, CREED, PROCTOR, SESAME, HELMET, Squire, Parity, Preflight, Pinstripe, Booster, Rollcall, Drawbridge, ADVISOR and WELD.
+description: Where Sourdough sits among WayneUI, CREED, PROCTOR, SESAME, HELMET, Squire, Parity, PEREGRINE, Preflight, Pinstripe, Booster, Rollcall, Drawbridge, ADVISOR and WELD.
 ---
 
 # Same kitchen, many ovens
 
-Sourdough is one of the parts. Feed it, and it grows; just do not leave it on the counter over a long weekend. This page is the cast of the kitchen: every part of the stack, with a link to its public repository.
+Sourdough is one of the parts. Feed it, and it grows; just do not leave it on the counter over a long weekend. This page is the cast of the kitchen: every part of the stack, with a link to its public repository; PEREGRINE is in development and has no public repository yet.
 
 ## The cast
 
@@ -17,6 +17,7 @@ Sourdough is one of the parts. Feed it, and it grows; just do not leave it on th
 - [![Sourdough](../readme/cast/sourdough.png)](https://github.com/waynestate/sourdough)
 - [![Squire](../readme/cast/squire.png)](https://github.com/waynestate/squire)
 - [![Parity](../readme/cast/parity.png)](https://git.wayne.edu/enterprise-apps/parity)
+- ![PEREGRINE](../readme/cast/peregrine.png)
 - [![Preflight](../readme/cast/preflight.png)](https://github.com/waynestate/preflight)
 - [![Pinstripe](../readme/cast/pinstripe.png)](https://github.com/waynestate/pinstripe)
 - [![Booster](../readme/cast/booster.png)](https://github.com/waynestate/booster)

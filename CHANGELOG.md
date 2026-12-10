@@ -5,6 +5,10 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+### Changed
+
+- Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
+
 ## 1.2.2 (2026-12-09)
 
 ### Changed
