@@ -5,6 +5,10 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+### Fixed
+
+- Fixed: a raw app's `composer ci` passes after the README's first step. `phpstan.neon` leaves the fetched `public/wayne-ui.php` out (WayneUI's own file; PHPStan reads `stubs/wayne-ui.php` instead), so `composer analyse` no longer reports 20 errors in it. Found by the WELD Start here page's CI walk.
+
 ## 1.2.3 (2026-12-11)
 
 ### Changed

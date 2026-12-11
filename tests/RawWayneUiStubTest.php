@@ -48,6 +48,14 @@ final class RawWayneUiStubTest extends TestCase
         self::assertStringNotContainsString('baseline', $neon);
     }
 
+    public function testPhpStanLeavesTheFetchedWayneUiFileOut(): void
+    {
+        $target = $this->bakeFromRealTemplate();
+        $neon = (string) file_get_contents($target . '/phpstan.neon');
+
+        self::assertStringContainsString("excludePaths:\n        - public/wayne-ui.php (?)", $neon);
+    }
+
     public function testTheStubIsManagedByTheManifest(): void
     {
         $target = $this->bakeFromRealTemplate();
