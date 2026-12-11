@@ -59,7 +59,7 @@ like.
 
 Citadel sets no `APP_ENV`, so the front controller boots as production
 there and under Parity alike: `/up` answers `ok`, but a page comes back
-empty and the Apache log says `SESAME_CAS_URL is not set`. `parity test`
+empty and the Apache log says `SESAME_CAS_BASE_URL is not set`. `parity test`
 still passes, because an empty page is not an error. Use Parity to prove
 the build, the deployments, the health check and `/up` on Citadel's image,
 and `composer serve` to click around signed in. The crust can look done
@@ -149,9 +149,14 @@ The app signs in with SESAME. In development (when `APP_ENV` is not
 password. In production it uses the cas driver. The cas driver needs two
 variables.
 
-- `SESAME_CAS_URL`: the CAS server URL.
-- `SESAME_SERVICE_URL`: this app's public URL. It is the URL the CAS server
-  sends the user back to.
+- `SESAME_CAS_BASE_URL`: the CAS server URL. Playbook publishes it, so a
+  Playbook app needs only the service URL below.
+- `SESAME_CAS_SERVICE_URL`: this app's public URL. It is the URL the CAS
+  server sends the user back to.
+
+The old names `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work but are
+deprecated: the app reads them when the new name is unset, and logs one
+deprecation line per old name.
 
 Set both in the environment before you deploy. A starter without its flour
 will not rise.

@@ -87,18 +87,35 @@ if ($appEnv === 'production') {
     // The cas driver needs the CAS server URL and this app's service URL.
     // Both come from the environment and neither has a default, so a missing
     // value fails the boot with a clear message instead of a broken login.
+    //
+    // The names are the ones Playbook publishes (SESAME_CAS_BASE_URL) and
+    // SESAME and the Laravel shapes use (SESAME_CAS_SERVICE_URL). The older
+    // names still work: when the new one is unset or empty, the old one is
+    // read instead, with one deprecation line per old name in the log.
     $failBoot = static function (string $message): never {
         error_log($message);
         exit(1);
     };
 
-    $casUrl = getenv('SESAME_CAS_URL');
+    $casUrl = getenv('SESAME_CAS_BASE_URL');
     if (!is_string($casUrl) || '' === $casUrl) {
-        $failBoot('SESAME_CAS_URL is not set. Set it to the CAS server URL so the cas driver can sign users in.');
+        $casUrl = getenv('SESAME_CAS_URL');
+        if (is_string($casUrl) && '' !== $casUrl) {
+            error_log('SESAME_CAS_URL is deprecated: rename it to SESAME_CAS_BASE_URL (still read for now).');
+        }
     }
-    $serviceUrl = getenv('SESAME_SERVICE_URL');
+    if (!is_string($casUrl) || '' === $casUrl) {
+        $failBoot('SESAME_CAS_BASE_URL is not set. Set it to the CAS server URL so the cas driver can sign users in.');
+    }
+    $serviceUrl = getenv('SESAME_CAS_SERVICE_URL');
     if (!is_string($serviceUrl) || '' === $serviceUrl) {
-        $failBoot('SESAME_SERVICE_URL is not set. Set it to this app\'s public URL, the one the CAS server sends the user back to.');
+        $serviceUrl = getenv('SESAME_SERVICE_URL');
+        if (is_string($serviceUrl) && '' !== $serviceUrl) {
+            error_log('SESAME_SERVICE_URL is deprecated: rename it to SESAME_CAS_SERVICE_URL (still read for now).');
+        }
+    }
+    if (!is_string($serviceUrl) || '' === $serviceUrl) {
+        $failBoot('SESAME_CAS_SERVICE_URL is not set. Set it to this app\'s public URL, the one the CAS server sends the user back to.');
     }
     $sesameConfig = [
         'driver' => 'cas',

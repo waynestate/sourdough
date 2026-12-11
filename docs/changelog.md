@@ -19,6 +19,10 @@ Versioning once 1.0 is out.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
+### Fixed
+
+- Fixed: the raw and raw + Vue apps read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+
 ## 1.2.2 (2026-12-09)
 
 ### Changed

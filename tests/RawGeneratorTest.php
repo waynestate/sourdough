@@ -224,20 +224,30 @@ final class RawGeneratorTest extends TestCase
         self::assertStringNotContainsString("!== 'production'", $index);
 
         // The cas driver is wired for production, with both URLs from the
-        // environment, nested the way Config::fromArray reads them.
-        self::assertStringContainsString("getenv('SESAME_CAS_URL')", $index);
-        self::assertStringContainsString("getenv('SESAME_SERVICE_URL')", $index);
+        // environment under the Playbook names, nested the way
+        // Config::fromArray reads them.
+        self::assertStringContainsString("getenv('SESAME_CAS_BASE_URL')", $index);
+        self::assertStringContainsString("getenv('SESAME_CAS_SERVICE_URL')", $index);
         self::assertStringContainsString("'driver' => 'cas'", $index);
         self::assertStringContainsString("'cas' => [", $index);
         self::assertStringContainsString("'base_url' => \$casUrl", $index);
         self::assertStringContainsString("'service_url' => \$serviceUrl", $index);
 
+        // The old names are still read as a fallback, with one deprecation
+        // line per old name in the log.
+        self::assertStringContainsString("getenv('SESAME_CAS_URL')", $index);
+        self::assertStringContainsString("getenv('SESAME_SERVICE_URL')", $index);
+        self::assertStringContainsString('SESAME_CAS_URL is deprecated', $index);
+        self::assertStringContainsString('SESAME_SERVICE_URL is deprecated', $index);
+
         // The fake driver is still wired for non-production.
         self::assertStringContainsString("'driver' => 'fake'", $index);
 
         $env = (string) file_get_contents($target . '/.env.example');
-        self::assertStringContainsString('# SESAME_CAS_URL=', $env);
-        self::assertStringContainsString('# SESAME_SERVICE_URL=', $env);
+        self::assertStringContainsString('# SESAME_CAS_BASE_URL=', $env);
+        self::assertStringContainsString('# SESAME_CAS_SERVICE_URL=', $env);
+        self::assertStringContainsString('SESAME_CAS_URL', $env);
+        self::assertStringContainsString('SESAME_SERVICE_URL', $env);
     }
 
     public function testGeneratedIndexHandlesUnsetEnvVars(): void

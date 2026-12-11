@@ -70,7 +70,10 @@ final class RawVueGeneratorTest extends TestCase
         self::assertStringContainsString('helmet_boot([', $index);
         self::assertStringContainsString("'driver' => 'fake'", $index);
         self::assertStringContainsString("'driver' => 'cas'", $index);
+        self::assertStringContainsString('SESAME_CAS_BASE_URL', $index);
+        self::assertStringContainsString('SESAME_CAS_SERVICE_URL', $index);
         self::assertStringContainsString('SESAME_CAS_URL', $index);
+        self::assertStringContainsString('SESAME_SERVICE_URL', $index);
         self::assertStringContainsString("'allowed' => 'true' === strtolower((string) getenv('SESAME_FAKE_ALLOWED'))", $index);
 
         // The Vite dev server joins the CSP only through the helper, and
