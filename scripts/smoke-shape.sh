@@ -25,6 +25,10 @@
 #                     one copy (default: inside SMOKE_WORK)
 #   SMOKE_PORT        the port the live server listens on (default 8099)
 #
+# Composer's release cooldown is off for these installs (COMPOSER_POLICY_COOLDOWN_PERIOD=0):
+# a security fix younger than the apps' three days would otherwise fail the bake. Advisory and
+# malware blocking stay on, and the baked apps keep their own cooldown setting.
+#
 # Needs php 8.3 or later (CI bakes on 8.5, and on the 8.3 floor in
 # smoke-floor), composer 2, curl, git and (for every shape but raw) node 22
 # on PATH, plus network access for Composer, npm and the WayneUI release
@@ -231,6 +235,7 @@ echo "ok copy checkout"
 # COMPOSER_CACHE_DIR, when the caller sets one, still wins over this home,
 # so the proof's runs share one download cache.
 export COMPOSER_HOME="$work"/composer-home
+export COMPOSER_POLICY_COOLDOWN_PERIOD=0
 mkdir -p "$COMPOSER_HOME"
 dir=$src
 step "sourdough composer install" composer install --no-interaction --no-progress

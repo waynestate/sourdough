@@ -53,6 +53,9 @@ final class ProofHarnessTest extends TestCase
         self::assertStringContainsString('manifest --check', $smoke);
         self::assertStringContainsString('step "composer proctor" composer proctor', $smoke);
         self::assertStringContainsString('SMOKE_FEED_FROM', $smoke);
+        // A fresh security fix inside the apps' cooldown must not turn the smoke red; blocking of advisories stays on.
+        self::assertStringContainsString('export COMPOSER_POLICY_COOLDOWN_PERIOD=0', $smoke);
+        self::assertStringNotContainsString('COMPOSER_NO_BLOCKING', $smoke);
         foreach (['raw', 'raw-vue', 'blade', 'blade-vue', 'inertia'] as $shape) {
             self::assertMatchesRegularExpression('/check_http "' . preg_quote($shape, '/') . ' GET \/ answers 200/', $smoke, $shape);
         }
