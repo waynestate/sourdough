@@ -49,6 +49,10 @@ docker build --target prod --secret id=composer_auth,src=auth.json -t myapp .
 
 The `FROM` lines in the generated `Dockerfile` are the app's own images, for everyday work. Citadel's own image is Parity's job (below).
 
+### composer install without oci8 [#](https://sourdough.apps.wayne.edu/docs/guides/laravel.html#composer-install-without-oci8)
+
+The Laravel shapes declare `ext-oci8` (Oracle stays ready, because almost every WSU app needs it), so a plain `composer install` on a computer without the extension stops with a missing-extension message. Two ways on: run Composer in the container (the `--sail` and `--docker` ovens), or on your own computer add `--ignore-platform-req=ext-oci8` (`composer install --ignore-platform-req=ext-oci8`). The app does not touch Oracle until the `ORACLE_*` settings are set.
+
 ## Run it like Citadel: Parity [#](https://sourdough.apps.wayne.edu/docs/guides/laravel.html#run-it-like-citadel-parity)
 
 Neither flag is Citadel. [Parity](https://git.wayne.edu/enterprise-apps/parity) is: it runs the same folder on Citadel's PHP image with its `php.ini` and `vhost.conf`, Citadel's proxy, MySQL 5.6.51, `build.sh`, the deployments, and Laravel's scheduler as Citadel's cron entry, on Windows, macOS and Linux with Podman or Docker. It is a separate install, not a flag, and Sourdough bakes no `parity.json`: `parity init --mysql` reads the folder once and writes `parity.json`, the app's Citadel settings, which you commit. Every Laravel README ends "Run it locally" with "Run it like Citadel", which comes down to:
@@ -66,6 +70,8 @@ Which to use when:
 
 - **`php artisan serve`, Sail or `--docker`** while you write code: fast reloads, Vite, your own database.
 - **Parity** before a release, after a PHP or Laravel upgrade, or whenever a bug only shows on Citadel: Citadel's `php.ini`, Apache, proxy headers and MySQL 5.6 are where "works on my machine" usually parts ways with production.
+
+Until Citadel publishes the 8.6r1 tar, `parity init` writes the 8.5r3 image into `parity.json`, which is fine for local work (PHP `^8.3`); a deploy runs on 8.6r1. Run `parity image list` to see which images can be downloaded.
 
 ## Sign-in stays SESAME [#](https://sourdough.apps.wayne.edu/docs/guides/laravel.html#sign-in-stays-sesame)
 

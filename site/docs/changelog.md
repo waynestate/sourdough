@@ -23,6 +23,10 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 ### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
 
 - Fixed: the raw and raw + Vue apps read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs)
+
+- Docs: the Squire and Preflight versions the README and the docs overview name now come from the code: the kit statement follows the version in `templates/squire/manifest.json`, the pin statement the component tags in `.gitlab-ci.yml`, and `tests/DocsVersionDriftTest.php` fails when the prose drifts.
+- Docs: a Getting access section stands before the install commands in the README and the install page; the quick start and the Laravel guide say that until Citadel publishes the 8.6r1 tar, `parity init` writes the 8.5r3 image into `parity.json`; the Laravel guide adds a note for machines without the extension (`composer install --ignore-platform-req=ext-oci8`).
 
 ## 1.2.2 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-2-2026-12-09)
 
@@ -120,7 +124,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Fixed: the Inertia shape's eslint, Prettier and Pint, and the Inertia and Blade shapes' .gitignore, keep `.cache` out: Squire's release kit keeps its package download cache in `.cache/squire`, and eslint failed on the files in it.
 
-### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs)
+### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs-1)
 
 - Docs: the README's deploy-files paragraph names Squire 0.12.0's kit and matches the copy in `templates/squire/`.
 - Docs: SECURITY.md says how to report a vulnerability privately.
@@ -224,7 +228,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Changed: the deploy kit is Squire 0.10.3 (was 0.10.2), in the checked copy (`templates/squire/`, which every bake takes) and in the front page deploy layer (`deploy/`); Sourdough's dev dependency is locked at 0.10.3. The kit's comments name what they used to cite by internal item ID, and nothing else changes. `squire init --check` on `deploy/` and `composer squire-copy:check` pass.
 - Changed: the proctor job on Sourdough's own deploy layer (`deploy/`) blocks the pipeline: its `allow_failure: true` is gone, because `proctor check` on `deploy/` passes on PROCTOR 0.11.1 (warnings only).
 
-### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs-1)
+### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs-2)
 
 - Docs: the Docker commands in the README's and the Testing guide's "From the repo root" blocks pin the CI image, `composer:2.11.1@sha256:8de2184c...`, instead of the floating `composer:2`, like MAINTAINING and the `composer ci` line already did.
 - Docs: the README's which-command table no longer says `rollcall report` always exits 0: it exits 0, or 2 on a tool error (no scan yet, a bad option, an unreadable policy), the same words as WELD's table.
@@ -300,7 +304,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Fixed: `sourdough manifest --check` forgives line endings, as `sourdough feed` does. The raw shapes' `.gitattributes` checks `*.ps1` out with CRLF, so every clone of a fresh raw app reported `scripts/parity.ps1` as changed. `tests/ManifestCommandTest.php` covers it.
 - Fixed: BEST_PRACTICES.md practice 3.4 counts the 0.2.0 tag among the releases that follow the release steps.
 
-### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs-2)
+### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs-3)
 
 - Docs: the upgrading guide's 0.3.0 section says what a feed brings an app baked with 0.2.0 (the HELMET, SESAME, PROCTOR and CREED moves, Composer 2.11.1, the Squire 0.10.2 kit), the five breaking cases with a fix for each, what SESAME 0.7's cookie check means for a raw app, and the steps and checks, with `sourdough adopt` at the top for apps Sourdough did not make. The README gains a status line, and the install guide, docs index and front page ticket say 0.3.0.
 - Docs: MAINTAINING's "Who maintains it" names the stack maintainer as a role, not a person, and says to open an issue on git.wayne.edu to reach them; a CI comment, a test comment and BEST_PRACTICES 4.3 stop citing internal decision numbers.

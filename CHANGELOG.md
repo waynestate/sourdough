@@ -16,6 +16,10 @@ Versioning once 1.0 is out.
 ### Fixed
 
 - Fixed: the raw and raw + Vue apps read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+### Docs
+
+- Docs: the Squire and Preflight versions the README and the docs overview name now come from the code: the kit statement follows the version in `templates/squire/manifest.json`, the pin statement the component tags in `.gitlab-ci.yml`, and `tests/DocsVersionDriftTest.php` fails when the prose drifts.
+- Docs: a Getting access section stands before the install commands in the README and the install page; the quick start and the Laravel guide say that until Citadel publishes the 8.6r1 tar, `parity init` writes the 8.5r3 image into `parity.json`; the Laravel guide adds a note for machines without the extension (`composer install --ignore-platform-req=ext-oci8`).
 
 ## 1.2.2 (2026-12-09)
 
