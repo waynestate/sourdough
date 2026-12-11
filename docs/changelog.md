@@ -12,17 +12,19 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.3 (2026-12-11)
+
 ### Changed
 
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), as do the cast in the docs overview and in "Same kitchen, many ovens", and on the front page's shelf its tag is a link to peregrine.apps.wayne.edu like the rest (no more dashed "soon" tag).
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
-- Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
 ### Fixed
 
-- Fixed: the raw and raw + Vue apps read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+- Fixed: a raw or raw + Vue app set up from Playbook no longer fails its boot with "SESAME_CAS_URL is not set": the raw shapes read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+
 ### Docs
 
 - Docs: the Squire and Preflight versions the README and the docs overview name now come from the code: the kit statement follows the version in `templates/squire/manifest.json`, the pin statement the component tags in `.gitlab-ci.yml`, and `tests/DocsVersionDriftTest.php` fails when the prose drifts.

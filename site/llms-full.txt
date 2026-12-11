@@ -18,7 +18,7 @@ A starter you feed: `sourdough new` makes a Wayne State app with the stack alrea
 
 Checks: `composer ci` (the same command runs on GitLab and GitHub).
 
-Status: 1.2.2 (2026-12-09), MIT license: Pinstripe 0.4 in every shape (an app that joins SQL from strings fails PHPStan until it binds values instead), Pint's findings in the merge request widget on the Laravel shapes, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. What changed is in the [changelog](https://github.com/waynestate/sourdough/blob/HEAD/CHANGELOG.md); what a feed brings is in [Upgrading](https://github.com/waynestate/sourdough/blob/HEAD/docs/upgrading.md).
+Status: 1.2.3 (2026-12-11), MIT license: Pinstripe 0.4 in every shape (an app that joins SQL from strings fails PHPStan until it binds values instead), Pint's findings in the merge request widget on the Laravel shapes, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. What changed is in the [changelog](https://github.com/waynestate/sourdough/blob/HEAD/CHANGELOG.md); what a feed brings is in [Upgrading](https://github.com/waynestate/sourdough/blob/HEAD/docs/upgrading.md).
 
 Every loaf gets proofed before it ships.
 
@@ -228,7 +228,7 @@ The deploy files in your app (`build.sh`, `scripts/release.sh`, the `.squire/` c
 ```
 sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
-git add .sourdough && git commit -m "Adopt with Sourdough 1.2.2"
+git add .sourdough && git commit -m "Adopt with Sourdough 1.2.3"
 sourdough feed --dry-run
 ```
 
@@ -507,7 +507,7 @@ A starter you never feed goes flat. Every app Sourdough makes carries `.sourdoug
    Adoption papers an old course finder, taken in
    ```
    $ sourdough adopt --shape raw
-   Adopting "course-finder" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.2.2.
+   Adopting "course-finder" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.2.3.
    Compared your app with a fresh raw bake: 41 template files.
    
      yours    composer.json     differs from the template: yours, never overwritten
@@ -519,7 +519,7 @@ A starter you never feed goes flat. Every app Sourdough makes carries `.sourdoug
    
    Adopted: 35 match, 2 yours, 2 seeded, 2 missing. Wrote .sourdough/manifest.json.
    Files the template does not ship are not recorded: Sourdough never reads or touches them.
-   Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.2.2"
+   Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.2.3"
          then sourdough feed --dry-run lists the 2 files the first feed adds.
    ```
 3. Any day the poke test
@@ -533,7 +533,7 @@ A starter you never feed goes flat. Every app Sourdough makes carries `.sourdoug
    $ sourdough check
    Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
    Manifest:    clean: every managed file matches the manifest
-   Feed:        fresh: nothing to feed from Sourdough 1.2.2
+   Feed:        fresh: nothing to feed from Sourdough 1.2.3
    OK: the raw app is fed and supported.
    ```
 4. Feeding
@@ -847,17 +847,19 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+### 1.2.3 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-3-2026-12-11)
+
 #### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
 
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), as do the cast in the docs overview and in "Same kitchen, many ovens", and on the front page's shelf its tag is a link to peregrine.apps.wayne.edu like the rest (no more dashed "soon" tag).
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
-- Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
 #### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
 
-- Fixed: the raw and raw + Vue apps read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+- Fixed: a raw or raw + Vue app set up from Playbook no longer fails its boot with "SESAME_CAS_URL is not set": the raw shapes read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
+
 #### Docs [#](https://sourdough.apps.wayne.edu/docs/changelog.html#docs)
 
 - Docs: the Squire and Preflight versions the README and the docs overview name now come from the code: the kit statement follows the version in `templates/squire/manifest.json`, the pin statement the component tags in `.gitlab-ci.yml`, and `tests/DocsVersionDriftTest.php` fails when the prose drifts.
@@ -1441,7 +1443,7 @@ Here is a small, older raw PHP app, `parking-permits`, with a hand-built `public
 
 ```
 $ sourdough adopt --shape raw
-Adopting "parking-permits" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.2.2.
+Adopting "parking-permits" as a raw app (Raw PHP with WayneUI's standalone path) with Sourdough 1.2.3.
 Compared your app with a fresh raw bake: 36 template files.
 
   yours    composer.json              differs from the template: yours, never overwritten
@@ -1468,7 +1470,7 @@ Compared your app with a fresh raw bake: 36 template files.
 
 Adopted: 0 match, 3 yours, 1 seeded, 32 missing. Wrote .sourdough/manifest.json.
 Files the template does not ship are not recorded: Sourdough never reads or touches them.
-Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.2.2"
+Next: git add .sourdough && git commit -m "Adopt with Sourdough 1.2.3"
       then sourdough feed --dry-run lists the 32 files the first feed adds.
 ```
 
@@ -1491,7 +1493,7 @@ A vendored Squire kit gets a note too. When `.squire.json` says an older kit tha
 
 ```
 git add .sourdough
-git commit -m "Adopt with Sourdough 1.2.2"
+git commit -m "Adopt with Sourdough 1.2.3"
 ```
 
 The adoption is its own commit, so `git revert` takes it back cleanly. Commit the manifest and do not hand-edit it: it is the starter's memory.
@@ -1506,7 +1508,7 @@ The first feed adds every `missing` file. A raw app that had lost its `.gitlab-c
 
 ```
 $ sourdough feed --dry-run
-Would feed the raw app: Sourdough 1.2.2 to 1.2.2 (dry run: nothing written)
+Would feed the raw app: Sourdough 1.2.3 to 1.2.3 (dry run: nothing written)
   add       .gitlab-ci.yml (new in the template)
   add       phpstan.neon (new in the template)
 Plan: 2 add.
@@ -1541,7 +1543,7 @@ A `yours` file is never written, merged or reported, until the day your copy equ
 
 ```
 $ sourdough feed --dry-run
-Would feed the raw app: Sourdough 1.2.2 to 1.2.2 (dry run: nothing written)
+Would feed the raw app: Sourdough 1.2.3 to 1.2.3 (dry run: nothing written)
   record    composer.json (your file now matches the template's: Sourdough manages it from here)
 Plan: 1 record.
 Run sourdough feed without --dry-run to apply it.
@@ -1962,7 +1964,7 @@ sourdough check
 ```
 Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
 Manifest:    clean: every managed file matches the manifest
-Feed:        fresh: nothing to feed from Sourdough 1.2.2
+Feed:        fresh: nothing to feed from Sourdough 1.2.3
 OK: the raw app is fed and supported.
 ```
 
@@ -2111,7 +2113,7 @@ Feed needs a manifest. An app without one gets exit `2`, with the way in: `sourd
 ```
 sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
-git add .sourdough && git commit -m "Adopt with Sourdough 1.2.2"
+git add .sourdough && git commit -m "Adopt with Sourdough 1.2.3"
 sourdough feed --dry-run
 ```
 
@@ -2890,7 +2892,7 @@ The step-by-step version is the [Quick start](https://sourdough.apps.wayne.edu/d
 
 ### Status [#](https://sourdough.apps.wayne.edu/docs/#status)
 
-Version 1.2.2 (2026-12-09), MIT license: Pinstripe 0.4 and ADVISOR 0.4 in every shape, Pint's findings in the merge request widget on the Laravel shapes, Preflight 0.15.0 pins, Squire 0.13.2's kit, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. Pinstripe 0.3 fails an app that joins SQL from strings until it binds values instead: [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html#0-4-0-2026-11-09) has the fix. The [changelog](https://sourdough.apps.wayne.edu/docs/changelog.html) lists it all, and [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html) says what a feed brings. Agents: this site ships [llms.txt](https://sourdough.apps.wayne.edu/llms.txt) for LLM readers.
+Version 1.2.3 (2026-12-11), MIT license: Pinstripe 0.4 and ADVISOR 0.4 in every shape, Pint's findings in the merge request widget on the Laravel shapes, Preflight 0.15.0 pins, Squire 0.13.2's kit, a "Run it like Citadel" README section in every shape for [Parity](https://git.wayne.edu/enterprise-apps/parity), and `sourdough adopt` for apps Sourdough did not make. Pinstripe 0.3 fails an app that joins SQL from strings until it binds values instead: [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html#0-4-0-2026-11-09) has the fix. The [changelog](https://sourdough.apps.wayne.edu/docs/changelog.html) lists it all, and [Upgrading](https://sourdough.apps.wayne.edu/docs/upgrading.html) says what a feed brings. Agents: this site ships [llms.txt](https://sourdough.apps.wayne.edu/llms.txt) for LLM readers.
 
 **On the bench: the five loaves and the feeding schedule**
 
@@ -2963,10 +2965,10 @@ sourdough --version
 Expected:
 
 ```
-Sourdough 1.2.2
+Sourdough 1.2.3
 ```
 
-The CLI is a Symfony Console application named Sourdough, version 1.2.2 (`bin/sourdough`), so `--version` prints the name and the version.
+The CLI is a Symfony Console application named Sourdough, version 1.2.3 (`bin/sourdough`), so `--version` prints the name and the version.
 
 ### Update notice [#](https://sourdough.apps.wayne.edu/docs/install.html#update-notice)
 
@@ -3390,7 +3392,7 @@ A dry run refuses only for the first eight (the shape, the oven, the folder, the
     "name": "course-finder",
     "notes": [],
     "shape": "raw",
-    "sourdough_version": "1.2.2",
+    "sourdough_version": "1.2.3",
     "summary": {
         "match": 33,
         "missing": 1,
@@ -3497,7 +3499,7 @@ The baker's poke test: it puts together `sourdough manifest --check`, `sourdough
 ```
 Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
 Manifest:    clean: every managed file matches the manifest
-Feed:        fresh: nothing to feed from Sourdough 1.2.2
+Feed:        fresh: nothing to feed from Sourdough 1.2.3
 OK: the raw app is fed and supported.
 ```
 
@@ -4508,7 +4510,7 @@ Sourdough 1.2.1
 
 Then read the section for the version you are moving to.
 
-### Unreleased [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#unreleased)
+### 1.2.3 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-2-3-2026-12-11)
 
 The raw and raw + Vue shapes read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook publishes and SESAME and the Laravel shapes use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log. **What changes for an app baked with an older version:** in `.env` and in Citadel's configuration, rename `SESAME_CAS_URL` to `SESAME_CAS_BASE_URL` and `SESAME_SERVICE_URL` to `SESAME_CAS_SERVICE_URL` (Playbook publishes `SESAME_CAS_BASE_URL`, so a Playbook app needs only the service URL); nothing breaks if they do not, until the old names are removed in a later major version. `sourdough feed` does not touch `public/index.php`, so to read the new names hand-copy the new lines from the template.
 
