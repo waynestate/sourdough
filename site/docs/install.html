@@ -40,6 +40,18 @@
   <div class="docs-content">
     <main id="main">
       <article class="docs-article"><h1 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h1>
+<!-- getting-access:start -->
+<h2 id="getting-access">Getting <span class="docs-heading-tail"><span>access</span><a class="docs-heading-link" aria-label="Link to this section" href="#getting-access">#</a></span></h2>
+<p>Five things stand between you and the first command. Three are one-time setup; two only matter when your app goes live.</p>
+<ol>
+<li><strong>The VPN.</strong> Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A &quot;connection timed out&quot; on port 22 means the VPN is down.</li>
+<li><strong>A git.wayne.edu sign-in.</strong> Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).</li>
+<li><strong>The <code>enterprise-apps</code> group.</strong> Ask Enterprise Applications to add you. Playbook (which <code>sourdough new</code> reads) and <code>images</code> (which <code>parity image get</code> reads) are private, so without it git answers &quot;not found&quot;.</li>
+<li><strong>A registered CAS service URL</strong>, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.</li>
+<li><strong>A Citadel app</strong>, only when you deploy. The Citadel administrators create it.</li>
+</ol>
+<p>Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the Entra roles that come with it. Apps sign in with CAS today.</p>
+<!-- getting-access:end -->
 <p>Sourdough is one PHP command, so it works on Windows, macOS, and Linux.</p>
 <h2 id="requirements"><span class="docs-heading-tail"><span>Requirements</span><a class="docs-heading-link" aria-label="Link to this section" href="#requirements">#</a></span></h2>
 <ul>
@@ -78,7 +90,7 @@
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../docs/index.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Overview</span></a><a class="docs-pager__link docs-pager__link--next" href="../docs/guides/quick-start.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Quick start</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#requirements">Requirements</a></li><li class="docs-toc__item"><a href="#install-1">Install</a></li><li class="docs-toc__item"><a href="#verify">Verify</a></li><li class="docs-toc__item"><a href="#update-notice">Update notice</a></li><li class="docs-toc__item"><a href="#next-steps">Next steps</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#getting-access">Getting access</a></li><li class="docs-toc__item"><a href="#requirements">Requirements</a></li><li class="docs-toc__item"><a href="#install-1">Install</a></li><li class="docs-toc__item"><a href="#verify">Verify</a></li><li class="docs-toc__item"><a href="#update-notice">Update notice</a></li><li class="docs-toc__item"><a href="#next-steps">Next steps</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
   <span>Documents Sourdough <span data-docs-version>1.2.2</span></span>

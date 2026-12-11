@@ -67,6 +67,7 @@
 <li><code>.sourdough/manifest.json</code>, the starter's memory: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked <code>managed</code> (Sourdough owns it and will update it) or <code>seeded</code> (Sourdough wrote it once and you own it now: <code>.env.example</code>, <code>README.md</code>, and <code>package-lock.json</code> on the shapes with a front end).</li>
 <li><code>.sourdough/plan.yaml</code>, the plan the app was baked from: the shape, the name and the stack parts (plus the models and pages, when you baked from a plan file). It bakes the same loaf again with <code>--plan</code>; see <a href="../reference/plan-format.html#the-saved-plan">The saved plan</a>.</li>
 </ul>
+<p>Until Citadel publishes the 8.6r1 tar, <code>parity init</code> writes the 8.5r3 image into <code>parity.json</code>, which is fine for local work (PHP <code>^8.3</code>); a deploy runs on 8.6r1. Run <code>parity image list</code> to see which images can be downloaded.</p>
 <h2 id="next-steps">Next <span class="docs-heading-tail"><span>steps</span><a class="docs-heading-link" aria-label="Link to this section" href="#next-steps">#</a></span></h2>
 <ul>
 <li>Follow the app's printed Next steps: they point at <code>composer playbook</code> once dependencies are in, and at <code>php vendor/bin/advisor install --client=claude --write</code> for ADVISOR.</li>

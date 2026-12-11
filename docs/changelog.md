@@ -19,6 +19,11 @@ Versioning once 1.0 is out.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
+### Docs
+
+- Docs: the Squire and Preflight versions the README and the docs overview name now come from the code: the kit statement follows the version in `templates/squire/manifest.json`, the pin statement the component tags in `.gitlab-ci.yml`, and `tests/DocsVersionDriftTest.php` fails when the prose drifts.
+- Docs: a Getting access section stands before the install commands in the README and the install page; the quick start and the Laravel guide say that until Citadel publishes the 8.6r1 tar, `parity init` writes the 8.5r3 image into `parity.json`; the Laravel guide adds a note for machines without the extension (`composer install --ignore-platform-req=ext-oci8`).
+
 ## 1.2.2 (2026-12-09)
 
 ### Changed
