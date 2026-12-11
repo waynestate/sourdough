@@ -14,6 +14,7 @@ Versioning once 1.0 is out.
 
 ### Changed
 
+- Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
