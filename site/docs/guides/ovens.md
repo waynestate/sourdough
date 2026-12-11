@@ -8,7 +8,7 @@ generator: Squire agent-ready
 
 # Same kitchen, many ovens [#](https://sourdough.apps.wayne.edu/docs/guides/ovens.html#same-kitchen-many-ovens)
 
-Sourdough is one of the parts. Feed it, and it grows; just do not leave it on the counter over a long weekend. This page is the cast of the kitchen: every part of the stack, with a link to its public repository; PEREGRINE is in development and has no public repository yet.
+Sourdough is one of the parts. Feed it, and it grows; just do not leave it on the counter over a long weekend. This page is the cast of the kitchen: every part of the stack, with a link to its repository (PEREGRINE's is private, on git.wayne.edu).
 
 ## The cast [#](https://sourdough.apps.wayne.edu/docs/guides/ovens.html#the-cast)
 
@@ -20,7 +20,7 @@ Sourdough is one of the parts. Feed it, and it grows; just do not leave it on th
 - [![Sourdough](https://sourdough.apps.wayne.edu/docs/readme/cast/sourdough.png)](https://github.com/waynestate/sourdough)
 - [![Squire](https://sourdough.apps.wayne.edu/docs/readme/cast/squire.png)](https://github.com/waynestate/squire)
 - [![Parity](https://sourdough.apps.wayne.edu/docs/readme/cast/parity.png)](https://git.wayne.edu/enterprise-apps/parity)
-- ![PEREGRINE](https://sourdough.apps.wayne.edu/docs/readme/cast/peregrine.png)
+- [![PEREGRINE](https://sourdough.apps.wayne.edu/docs/readme/cast/peregrine.png)](https://git.wayne.edu/enterprise-apps/peregrine)
 - [![Preflight](https://sourdough.apps.wayne.edu/docs/readme/cast/preflight.png)](https://github.com/waynestate/preflight)
 - [![Pinstripe](https://sourdough.apps.wayne.edu/docs/readme/cast/pinstripe.png)](https://github.com/waynestate/pinstripe)
 - [![Booster](https://sourdough.apps.wayne.edu/docs/readme/cast/booster.png)](https://github.com/waynestate/booster)

@@ -1179,8 +1179,7 @@ h1, h2, h3 {
 }
 .good__tag b { display: block; color: var(--sd-ink); font-size: 0.95rem; }
 .good--here .good__tag { background: var(--sd-gold); color: var(--sd-ink); }
-.good--soon .good__mark { opacity: 0.92; }
-.good--soon .good__tag { background: #f3ead6; border: 2px dashed rgba(90, 58, 28, 0.4); }
+
 
 .site-footer {
   position: relative;
