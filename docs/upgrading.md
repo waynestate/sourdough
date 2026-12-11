@@ -31,6 +31,10 @@ Sourdough 1.2.1
 
 Then read the section for the version you are moving to.
 
+## Unreleased
+
+The raw and raw + Vue shapes read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook publishes and SESAME and the Laravel shapes use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log. **What changes for an app baked with an older version:** in `.env` and in Citadel's configuration, rename `SESAME_CAS_URL` to `SESAME_CAS_BASE_URL` and `SESAME_SERVICE_URL` to `SESAME_CAS_SERVICE_URL` (Playbook publishes `SESAME_CAS_BASE_URL`, so a Playbook app needs only the service URL); nothing breaks if they do not, until the old names are removed in a later major version. `sourdough feed` does not touch `public/index.php`, so to read the new names hand-copy the new lines from the template.
+
 ## 1.2.1 (2026-12-09)
 
 The bundled Squire kit is 0.13.1: a Laravel release stops when `APP_ENV` is set to anything but `production` (D-133). **What changes for an app baked with an older version:** set `APP_ENV=production` in the Citadel dashboard, pre-production too, before the next release; `sourdough feed` brings the new release script.
