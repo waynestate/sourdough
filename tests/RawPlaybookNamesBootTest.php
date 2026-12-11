@@ -319,7 +319,8 @@ PHP;
 
     private static function removeDir(string $dir): void
     {
-        if (!is_dir($dir)) {
+        // Only ever the temp root this class made.
+        if ('' === self::$root || !str_starts_with($dir, self::$root) || is_link($dir) || !is_dir($dir)) {
             return;
         }
         foreach (scandir($dir) ?: [] as $entry) {
@@ -327,7 +328,11 @@ PHP;
                 continue;
             }
             $path = $dir . '/' . $entry;
-            if (is_dir($path)) {
+            // A link is removed as a link, never followed: a vendor symlink
+            // must not take its target down with the temp app.
+            if (is_link($path)) {
+                unlink($path);
+            } elseif (is_dir($path)) {
                 self::removeDir($path);
             } else {
                 unlink($path);
