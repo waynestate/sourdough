@@ -12,9 +12,12 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.4 (2026-12-11)
+
 ### Fixed
 
 - CI: the smoke installs (`scripts/smoke-shape.sh`) turn off Composer's release cooldown with `COMPOSER_POLICY_COOLDOWN_PERIOD=0`, so a security fix still inside the apps' three days no longer turns the smoke jobs red (pipeline 8904). Advisory and malware blocking stay on, and the baked apps keep their own cooldown. The release is unchanged.
+- Fixed: a raw app's `composer ci` passes after the README's first step. `phpstan.neon` leaves the fetched `public/wayne-ui.php` out (WayneUI's own file; PHPStan reads `stubs/wayne-ui.php` instead), so `composer analyse` no longer reports 20 errors in it. Found by the WELD Start here page's CI walk.
 
 ## 1.2.3 (2026-12-11)
 

@@ -38,6 +38,10 @@ Sourdough 1.2.1
 
 Then read the section for the version you are moving to.
 
+## 1.2.4 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-2-4-2026-12-11)
+
+A raw app's `phpstan.neon` leaves `public/wayne-ui.php` out (WayneUI's own file, fetched by the README's first step; PHPStan reads `stubs/wayne-ui.php` instead), so `composer ci` passes after that step instead of reporting 20 errors in it. **What changes for an app baked with an older version:** `sourdough feed` brings the line; or add it yourself under `parameters:` as `excludePaths: [public/wayne-ui.php (?)]`. The Laravel shapes are unchanged.
+
 ## 1.2.3 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/upgrading.html#1-2-3-2026-12-11)
 
 The raw and raw + Vue shapes read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook publishes and SESAME and the Laravel shapes use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log. **What changes for an app baked with an older version:** in `.env` and in Citadel's configuration, rename `SESAME_CAS_URL` to `SESAME_CAS_BASE_URL` and `SESAME_SERVICE_URL` to `SESAME_CAS_SERVICE_URL` (Playbook publishes `SESAME_CAS_BASE_URL`, so a Playbook app needs only the service URL); nothing breaks if they do not, until the old names are removed in a later major version. `sourdough feed` does not touch `public/index.php`, so to read the new names hand-copy the new lines from the template.
