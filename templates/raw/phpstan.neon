@@ -14,3 +14,8 @@ parameters:
     # which is not part of the template; PHPStan learns them from the stub.
     scanFiles:
         - stubs/wayne-ui.php
+    # public/wayne-ui.php is WayneUI's own file, fetched by the README's first
+    # step; PHPStan reads the stub above instead, so it is left out. The (?)
+    # keeps the setting valid before the file is fetched.
+    excludePaths:
+        - public/wayne-ui.php (?)
