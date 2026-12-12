@@ -75,7 +75,9 @@
         "fix": "pint",
         "analyse": "phpstan analyse --memory-limit=1G",
         "squire-copy:sync": "php bin/sync-squire",
-        "squire-copy:check": "php bin/sync-squire --check"
+        "squire-copy:check": "php bin/sync-squire --check",
+        "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
+        "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
         "ci": "The full CI gate: validate, tests, Pint, PHPStan, Squire copy check, agent-ready files, order menu, docs site, audit. Same command on GitLab and GitHub.",
@@ -86,7 +88,9 @@
         "site:order-menu": "Rewrite site/assets/order-menu.json, the front page's order ticket menu, from the code sourdough new --dry-run --json runs (src/OrderMenu.php).",
         "site:order-menu-check": "Fail when site/assets/order-menu.json no longer matches what src/OrderMenu.php builds.",
         "docs:build": "Build the docs site in site/docs/ from the pages in docs/ (Squire's docs-site kit), including the generated changelog page.",
-        "docs:check": "Fail when the generated docs site in site/docs/ or docs/changelog.md drifts from docs/, or a page, image or link fails the builder's checks."
+        "docs:check": "Fail when the generated docs site in site/docs/ or docs/changelog.md drifts from docs/, or a page, image or link fails the builder's checks.",
+        "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
+        "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
