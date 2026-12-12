@@ -5,6 +5,8 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.5 (2026-12-12)
+
 ### Fixed
 
 - A fresh bake's first `composer ci` is quiet (weld#2, found by the WELD Start here page's clean-room walk). Every shape requires PROCTOR `^1.1` (was `^0.18`, which never reaches 1.x), so the new app no longer prints PROCTOR's out-of-date notice. Three warnings are gone, each by giving the check what it asks for: every shape ships `public/robots.txt` with `Disallow: /` for every crawler (`robots-txt`; write `Allow: /` when the app should be found); every bake writes `.squire.json`, the record `squire init` keeps, for the Squire kit files it installed, so PROCTOR reads `scripts/release.sh` as a deploy-host script instead of a developer script missing its `.ps1` twin (`script-pair`), and `squire init --check` and `squire update` now know the app; and the raw shapes' `a11y-pages` job reads its local settings from `.env.example` instead of setting `APP_ENV: local` in the pipeline (`app-env`). That last one also mends the job: it set no `SESAME_FAKE_ALLOWED=true`, without which the raw app refuses to boot the fake driver (`tests/RawServeBootTest.php` holds that refusal), and `.env.example` carries both settings. `tests/ProctorCleanBakeTest.php` bakes the raw and raw + Vue shapes, installs them and runs `proctor check` on disk and after a first commit, failing on any WARN or FAIL line and on the update notice.

@@ -31,6 +31,10 @@ Sourdough 1.2.1
 
 Then read the section for the version you are moving to.
 
+## 1.2.5 (2026-12-12)
+
+Nothing to change in a baked app by hand: every shape now requires PROCTOR `^1.1`, so a fresh bake's first `composer ci` is quiet. Run `sourdough feed` to take the new requirement.
+
 ## 1.2.4 (2026-12-11)
 
 A raw app's `phpstan.neon` leaves `public/wayne-ui.php` out (WayneUI's own file, fetched by the README's first step; PHPStan reads `stubs/wayne-ui.php` instead), so `composer ci` passes after that step instead of reporting 20 errors in it. **What changes for an app baked with an older version:** `sourdough feed` brings the line; or add it yourself under `parameters:` as `excludePaths: [public/wayne-ui.php (?)]`. The Laravel shapes are unchanged.
