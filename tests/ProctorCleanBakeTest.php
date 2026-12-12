@@ -87,7 +87,7 @@ final class ProctorCleanBakeTest extends TestCase
         $app = self::app($shape);
         if (!is_dir($app . '/.git')) {
             foreach ([['init', '-q'], ['add', '-A'], ['-c', 'user.name=Sourdough Test', '-c', 'user.email=sourdough-test@example.invalid', 'commit', '-q', '-m', 'First bake']] as $args) {
-                [$exit, $output] = self::run(array_merge(['git'], $args), $app);
+                [$exit, $output] = self::runCommand(array_merge(['git'], $args), $app);
                 if (0 !== $exit) {
                     self::markTestSkipped('git could not commit the bake: ' . $output);
                 }
@@ -231,7 +231,7 @@ final class ProctorCleanBakeTest extends TestCase
         // The same install the README's first step runs. The release
         // cooldown is off, as in the smoke installs: a security fix still
         // inside the app's three days must not turn this test red.
-        [$exit, $output] = self::run(
+        [$exit, $output] = self::runCommand(
             ['composer', 'install', '--no-interaction', '--no-progress', '--no-scripts'],
             $dir,
             ['COMPOSER_POLICY_COOLDOWN_PERIOD' => '0'],
@@ -285,7 +285,7 @@ final class ProctorCleanBakeTest extends TestCase
      *
      * @return array{0: int, 1: string} the exit code and the combined output
      */
-    private static function run(array $command, string $cwd, array $extraEnv = [], float $timeout = 120.0): array
+    private static function runCommand(array $command, string $cwd, array $extraEnv = [], float $timeout = 120.0): array
     {
         $log = self::$root . '/' . bin2hex(random_bytes(4)) . '.log';
         $pipes = [];
