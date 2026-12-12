@@ -8,10 +8,10 @@
 <meta name="description" content="The plan format behind resources/plan.schema.json, covering required and optional keys, permutations, parts, models, pages, and the .sourdough/plan.yaml every bake saves.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="plan-format.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -70,29 +70,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>permutation</code></td>
-<td>yes</td>
-<td>one of the five permutation values below</td>
+<td data-label="Key"><code>permutation</code></td>
+<td data-label="Required">yes</td>
+<td data-label="Values">one of the five permutation values below</td>
 </tr>
 <tr>
-<td><code>parts</code></td>
-<td>yes</td>
-<td>a subset of <code>sesame</code>, <code>helmet</code>, <code>proctor</code>, and <code>preflight</code></td>
+<td data-label="Key"><code>parts</code></td>
+<td data-label="Required">yes</td>
+<td data-label="Values">a subset of <code>sesame</code>, <code>helmet</code>, <code>proctor</code>, and <code>preflight</code></td>
 </tr>
 <tr>
-<td><code>name</code></td>
-<td>yes</td>
-<td>the app name</td>
+<td data-label="Key"><code>name</code></td>
+<td data-label="Required">yes</td>
+<td data-label="Values">the app name</td>
 </tr>
 <tr>
-<td><code>models</code></td>
-<td>no</td>
-<td>a list of model objects</td>
+<td data-label="Key"><code>models</code></td>
+<td data-label="Required">no</td>
+<td data-label="Values">a list of model objects</td>
 </tr>
 <tr>
-<td><code>pages</code></td>
-<td>no</td>
-<td>a list of page paths, such as <code>/</code> and <code>/posts</code></td>
+<td data-label="Key"><code>pages</code></td>
+<td data-label="Required">no</td>
+<td data-label="Values">a list of page paths, such as <code>/</code> and <code>/posts</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -108,29 +108,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>raw</code></td>
-<td>(none) or <code>--raw</code></td>
-<td>Raw PHP with WayneUI's standalone path</td>
+<td data-label="Value"><code>raw</code></td>
+<td data-label="Flags">(none) or <code>--raw</code></td>
+<td data-label="Name">Raw PHP with WayneUI's standalone path</td>
 </tr>
 <tr>
-<td><code>raw-vue</code></td>
-<td><code>--raw --vue</code></td>
-<td>Raw PHP + Vue SPA over JSON</td>
+<td data-label="Value"><code>raw-vue</code></td>
+<td data-label="Flags"><code>--raw --vue</code></td>
+<td data-label="Name">Raw PHP + Vue SPA over JSON</td>
 </tr>
 <tr>
-<td><code>laravel-blade</code></td>
-<td><code>--laravel</code></td>
-<td>Laravel + Blade</td>
+<td data-label="Value"><code>laravel-blade</code></td>
+<td data-label="Flags"><code>--laravel</code></td>
+<td data-label="Name">Laravel + Blade</td>
 </tr>
 <tr>
-<td><code>laravel-blade-vue</code></td>
-<td><code>--laravel --vue</code></td>
-<td>Laravel + Blade + Vue islands</td>
+<td data-label="Value"><code>laravel-blade-vue</code></td>
+<td data-label="Flags"><code>--laravel --vue</code></td>
+<td data-label="Name">Laravel + Blade + Vue islands</td>
 </tr>
 <tr>
-<td><code>laravel-inertia</code></td>
-<td><code>--laravel --inertia</code> (or <code>--inertia</code>)</td>
-<td>Laravel + Inertia/Vue</td>
+<td data-label="Value"><code>laravel-inertia</code></td>
+<td data-label="Flags"><code>--laravel --inertia</code> (or <code>--inertia</code>)</td>
+<td data-label="Name">Laravel + Inertia/Vue</td>
 </tr>
 </tbody>
 </table></div>
@@ -153,20 +153,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>sesame</code></td>
-<td>SESAME (auth)</td>
+<td data-label="Value"><code>sesame</code></td>
+<td data-label="Part">SESAME (auth)</td>
 </tr>
 <tr>
-<td><code>helmet</code></td>
-<td>HELMET (baseline runtime)</td>
+<td data-label="Value"><code>helmet</code></td>
+<td data-label="Part">HELMET (baseline runtime)</td>
 </tr>
 <tr>
-<td><code>proctor</code></td>
-<td>PROCTOR (checks)</td>
+<td data-label="Value"><code>proctor</code></td>
+<td data-label="Part">PROCTOR (checks)</td>
 </tr>
 <tr>
-<td><code>preflight</code></td>
-<td>the Preflight CI components</td>
+<td data-label="Value"><code>preflight</code></td>
+<td data-label="Part">the Preflight CI components</td>
 </tr>
 </tbody>
 </table></div>
@@ -186,12 +186,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--plan &lt;file&gt;</code></td>
-<td>that plan, with the name the app was baked with (<code>--name</code> wins over the plan's <code>name</code>)</td>
+<td data-label="How you baked"><code>--plan &lt;file&gt;</code></td>
+<td data-label="What the saved plan holds">that plan, with the name the app was baked with (<code>--name</code> wins over the plan's <code>name</code>)</td>
 </tr>
 <tr>
-<td>flags (<code>--raw</code>, <code>--laravel</code>, <code>--vue</code>, <code>--inertia</code>)</td>
-<td>the shape, the name, and all four parts, because every shape wires all four in</td>
+<td data-label="How you baked">flags (<code>--raw</code>, <code>--laravel</code>, <code>--vue</code>, <code>--inertia</code>)</td>
+<td data-label="What the saved plan holds">the shape, the name, and all four parts, because every shape wires all four in</td>
 </tr>
 </tbody>
 </table></div>
@@ -249,16 +249,16 @@ pages:
 </thead>
 <tbody>
 <tr>
-<td><code>SOURDOUGH_LLM_BASE_URL</code></td>
-<td>the OpenAI-compatible endpoint, including the API path (usually <code>/v1</code>)</td>
+<td data-label="Variable"><code>SOURDOUGH_<wbr>LLM_<wbr>BASE_<wbr>URL</code></td>
+<td data-label="Meaning">the OpenAI-compatible endpoint, including the API path (usually <code>/v1</code>)</td>
 </tr>
 <tr>
-<td><code>SOURDOUGH_LLM_API_KEY</code></td>
-<td>the API key</td>
+<td data-label="Variable"><code>SOURDOUGH_<wbr>LLM_<wbr>API_<wbr>KEY</code></td>
+<td data-label="Meaning">the API key</td>
 </tr>
 <tr>
-<td><code>SOURDOUGH_LLM_MODEL</code></td>
-<td>the model name</td>
+<td data-label="Variable"><code>SOURDOUGH_<wbr>LLM_<wbr>MODEL</code></td>
+<td data-label="Meaning">the model name</td>
 </tr>
 </tbody>
 </table></div>
@@ -275,36 +275,36 @@ pages:
 </thead>
 <tbody>
 <tr>
-<td>raw permutation</td>
-<td><code>Copy the raw template into &lt;dir&gt;</code></td>
+<td data-label="Condition">raw permutation</td>
+<td data-label="Step"><code>Copy the raw template into &lt;dir&gt;</code></td>
 </tr>
 <tr>
-<td>raw permutation</td>
-<td><code>Replace {{app_name}} and {{app_slug}} in file names and contents</code></td>
+<td data-label="Condition">raw permutation</td>
+<td data-label="Step"><code>Replace {{app_<wbr>name}} and {{app_<wbr>slug}} in file names and contents</code></td>
 </tr>
 <tr>
-<td>raw-vue permutation</td>
-<td><code>Copy the raw template, then the raw-vue template over it, into &lt;dir&gt;</code></td>
+<td data-label="Condition">raw-vue permutation</td>
+<td data-label="Step"><code>Copy the raw template, then the raw-vue template over it, into &lt;dir&gt;</code></td>
 </tr>
 <tr>
-<td>raw-vue permutation</td>
-<td><code>Replace {{app_name}} and {{app_slug}} in file names and contents</code></td>
+<td data-label="Condition">raw-vue permutation</td>
+<td data-label="Step"><code>Replace {{app_<wbr>name}} and {{app_<wbr>slug}} in file names and contents</code></td>
 </tr>
 <tr>
-<td>any Laravel permutation</td>
-<td><code>Create the &lt;label&gt; app in &lt;dir&gt;</code></td>
+<td data-label="Condition">any Laravel permutation</td>
+<td data-label="Step"><code>Create the &lt;label&gt; app in &lt;dir&gt;</code></td>
 </tr>
 <tr>
-<td>ADVISOR wired in</td>
-<td><code>Wire ADVISOR into the app</code></td>
+<td data-label="Condition">ADVISOR wired in</td>
+<td data-label="Step"><code>Wire ADVISOR into the app</code></td>
 </tr>
 <tr>
-<td><code>--sail</code></td>
-<td><code>Use Sail for the local runtime (compose.yaml, laravel/sail in require-dev)</code></td>
+<td data-label="Condition"><code>--sail</code></td>
+<td data-label="Step"><code>Use Sail for the local runtime (compose.<wbr>yaml, laravel/<wbr>sail in require-dev)</code></td>
 </tr>
 <tr>
-<td><code>--docker</code></td>
-<td><code>Use Docker for the local runtime (Dockerfile, compose.yaml, MySQL 8.4)</code></td>
+<td data-label="Condition"><code>--docker</code></td>
+<td data-label="Step"><code>Use Docker for the local runtime (Dockerfile, compose.<wbr>yaml, MySQL 8.4)</code></td>
 </tr>
 </tbody>
 </table></div>

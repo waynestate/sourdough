@@ -8,10 +8,10 @@
 <meta name="description" content="How sourdough feed reads the manifest and brings template updates into your app without clobbering what you have changed.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="keeping-current.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -94,59 +94,59 @@ git diff
 </thead>
 <tbody>
 <tr>
-<td>did not change it</td>
-<td>anything</td>
-<td>leaves it alone (no line in the plan)</td>
+<td data-label="The template">did not change it</td>
+<td data-label="Your app">anything</td>
+<td data-label="Feed">leaves it alone (no line in the plan)</td>
 </tr>
 <tr>
-<td>changed it</td>
-<td>never touched it</td>
-<td><code>update</code>: takes the template's new version</td>
+<td data-label="The template">changed it</td>
+<td data-label="Your app">never touched it</td>
+<td data-label="Feed"><code>update</code>: takes the template's new version</td>
 </tr>
 <tr>
-<td>changed it</td>
-<td>changed it too</td>
-<td><code>merge</code>: <code>git merge-file</code> applies the template's change on top of yours</td>
+<td data-label="The template">changed it</td>
+<td data-label="Your app">changed it too</td>
+<td data-label="Feed"><code>merge</code>: <code>git merge-file</code> applies the template's change on top of yours</td>
 </tr>
 <tr>
-<td>changed it</td>
-<td>already has the new version</td>
-<td><code>record</code>: nothing written; the manifest records the new version</td>
+<td data-label="The template">changed it</td>
+<td data-label="Your app">already has the new version</td>
+<td data-label="Feed"><code>record</code>: nothing written; the manifest records the new version</td>
 </tr>
 <tr>
-<td>changed the same lines</td>
-<td>changed them too</td>
-<td><code>conflict</code>: git's markers in the file, <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; app</code> ... <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; sourdough &lt;version&gt;</code></td>
+<td data-label="The template">changed the same lines</td>
+<td data-label="Your app">changed them too</td>
+<td data-label="Feed"><code>conflict</code>: git's markers in the file, <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; app</code> ... <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; sourdough &lt;version&gt;</code></td>
 </tr>
 <tr>
-<td>added it</td>
-<td>has no such file</td>
-<td><code>add</code></td>
+<td data-label="The template">added it</td>
+<td data-label="Your app">has no such file</td>
+<td data-label="Feed"><code>add</code></td>
 </tr>
 <tr>
-<td>added it</td>
-<td>has the very same file</td>
-<td><code>record</code>: nothing written; the manifest takes the file in</td>
+<td data-label="The template">added it</td>
+<td data-label="Your app">has the very same file</td>
+<td data-label="Feed"><code>record</code>: nothing written; the manifest takes the file in</td>
 </tr>
 <tr>
-<td>added it</td>
-<td>has its own file there</td>
-<td><code>conflict</code>: both versions marked</td>
+<td data-label="The template">added it</td>
+<td data-label="Your app">has its own file there</td>
+<td data-label="Feed"><code>conflict</code>: both versions marked</td>
 </tr>
 <tr>
-<td>dropped it</td>
-<td>never touched it</td>
-<td><code>remove</code> (and its emptied folder)</td>
+<td data-label="The template">dropped it</td>
+<td data-label="Your app">never touched it</td>
+<td data-label="Feed"><code>remove</code> (and its emptied folder)</td>
 </tr>
 <tr>
-<td>dropped it</td>
-<td>changed it</td>
-<td><code>keep</code>: it is yours now, and leaves the manifest</td>
+<td data-label="The template">dropped it</td>
+<td data-label="Your app">changed it</td>
+<td data-label="Feed"><code>keep</code>: it is yours now, and leaves the manifest</td>
 </tr>
 <tr>
-<td>changed it</td>
-<td>deleted it</td>
-<td><code>keep</code>: it stays deleted</td>
+<td data-label="The template">changed it</td>
+<td data-label="Your app">deleted it</td>
+<td data-label="Feed"><code>keep</code>: it stays deleted</td>
 </tr>
 </tbody>
 </table></div>
@@ -187,16 +187,16 @@ the template's version
 </thead>
 <tbody>
 <tr>
-<td><code>sourdough feed</code></td>
-<td>fed cleanly, or nothing to feed</td>
-<td>fed, with conflicts to resolve</td>
-<td>tool error: no manifest, no git, a dirty tree, conflicts left from the last feed, a newer manifest, a failed bake</td>
+<td data-label="Run"><code>sourdough feed</code></td>
+<td data-label="0">fed cleanly, or nothing to feed</td>
+<td data-label="1">fed, with conflicts to resolve</td>
+<td data-label="2">tool error: no manifest, no git, a dirty tree, conflicts left from the last feed, a newer manifest, a failed bake</td>
 </tr>
 <tr>
-<td><code>sourdough feed --dry-run</code></td>
-<td>fresh: nothing to feed</td>
-<td>feeding would change files</td>
-<td>tool error</td>
+<td data-label="Run"><code>sourdough feed --dry-run</code></td>
+<td data-label="0">fresh: nothing to feed</td>
+<td data-label="1">feeding would change files</td>
+<td data-label="2">tool error</td>
 </tr>
 </tbody>
 </table></div>
@@ -230,28 +230,28 @@ the template's version
 </thead>
 <tbody>
 <tr>
-<td>fresh, as baked or fed</td>
-<td><code>0</code> clean</td>
-<td><code>0</code> fresh</td>
-<td>passes</td>
+<td data-label="The app">fresh, as baked or fed</td>
+<td data-label="manifest --check"><code>0</code> clean</td>
+<td data-label="feed --dry-run"><code>0</code> fresh</td>
+<td data-label="The job">passes</td>
 </tr>
 <tr>
-<td>a managed file edited by hand</td>
-<td><code>1</code>, one <code>changed</code> line per file</td>
-<td><code>0</code> fresh</td>
-<td>passes, with the files listed: drift is normal, and feed merges it</td>
+<td data-label="The app">a managed file edited by hand</td>
+<td data-label="manifest --check"><code>1</code>, one <code>changed</code> line per file</td>
+<td data-label="feed --dry-run"><code>0</code> fresh</td>
+<td data-label="The job">passes, with the files listed: drift is normal, and feed merges it</td>
 </tr>
 <tr>
-<td>a newer release has template changes it has not fed</td>
-<td><code>0</code> or <code>1</code></td>
-<td><code>1</code>, the plan</td>
-<td>warns: exit <code>1</code>, which <code>allow_failure</code> shows as a warning, so a pending feed never blocks a deploy</td>
+<td data-label="The app">a newer release has template changes it has not fed</td>
+<td data-label="manifest --check"><code>0</code> or <code>1</code></td>
+<td data-label="feed --dry-run"><code>1</code>, the plan</td>
+<td data-label="The job">warns: exit <code>1</code>, which <code>allow_failure</code> shows as a warning, so a pending feed never blocks a deploy</td>
 </tr>
 <tr>
-<td>a broken record: no manifest, one from a newer Sourdough, conflicts left over from the last feed, a failed bake</td>
-<td><code>2</code></td>
-<td><code>2</code></td>
-<td>fails</td>
+<td data-label="The app">a broken record: no manifest, one from a newer Sourdough, conflicts left over from the last feed, a failed bake</td>
+<td data-label="manifest --check"><code>2</code></td>
+<td data-label="feed --dry-run"><code>2</code></td>
+<td data-label="The job">fails</td>
 </tr>
 </tbody>
 </table></div>

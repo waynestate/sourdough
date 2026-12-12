@@ -8,10 +8,10 @@
 <meta name="description" content="What a Laravel bake adds over the raw base, including a fresh skeleton from Composer, Sail or Docker for the local runtime, Parity to run it like Citadel, artisan Next steps, and the Oracle check command.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="laravel.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -101,34 +101,34 @@ parity down
 </thead>
 <tbody>
 <tr>
-<td>Boost itself</td>
-<td><code>laravel/boost ^2.10</code> in <code>require-dev</code></td>
-<td>yes (<code>composer.json</code>)</td>
+<td data-label="Piece">Boost itself</td>
+<td data-label="Where"><code>laravel/<wbr>boost ^2.10</code> in <code>require-dev</code></td>
+<td data-label="In git?">yes (<code>composer.json</code>)</td>
 </tr>
 <tr>
-<td>The stack's conventions (SESAME, WayneUI, HELMET, MySQL 5.6, Oracle, Squire)</td>
-<td><code>.ai/guidelines/wayne-state.md</code>, folded into every agent's file by Boost</td>
-<td>yes, managed: <code>sourdough feed</code> refreshes it</td>
+<td data-label="Piece">The stack's conventions (SESAME, WayneUI, HELMET, MySQL 5.6, Oracle, Squire)</td>
+<td data-label="Where"><code>.ai/<wbr>guidelines/<wbr>wayne-state.<wbr>md</code>, folded into every agent's file by Boost</td>
+<td data-label="In git?">yes, managed: <code>sourdough feed</code> refreshes it</td>
 </tr>
 <tr>
-<td>Starter project rules</td>
-<td><code>.ai/rules/migrations.md</code>, <code>.ai/rules/routes.md</code> and Boost's <code>.ai/rules/index.md</code></td>
-<td>yes, seeded: the team's from the first commit</td>
+<td data-label="Piece">Starter project rules</td>
+<td data-label="Where"><code>.ai/<wbr>rules/<wbr>migrations.<wbr>md</code>, <code>.ai/<wbr>rules/<wbr>routes.<wbr>md</code> and Boost's <code>.ai/<wbr>rules/<wbr>index.<wbr>md</code></td>
+<td data-label="In git?">yes, seeded: the team's from the first commit</td>
 </tr>
 <tr>
-<td>What <code>boost:install</code> writes</td>
-<td><code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.mcp.json</code>, <code>.claude/skills/</code>, <code>.junie/</code>, <code>boost.json</code></td>
-<td>no: a <code>.gitignore</code> block keeps them out</td>
+<td data-label="Piece">What <code>boost:install</code> writes</td>
+<td data-label="Where"><code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.mcp.json</code>, <code>.claude/skills/</code>, <code>.junie/</code>, <code>boost.json</code></td>
+<td data-label="In git?">no: a <code>.gitignore</code> block keeps them out</td>
 </tr>
 <tr>
-<td>A refresh after <code>composer update</code></td>
-<td><code>composer boost-update</code>, appended to Laravel's <code>post-update-cmd</code></td>
-<td>yes</td>
+<td data-label="Piece">A refresh after <code>composer update</code></td>
+<td data-label="Where"><code>composer boost-update</code>, appended to Laravel's <code>post-update-cmd</code></td>
+<td data-label="In git?">yes</td>
 </tr>
 <tr>
-<td>A check that Boost stays a dev tool</td>
-<td><code>tests/Feature/BoostDevOnlyTest.php</code></td>
-<td>yes</td>
+<td data-label="Piece">A check that Boost stays a dev tool</td>
+<td data-label="Where"><code>tests/<wbr>Feature/<wbr>BoostDevOnlyTest.<wbr>php</code></td>
+<td data-label="In git?">yes</td>
 </tr>
 </tbody>
 </table></div>
@@ -159,19 +159,19 @@ parity down
 </thead>
 <tbody>
 <tr>
-<td><code>database</code></td>
-<td><code>app/Health/DatabaseReady.php</code></td>
-<td>the default connection cannot be opened (down, refusing the login, or a lost SQLite file)</td>
+<td data-label="Check"><code>database</code></td>
+<td data-label="Class"><code>app/<wbr>Health/<wbr>DatabaseReady.<wbr>php</code></td>
+<td data-label="Fails when">the default connection cannot be opened (down, refusing the login, or a lost SQLite file)</td>
 </tr>
 <tr>
-<td><code>cache</code></td>
-<td><code>app/Health/CacheReady.php</code></td>
-<td>the default cache store cannot write a value and read it back</td>
+<td data-label="Check"><code>cache</code></td>
+<td data-label="Class"><code>app/<wbr>Health/<wbr>CacheReady.<wbr>php</code></td>
+<td data-label="Fails when">the default cache store cannot write a value and read it back</td>
 </tr>
 <tr>
-<td><code>scheduler</code></td>
-<td><code>app/Health/SchedulerHeartbeat.php</code></td>
-<td>the scheduler heartbeat is missing or stale (below)</td>
+<td data-label="Check"><code>scheduler</code></td>
+<td data-label="Class"><code>app/<wbr>Health/<wbr>SchedulerHeartbeat.<wbr>php</code></td>
+<td data-label="Fails when">the scheduler heartbeat is missing or stale (below)</td>
 </tr>
 </tbody>
 </table></div>

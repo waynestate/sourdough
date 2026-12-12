@@ -8,10 +8,10 @@
 <meta name="description" content="How Sourdough proves every loaf: the proof harness bakes each shape and each oven with the current Sourdough, installs it, runs its own suite and PROCTOR, boots it, checks the manifest and feeds the last release forward.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="proof.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,88 +54,88 @@
 </thead>
 <tbody>
 <tr>
-<td><code>sh scripts/smoke-shape.sh raw</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 25 of 25 steps; suite: 11 tests, 21 assertions; fed from 0.1.6: 1 update</td>
-<td>18 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh raw</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 25 of 25 steps; suite: 11 tests, 21 assertions; fed from 0.1.6: 1 update</td>
+<td data-label="Duration">18 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh raw-vue</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 28 of 28 steps; suite: 16 tests, 34 assertions; fed from 0.1.6: 1 update</td>
-<td>16 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh raw-vue</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 28 of 28 steps; suite: 16 tests, 34 assertions; fed from 0.1.6: 1 update</td>
+<td data-label="Duration">16 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh blade</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 27 of 27 steps; suite: 9 tests, 17 assertions; fed from 0.1.6: 1 add, 2 update</td>
-<td>27 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh blade</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 27 of 27 steps; suite: 9 tests, 17 assertions; fed from 0.1.6: 1 add, 2 update</td>
+<td data-label="Duration">27 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh blade-vue</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 30 of 30 steps; suite: 9 tests, 18 assertions; fed from 0.1.6: 1 add, 2 update</td>
-<td>15 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh blade-vue</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 30 of 30 steps; suite: 9 tests, 18 assertions; fed from 0.1.6: 1 add, 2 update</td>
+<td data-label="Duration">15 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh inertia</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 31 of 31 steps; suite: 9 tests, 32 assertions; fed from 0.1.6: 1 add, 2 update</td>
-<td>31 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh inertia</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 31 of 31 steps; suite: 9 tests, 32 assertions; fed from 0.1.6: 1 add, 2 update</td>
+<td data-label="Duration">31 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh blade --sail</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 22 of 22 steps; suite: 9 tests, 17 assertions; fed from 0.1.6: 1 add, 2 update, 1 record</td>
-<td>11 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh blade --sail</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 22 of 22 steps; suite: 9 tests, 17 assertions; fed from 0.1.6: 1 add, 2 update, 1 record</td>
+<td data-label="Duration">11 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh blade --docker</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 24 of 24 steps; suite: 9 tests, 17 assertions; fed from 0.1.6: 1 add, 2 update, 5 record</td>
-<td>12 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh blade --docker</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 24 of 24 steps; suite: 9 tests, 17 assertions; fed from 0.1.6: 1 add, 2 update, 5 record</td>
+<td data-label="Duration">12 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh blade-vue --sail</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 22 of 22 steps; suite: 9 tests, 18 assertions; fed from 0.1.6: 1 add, 2 update, 1 record</td>
-<td>10 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh blade-vue --sail</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 22 of 22 steps; suite: 9 tests, 18 assertions; fed from 0.1.6: 1 add, 2 update, 1 record</td>
+<td data-label="Duration">10 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh blade-vue --docker</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 24 of 24 steps; suite: 9 tests, 18 assertions; fed from 0.1.6: 1 add, 2 update, 5 record</td>
-<td>10 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh blade-vue --docker</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 24 of 24 steps; suite: 9 tests, 18 assertions; fed from 0.1.6: 1 add, 2 update, 5 record</td>
+<td data-label="Duration">10 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh inertia --sail</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 22 of 22 steps; suite: 9 tests, 32 assertions; fed from 0.1.6: 1 add, 2 update, 1 record</td>
-<td>10 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh inertia --sail</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 22 of 22 steps; suite: 9 tests, 32 assertions; fed from 0.1.6: 1 add, 2 update, 1 record</td>
+<td data-label="Duration">10 s</td>
 </tr>
 <tr>
-<td><code>sh scripts/smoke-shape.sh inertia --docker</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1</code></td>
-<td>pass: 24 of 24 steps; suite: 9 tests, 32 assertions; fed from 0.1.6: 1 add, 2 update, 5 record</td>
-<td>11 s</td>
+<td data-label="Run"><code>sh scripts/smoke-shape.sh inertia --docker</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1</code></td>
+<td data-label="Result">pass: 24 of 24 steps; suite: 9 tests, 32 assertions; fed from 0.1.6: 1 add, 2 update, 5 record</td>
+<td data-label="Duration">11 s</td>
 </tr>
 <tr>
-<td><code>composer ci</code></td>
-<td>2026-11-07</td>
-<td><code>af71db1 + local edits</code></td>
-<td>pass: 372 tests, 3597 assertions, 2 PHP warnings from older tests; Pint, PHPStan, Squire copy, agent-ready, docs site, audit clean</td>
-<td>369 s</td>
+<td data-label="Run"><code>composer ci</code></td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit"><code>af71db1 + local edits</code></td>
+<td data-label="Result">pass: 372 tests, 3597 assertions, 2 PHP warnings from older tests; Pint, PHPStan, Squire copy, agent-ready, docs site, audit clean</td>
+<td data-label="Duration">369 s</td>
 </tr>
 </tbody>
 </table></div>
@@ -172,20 +172,20 @@ sh scripts/proof.sh raw inertia+docker
 </thead>
 <tbody>
 <tr>
-<td><code>last-run.md</code></td>
-<td>the table above, ready to paste</td>
+<td data-label="File"><code>last-run.md</code></td>
+<td data-label="What it holds">the table above, ready to paste</td>
 </tr>
 <tr>
-<td><code>summary.txt</code></td>
-<td>the image's versions, one line per run, the total</td>
+<td data-label="File"><code>summary.txt</code></td>
+<td data-label="What it holds">the image's versions, one line per run, the total</td>
 </tr>
 <tr>
-<td><code>logs/&lt;run&gt;.txt</code></td>
-<td>the run's <code>ok</code> and <code>FAIL</code> lines</td>
+<td data-label="File"><code>logs/<wbr>&lt;run&gt;.txt</code></td>
+<td data-label="What it holds">the run's <code>ok</code> and <code>FAIL</code> lines</td>
 </tr>
 <tr>
-<td><code>logs/&lt;run&gt;/&lt;n&gt;.log</code></td>
-<td>the full output of each step</td>
+<td data-label="File"><code>logs/<wbr>&lt;run&gt;/<wbr>&lt;n&gt;.log</code></td>
+<td data-label="What it holds">the full output of each step</td>
 </tr>
 </tbody>
 </table></div>
@@ -199,20 +199,20 @@ sh scripts/proof.sh raw inertia+docker
 </thead>
 <tbody>
 <tr>
-<td>runs (arguments)</td>
-<td><code>raw</code>, <code>raw-vue</code>, <code>blade</code>, <code>blade-vue</code>, <code>inertia</code>, or a Laravel shape in an oven: <code>blade+sail</code>, <code>blade+docker</code>, <code>blade-vue+sail</code>, <code>blade-vue+docker</code>, <code>inertia+sail</code>, <code>inertia+docker</code>. None means all eleven.</td>
+<td data-label="Setting">runs (arguments)</td>
+<td data-label="Meaning"><code>raw</code>, <code>raw-vue</code>, <code>blade</code>, <code>blade-vue</code>, <code>inertia</code>, or a Laravel shape in an oven: <code>blade+sail</code>, <code>blade+docker</code>, <code>blade-vue+sail</code>, <code>blade-vue+docker</code>, <code>inertia+sail</code>, <code>inertia+docker</code>. None means all eleven.</td>
 </tr>
 <tr>
-<td><code>PROOF_FEED_FROM</code> (<code>-FeedFrom</code>)</td>
-<td>the released Sourdough to feed forward from. Default: the newest release in <code>CHANGELOG.md</code>; <code>none</code> skips the feed.</td>
+<td data-label="Setting"><code>PROOF_FEED_FROM</code> (<code>-FeedFrom</code>)</td>
+<td data-label="Meaning">the released Sourdough to feed forward from. Default: the newest release in <code>CHANGELOG.md</code>; <code>none</code> skips the feed.</td>
 </tr>
 <tr>
-<td><code>PROOF_OUT</code> (<code>-OutDir</code>)</td>
-<td>where the results go. Default: <code>proof-out/</code>.</td>
+<td data-label="Setting"><code>PROOF_OUT</code> (<code>-OutDir</code>)</td>
+<td data-label="Meaning">where the results go. Default: <code>proof-out/</code>.</td>
 </tr>
 <tr>
-<td><code>--here</code></td>
-<td><code>proof.sh</code> only: run in this machine instead of Docker. The CI job uses it inside the smoke image.</td>
+<td data-label="Setting"><code>--here</code></td>
+<td data-label="Meaning"><code>proof.sh</code> only: run in this machine instead of Docker. The CI job uses it inside the smoke image.</td>
 </tr>
 </tbody>
 </table></div>
@@ -240,34 +240,34 @@ sh scripts/proof.sh raw inertia+docker
 </thead>
 <tbody>
 <tr>
-<td>Raw PHP</td>
-<td><code>php -S</code> with <code>APP_ENV=local</code>, after fetching the pinned WayneUI release into <code>public/wayne-ui.php</code></td>
-<td><code>app is running.</code> in WayneUI's shell</td>
-<td><code>/nope</code> 404, <code>/up</code> 200</td>
+<td data-label="Shape">Raw PHP</td>
+<td data-label="Server"><code>php -S</code> with <code>APP_ENV=local</code>, after fetching the pinned WayneUI release into <code>public/<wbr>wayne-ui.<wbr>php</code></td>
+<td data-label="/ must answer 200 with"><code>app is running.</code> in WayneUI's shell</td>
+<td data-label="Also"><code>/nope</code> 404, <code>/up</code> 200</td>
 </tr>
 <tr>
-<td>Raw PHP + Vue</td>
-<td>the same</td>
-<td>the built app (<code>src=&quot;/build/assets/</code>) mounted on <code>id=&quot;app&quot;</code></td>
-<td><code>/api/me</code> 401 without a session and the fake user with one, <code>/nope</code> 404 with the app, <code>/up</code> 200</td>
+<td data-label="Shape">Raw PHP + Vue</td>
+<td data-label="Server">the same</td>
+<td data-label="/ must answer 200 with">the built app (<code>src=&quot;/<wbr>build/<wbr>assets/</code>) mounted on <code>id=&quot;app&quot;</code></td>
+<td data-label="Also"><code>/api/me</code> 401 without a session and the fake user with one, <code>/nope</code> 404 with the app, <code>/up</code> 200</td>
 </tr>
 <tr>
-<td>Laravel + Blade</td>
-<td><code>php -S</code> with Laravel's own router, as <code>php artisan serve</code> runs it</td>
-<td><code>baked fresh by Sourdough</code></td>
-<td><code>/dashboard</code> signs in with SESAME's fake driver, <code>/nope</code> 404, <code>/up</code> 200</td>
+<td data-label="Shape">Laravel + Blade</td>
+<td data-label="Server"><code>php -S</code> with Laravel's own router, as <code>php artisan serve</code> runs it</td>
+<td data-label="/ must answer 200 with"><code>baked fresh by Sourdough</code></td>
+<td data-label="Also"><code>/dashboard</code> signs in with SESAME's fake driver, <code>/nope</code> 404, <code>/up</code> 200</td>
 </tr>
 <tr>
-<td>Laravel + Blade + Vue islands</td>
-<td>the same</td>
-<td><code>baked fresh by Sourdough</code> and the built assets</td>
-<td><code>/dashboard</code> carries the <code>data-vue-island=&quot;counter&quot;</code> island, <code>/nope</code> 404, <code>/up</code> 200</td>
+<td data-label="Shape">Laravel + Blade + Vue islands</td>
+<td data-label="Server">the same</td>
+<td data-label="/ must answer 200 with"><code>baked fresh by Sourdough</code> and the built assets</td>
+<td data-label="Also"><code>/dashboard</code> carries the <code>data-vue-island=&quot;counter&quot;</code> island, <code>/nope</code> 404, <code>/up</code> 200</td>
 </tr>
 <tr>
-<td>Laravel + Inertia/Vue</td>
-<td>the same</td>
-<td>the <code>Home</code> page component and the built assets</td>
-<td><code>/dashboard</code> renders the <code>Dashboard</code> page after the fake sign-in, <code>/nope</code> 404, <code>/up</code> 200</td>
+<td data-label="Shape">Laravel + Inertia/Vue</td>
+<td data-label="Server">the same</td>
+<td data-label="/ must answer 200 with">the <code>Home</code> page component and the built assets</td>
+<td data-label="Also"><code>/dashboard</code> renders the <code>Dashboard</code> page after the fake sign-in, <code>/nope</code> 404, <code>/up</code> 200</td>
 </tr>
 </tbody>
 </table></div>

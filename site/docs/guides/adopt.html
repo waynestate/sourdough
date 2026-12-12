@@ -8,10 +8,10 @@
 <meta name="description" content="How sourdough adopt writes the manifest for an app Sourdough did not make, so sourdough feed can keep it current from then on.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="adopt.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -69,24 +69,24 @@ git commit -m &quot;Before Sourdough&quot;
 </thead>
 <tbody>
 <tr>
-<td><code>raw</code></td>
-<td>Raw PHP with WayneUI's standalone path</td>
+<td data-label="--shape"><code>raw</code></td>
+<td data-label="The app">Raw PHP with WayneUI's standalone path</td>
 </tr>
 <tr>
-<td><code>raw-vue</code></td>
-<td>Raw PHP + Vue SPA over JSON</td>
+<td data-label="--shape"><code>raw-vue</code></td>
+<td data-label="The app">Raw PHP + Vue SPA over JSON</td>
 </tr>
 <tr>
-<td><code>laravel-blade</code></td>
-<td>Laravel + Blade</td>
+<td data-label="--shape"><code>laravel-blade</code></td>
+<td data-label="The app">Laravel + Blade</td>
 </tr>
 <tr>
-<td><code>laravel-blade-vue</code></td>
-<td>Laravel + Blade + Vue islands</td>
+<td data-label="--shape"><code>laravel-blade-vue</code></td>
+<td data-label="The app">Laravel + Blade + Vue islands</td>
 </tr>
 <tr>
-<td><code>laravel-inertia</code></td>
-<td>Laravel + Inertia/Vue</td>
+<td data-label="--shape"><code>laravel-inertia</code></td>
+<td data-label="The app">Laravel + Inertia/Vue</td>
 </tr>
 </tbody>
 </table></div>
@@ -157,28 +157,28 @@ Next: git add .sourdough &amp;&amp; git commit -m &quot;Adopt with Sourdough 1.2
 </thead>
 <tbody>
 <tr>
-<td><code>match</code></td>
-<td>the app's file is the template's, line endings aside</td>
-<td><code>managed</code></td>
-<td>keeps it current, like any file Sourdough baked</td>
+<td data-label="Status"><code>match</code></td>
+<td data-label="When">the app's file is the template's, line endings aside</td>
+<td data-label="Recorded as"><code>managed</code></td>
+<td data-label="What feed does with it">keeps it current, like any file Sourdough baked</td>
 </tr>
 <tr>
-<td><code>yours</code></td>
-<td>the file differs, is a symlink (or sits under one), or is named in another case (<code>readme.md</code> for <code>README.md</code>)</td>
-<td><code>yours</code></td>
-<td>never writes, merges, removes or reports it; takes it over the day it matches the template</td>
+<td data-label="Status"><code>yours</code></td>
+<td data-label="When">the file differs, is a symlink (or sits under one), or is named in another case (<code>readme.md</code> for <code>README.md</code>)</td>
+<td data-label="Recorded as"><code>yours</code></td>
+<td data-label="What feed does with it">never writes, merges, removes or reports it; takes it over the day it matches the template</td>
 </tr>
 <tr>
-<td><code>seeded</code></td>
-<td>a file the template seeds (<code>.env.example</code>, <code>README.md</code>, <code>package-lock.json</code>) that the app has</td>
-<td><code>seeded</code></td>
-<td>never touches it</td>
+<td data-label="Status"><code>seeded</code></td>
+<td data-label="When">a file the template seeds (<code>.env.example</code>, <code>README.md</code>, <code>package-lock.<wbr>json</code>) that the app has</td>
+<td data-label="Recorded as"><code>seeded</code></td>
+<td data-label="What feed does with it">never touches it</td>
 </tr>
 <tr>
-<td><code>missing</code></td>
-<td>the app has no file at that path</td>
-<td>not recorded</td>
-<td>adds it, through its &quot;new in the template&quot; path</td>
+<td data-label="Status"><code>missing</code></td>
+<td data-label="When">the app has no file at that path</td>
+<td data-label="Recorded as">not recorded</td>
+<td data-label="What feed does with it">adds it, through its &quot;new in the template&quot; path</td>
 </tr>
 </tbody>
 </table></div>
@@ -239,19 +239,19 @@ Run sourdough feed without --dry-run to apply it.
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>adopted, or a dry run printed its plan</td>
-<td>any mix of <code>match</code>, <code>yours</code>, <code>seeded</code> and <code>missing</code></td>
+<td data-label="Exit"><code>0</code></td>
+<td data-label="Meaning">adopted, or a dry run printed its plan</td>
+<td data-label="When">any mix of <code>match</code>, <code>yours</code>, <code>seeded</code> and <code>missing</code></td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>refused: fix the command or the repo and run again</td>
-<td>a missing or unknown shape, a bad oven, a folder that is missing or a file, a manifest already there, a leftover <code>.sourdough/base/</code>, a bad name, not a git repository, a dirty tree</td>
+<td data-label="Exit"><code>1</code></td>
+<td data-label="Meaning">refused: fix the command or the repo and run again</td>
+<td data-label="When">a missing or unknown shape, a bad oven, a folder that is missing or a file, a manifest already there, a leftover <code>.sourdough/<wbr>base/</code>, a bad name, not a git repository, a dirty tree</td>
 </tr>
 <tr>
-<td><code>2</code></td>
-<td>tool error</td>
-<td>no git, a folder adopt cannot write, a failed bake, a failed write</td>
+<td data-label="Exit"><code>2</code></td>
+<td data-label="Meaning">tool error</td>
+<td data-label="When">no git, a folder adopt cannot write, a failed bake, a failed write</td>
 </tr>
 </tbody>
 </table></div>

@@ -5,6 +5,8 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+- Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
+
 ## 1.2.5 (2026-12-12)
 
 ### Fixed

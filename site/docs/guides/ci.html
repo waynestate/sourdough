@@ -8,10 +8,10 @@
 <meta name="description" content="Set up the generated app&#039;s CI with the Preflight components on GitLab and GitHub, and why a git.wayne.edu instance runner is strongly recommended.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="ci.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -64,19 +64,19 @@
 </thead>
 <tbody>
 <tr>
-<td>Raw PHP</td>
-<td><code>/</code></td>
-<td>the one page, signed in by the fake driver</td>
+<td data-label="Shape">Raw PHP</td>
+<td data-label="A11Y_PATHS"><code>/</code></td>
+<td data-label="What it covers">the one page, signed in by the fake driver</td>
 </tr>
 <tr>
-<td>Raw PHP + Vue SPA</td>
-<td><code>/</code> (and <code>/api/me</code> in <code>A11Y_DATA</code>)</td>
-<td>the Vue app with the signed-in user</td>
+<td data-label="Shape">Raw PHP + Vue SPA</td>
+<td data-label="A11Y_PATHS"><code>/</code> (and <code>/api/me</code> in <code>A11Y_DATA</code>)</td>
+<td data-label="What it covers">the Vue app with the signed-in user</td>
 </tr>
 <tr>
-<td>Laravel + Blade, Blade + Vue islands, Inertia</td>
-<td><code>/ /dashboard</code></td>
-<td>the home page signed out, then the dashboard after <code>/login</code> signs in</td>
+<td data-label="Shape">Laravel + Blade, Blade + Vue islands, Inertia</td>
+<td data-label="A11Y_PATHS"><code>/ /dashboard</code></td>
+<td data-label="What it covers">the home page signed out, then the dashboard after <code>/login</code> signs in</td>
 </tr>
 </tbody>
 </table></div>

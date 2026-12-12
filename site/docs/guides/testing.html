@@ -8,10 +8,10 @@
 <meta name="description" content="Run Sourdough&#039;s PHPUnit suite on PHP 8.3 and 8.4, validate the package, and fire the smoke gate that bakes a shape for real.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="testing.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,32 +52,32 @@
 </thead>
 <tbody>
 <tr>
-<td>Install</td>
-<td><code>composer install</code></td>
+<td data-label="Task">Install</td>
+<td data-label="Command"><code>composer install</code></td>
 </tr>
 <tr>
-<td>All checks (what CI runs)</td>
-<td><code>composer ci</code></td>
+<td data-label="Task">All checks (what CI runs)</td>
+<td data-label="Command"><code>composer ci</code></td>
 </tr>
 <tr>
-<td>Only the tests</td>
-<td><code>composer test</code></td>
+<td data-label="Task">Only the tests</td>
+<td data-label="Command"><code>composer test</code></td>
 </tr>
 <tr>
-<td>Fix code style</td>
-<td><code>composer fix</code></td>
+<td data-label="Task">Fix code style</td>
+<td data-label="Command"><code>composer fix</code></td>
 </tr>
 <tr>
-<td>Check the Squire copy</td>
-<td><code>composer squire-copy:check</code></td>
+<td data-label="Task">Check the Squire copy</td>
+<td data-label="Command"><code>composer squire-copy:<wbr>check</code></td>
 </tr>
 <tr>
-<td>Refresh the Squire copy</td>
-<td><code>composer squire-copy:sync</code>, then commit <code>templates/squire/</code></td>
+<td data-label="Task">Refresh the Squire copy</td>
+<td data-label="Command"><code>composer squire-copy:<wbr>sync</code>, then commit <code>templates/<wbr>squire/</code></td>
 </tr>
 <tr>
-<td>Try a generation</td>
-<td><code>php bin/sourdough new ./demo --raw --dry-run</code></td>
+<td data-label="Task">Try a generation</td>
+<td data-label="Command"><code>php bin/<wbr>sourdough new ./<wbr>demo --raw --dry-run</code></td>
 </tr>
 </tbody>
 </table></div>

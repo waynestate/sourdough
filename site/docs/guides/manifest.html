@@ -8,10 +8,10 @@
 <meta name="description" content="What .sourdough/manifest.json records, how managed, seeded and yours files differ, and how sourdough manifest --check reports drift.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="manifest.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,28 +52,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>answers</code></td>
-<td>each option you chose, sorted by key: the name, the shape flags, <code>sail</code> or <code>docker</code>, and the Playbook and ADVISOR choices; <code>adopted: true</code> in an app <code>sourdough adopt</code> took in, which every later feed carries along</td>
+<td data-label="Key"><code>answers</code></td>
+<td data-label="Value">each option you chose, sorted by key: the name, the shape flags, <code>sail</code> or <code>docker</code>, and the Playbook and ADVISOR choices; <code>adopted: true</code> in an app <code>sourdough adopt</code> took in, which every later feed carries along</td>
 </tr>
 <tr>
-<td><code>files</code></td>
-<td>every generated file with its <code>sha256</code> hash and a <code>class</code> of <code>managed</code>, <code>seeded</code> or <code>yours</code>, including the <code>--sail</code> and <code>--docker</code> files</td>
+<td data-label="Key"><code>files</code></td>
+<td data-label="Value">every generated file with its <code>sha256</code> hash and a <code>class</code> of <code>managed</code>, <code>seeded</code> or <code>yours</code>, including the <code>--sail</code> and <code>--docker</code> files</td>
 </tr>
 <tr>
-<td><code>generated_at</code></td>
-<td>the generation time (or, after a feed, the time of the new bake), UTC</td>
+<td data-label="Key"><code>generated_at</code></td>
+<td data-label="Value">the generation time (or, after a feed, the time of the new bake), UTC</td>
 </tr>
 <tr>
-<td><code>schema</code></td>
-<td>the manifest schema version, currently <code>1</code></td>
+<td data-label="Key"><code>schema</code></td>
+<td data-label="Value">the manifest schema version, currently <code>1</code></td>
 </tr>
 <tr>
-<td><code>sourdough_version</code></td>
-<td>the Sourdough package version, or <code>dev</code> when it cannot be determined (running from a git checkout without a release tag)</td>
+<td data-label="Key"><code>sourdough_<wbr>version</code></td>
+<td data-label="Value">the Sourdough package version, or <code>dev</code> when it cannot be determined (running from a git checkout without a release tag)</td>
 </tr>
 <tr>
-<td><code>template</code></td>
-<td>the template the app was generated from</td>
+<td data-label="Key"><code>template</code></td>
+<td data-label="Value">the template the app was generated from</td>
 </tr>
 </tbody>
 </table></div>
@@ -88,16 +88,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>managed</code></td>
-<td>Sourdough owns the file and will update it</td>
+<td data-label="Class"><code>managed</code></td>
+<td data-label="Who owns it">Sourdough owns the file and will update it</td>
 </tr>
 <tr>
-<td><code>seeded</code></td>
-<td>Sourdough wrote the file once; you own it now (<code>.env.example</code>, <code>README.md</code>, and <code>package-lock.json</code> on the shapes with a front end)</td>
+<td data-label="Class"><code>seeded</code></td>
+<td data-label="Who owns it">Sourdough wrote the file once; you own it now (<code>.env.example</code>, <code>README.md</code>, and <code>package-lock.<wbr>json</code> on the shapes with a front end)</td>
 </tr>
 <tr>
-<td><code>yours</code></td>
-<td>differed from the template when the app was adopted: you own it; feed takes it over once it matches the template</td>
+<td data-label="Class"><code>yours</code></td>
+<td data-label="Who owns it">differed from the template when the app was adopted: you own it; feed takes it over once it matches the template</td>
 </tr>
 </tbody>
 </table></div>

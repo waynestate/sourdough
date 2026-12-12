@@ -12,6 +12,8 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
+
 ## 1.2.5 (2026-12-12) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-5-2026-12-12)
 
 ### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)

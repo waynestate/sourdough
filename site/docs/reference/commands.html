@@ -8,10 +8,10 @@
 <meta name="description" content="Every sourdough command and option, from sourdough new&#039;s flags to sourdough manifest --check, sourdough adopt, sourdough feed and sourdough check, with their exit codes.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="commands.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -56,68 +56,68 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--raw</code></td>
-<td>use the raw PHP base</td>
+<td data-label="Option"><code>--raw</code></td>
+<td data-label="Meaning">use the raw PHP base</td>
 </tr>
 <tr>
-<td><code>--laravel</code></td>
-<td>use the Laravel base</td>
+<td data-label="Option"><code>--laravel</code></td>
+<td data-label="Meaning">use the Laravel base</td>
 </tr>
 <tr>
-<td><code>--vue</code></td>
-<td>add a Vue front end</td>
+<td data-label="Option"><code>--vue</code></td>
+<td data-label="Meaning">add a Vue front end</td>
 </tr>
 <tr>
-<td><code>--inertia</code></td>
-<td>use Inertia/Vue (implies <code>--laravel</code>)</td>
+<td data-label="Option"><code>--inertia</code></td>
+<td data-label="Meaning">use Inertia/Vue (implies <code>--laravel</code>)</td>
 </tr>
 <tr>
-<td><code>--sail</code></td>
-<td>run the Laravel app on Sail for local work (compose.yaml; needs WSL2 on Windows)</td>
+<td data-label="Option"><code>--sail</code></td>
+<td data-label="Meaning">run the Laravel app on Sail for local work (compose.yaml; needs WSL2 on Windows)</td>
 </tr>
 <tr>
-<td><code>--docker</code></td>
-<td>generate a Dockerfile and compose.yaml for local work (native on every OS; amd64 and arm64)</td>
+<td data-label="Option"><code>--docker</code></td>
+<td data-label="Meaning">generate a Dockerfile and compose.yaml for local work (native on every OS; amd64 and arm64)</td>
 </tr>
 <tr>
-<td><code>--dry-run</code></td>
-<td>print the plan and write nothing</td>
+<td data-label="Option"><code>--dry-run</code></td>
+<td data-label="Meaning">print the plan and write nothing</td>
 </tr>
 <tr>
-<td><code>--name</code></td>
-<td>app name (default: the basename of <code>&lt;dir&gt;</code>)</td>
+<td data-label="Option"><code>--name</code></td>
+<td data-label="Meaning">app name (default: the basename of <code>&lt;dir&gt;</code>)</td>
 </tr>
 <tr>
-<td><code>--no-input</code></td>
-<td>never prompt (Sourdough has no prompts)</td>
+<td data-label="Option"><code>--no-input</code></td>
+<td data-label="Meaning">never prompt (Sourdough has no prompts)</td>
 </tr>
 <tr>
-<td><code>--json</code></td>
-<td>with <code>--dry-run</code>, print the plan as JSON: <code>permutation</code>, <code>label</code>, <code>dir</code>, <code>playbook</code>, <code>steps</code>, <code>next_steps</code> (the lines a real run prints under &quot;Next steps:&quot;), <code>php</code> and <code>support</code></td>
+<td data-label="Option"><code>--json</code></td>
+<td data-label="Meaning">with <code>--dry-run</code>, print the plan as JSON: <code>permutation</code>, <code>label</code>, <code>dir</code>, <code>playbook</code>, <code>steps</code>, <code>next_steps</code> (the lines a real run prints under &quot;Next steps:&quot;), <code>php</code> and <code>support</code></td>
 </tr>
 <tr>
-<td><code>--describe &quot;&lt;sentence&gt;&quot;</code></td>
-<td>describe what the app does; a model plans it (needs the <code>SOURDOUGH_LLM_*</code> env vars)</td>
+<td data-label="Option"><code>--describe &quot;&lt;sentence&gt;&quot;</code></td>
+<td data-label="Meaning">describe what the app does; a model plans it (needs the <code>SOURDOUGH_LLM_*</code> env vars)</td>
 </tr>
 <tr>
-<td><code>--plan-only</code></td>
-<td>with <code>--describe</code>, print the plan as JSON and write nothing</td>
+<td data-label="Option"><code>--plan-only</code></td>
+<td data-label="Meaning">with <code>--describe</code>, print the plan as JSON and write nothing</td>
 </tr>
 <tr>
-<td><code>--plan &lt;file&gt;</code></td>
-<td>a ready-made plan file (JSON, or YAML ending in <code>.yaml</code> or <code>.yml</code>, matching <code>resources/plan.schema.json</code>), such as the <code>.sourdough/plan.yaml</code> every bake saves</td>
+<td data-label="Option"><code>--plan &lt;file&gt;</code></td>
+<td data-label="Meaning">a ready-made plan file (JSON, or YAML ending in <code>.yaml</code> or <code>.yml</code>, matching <code>resources/<wbr>plan.<wbr>schema.<wbr>json</code>), such as the <code>.sourdough/<wbr>plan.<wbr>yaml</code> every bake saves</td>
 </tr>
 <tr>
-<td><code>--playbook</code></td>
-<td>kept for compatibility: Playbook is now the default</td>
+<td data-label="Option"><code>--playbook</code></td>
+<td data-label="Meaning">kept for compatibility: Playbook is now the default</td>
 </tr>
 <tr>
-<td><code>--no-playbook</code></td>
-<td>skip the Playbook wiring (for CI and automated tests only; WSU apps need Playbook)</td>
+<td data-label="Option"><code>--no-playbook</code></td>
+<td data-label="Meaning">skip the Playbook wiring (for CI and automated tests only; WSU apps need Playbook)</td>
 </tr>
 <tr>
-<td><code>--no-advisor</code></td>
-<td>skip the ADVISOR wiring (no <code>require-dev</code> entry, no <code>.mcp.json</code> git-ignore line of its own, no README section; the Laravel shapes still ignore <code>/.mcp.json</code> for Laravel Boost)</td>
+<td data-label="Option"><code>--no-advisor</code></td>
+<td data-label="Meaning">skip the ADVISOR wiring (no <code>require-dev</code> entry, no <code>.mcp.json</code> git-ignore line of its own, no README section; the Laravel shapes still ignore <code>/.mcp.json</code> for Laravel Boost)</td>
 </tr>
 </tbody>
 </table></div>
@@ -134,49 +134,49 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--describe</code> and <code>--plan</code> together</td>
-<td><code>--describe and --plan are mutually exclusive.</code></td>
-<td><code>1</code></td>
+<td data-label="Refused case"><code>--describe</code> and <code>--plan</code> together</td>
+<td data-label="Exact message"><code>--describe and --plan are mutually exclusive.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>--sail</code> and <code>--docker</code> together</td>
-<td><code>Choose one of --sail or --docker, not both.</code></td>
-<td><code>1</code></td>
+<td data-label="Refused case"><code>--sail</code> and <code>--docker</code> together</td>
+<td data-label="Exact message"><code>Choose one of --sail or --docker, not both.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>--sail</code> or <code>--docker</code> with a raw permutation</td>
-<td><code>--sail and --docker are for the Laravel paths: the raw paths run on plain PHP.</code></td>
-<td><code>1</code></td>
+<td data-label="Refused case"><code>--sail</code> or <code>--docker</code> with a raw permutation</td>
+<td data-label="Exact message"><code>--sail and --docker are for the Laravel paths: the raw paths run on plain PHP.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>--playbook</code> and <code>--no-playbook</code> together</td>
-<td><code>--playbook and --no-playbook are mutually exclusive.</code></td>
-<td><code>1</code></td>
+<td data-label="Refused case"><code>--playbook</code> and <code>--no-playbook</code> together</td>
+<td data-label="Exact message"><code>--playbook and --no-playbook are mutually exclusive.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>--plan-only</code> without <code>--describe</code></td>
-<td><code>--plan-only is only available with --describe.</code></td>
-<td><code>1</code></td>
+<td data-label="Refused case"><code>--plan-only</code> without <code>--describe</code></td>
+<td data-label="Exact message"><code>--plan-only is only available with --describe.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>dir</code> missing without <code>--describe</code></td>
-<td><code>The dir argument is required unless you use --describe.</code></td>
-<td><code>1</code></td>
+<td data-label="Refused case"><code>dir</code> missing without <code>--describe</code></td>
+<td data-label="Exact message"><code>The dir argument is required unless you use --describe.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>no read access to Playbook</td>
-<td><code>You need read access to Playbook (a private package on git.wayne.edu) to make a Wayne State app.</code> plus the how-to</td>
-<td><code>1</code></td>
+<td data-label="Refused case">no read access to Playbook</td>
+<td data-label="Exact message"><code>You need read access to Playbook (a private package on git.<wbr>wayne.<wbr>edu) to make a Wayne State app.</code> plus the how-to</td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>--json</code> without <code>--dry-run</code></td>
-<td><code>--json is only available with --dry-run.</code></td>
-<td><code>2</code></td>
+<td data-label="Refused case"><code>--json</code> without <code>--dry-run</code></td>
+<td data-label="Exact message"><code>--json is only available with --dry-run.</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the model could not be reached (<code>--describe</code>)</td>
-<td><code>The model could not be reached:</code> plus the underlying error</td>
-<td><code>2</code></td>
+<td data-label="Refused case">the model could not be reached (<code>--describe</code>)</td>
+<td data-label="Exact message"><code>The model could not be reached:</code> plus the underlying error</td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -193,20 +193,20 @@
 </thead>
 <tbody>
 <tr>
-<td>no read access</td>
-<td>refuses with exit <code>1</code> and prints the how-to</td>
+<td data-label="Situation">no read access</td>
+<td data-label="Behavior">refuses with exit <code>1</code> and prints the how-to</td>
 </tr>
 <tr>
-<td>git.wayne.edu unreachable</td>
-<td>still generates the app, but warns that <code>composer install</code> will need the connection</td>
+<td data-label="Situation">git.wayne.edu unreachable</td>
+<td data-label="Behavior">still generates the app, but warns that <code>composer install</code> will need the connection</td>
 </tr>
 <tr>
-<td>non-interactive run or CI environment</td>
-<td>skips the check</td>
+<td data-label="Situation">non-interactive run or CI environment</td>
+<td data-label="Behavior">skips the check</td>
 </tr>
 <tr>
-<td><code>--dry-run</code></td>
-<td>runs the check but never refuses; the JSON plan carries a <code>playbook</code> key with the mode, the access status and the probe that answered</td>
+<td data-label="Situation"><code>--dry-run</code></td>
+<td data-label="Behavior">runs the check but never refuses; the JSON plan carries a <code>playbook</code> key with the mode, the access status and the probe that answered</td>
 </tr>
 </tbody>
 </table></div>
@@ -241,28 +241,28 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td>Raw PHP</td>
-<td><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>composer serve</code></td>
+<td data-label="Shape">Raw PHP</td>
+<td data-label="Steps"><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>composer serve</code></td>
 </tr>
 <tr>
-<td>Laravel + Blade</td>
-<td><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>cp .env.example .env</code>, <code>php artisan key:generate</code>, <code>php artisan migrate</code>, <code>php artisan serve</code></td>
+<td data-label="Shape">Laravel + Blade</td>
+<td data-label="Steps"><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>cp .env.<wbr>example .env</code>, <code>php artisan key:<wbr>generate</code>, <code>php artisan migrate</code>, <code>php artisan serve</code></td>
 </tr>
 <tr>
-<td>Laravel + Blade + Vue islands</td>
-<td>the Laravel + Blade steps plus <code>npm install</code> and <code>npm run build</code></td>
+<td data-label="Shape">Laravel + Blade + Vue islands</td>
+<td data-label="Steps">the Laravel + Blade steps plus <code>npm install</code> and <code>npm run build</code></td>
 </tr>
 <tr>
-<td>Laravel + Inertia/Vue</td>
-<td>the Laravel + Blade steps plus <code>npm install</code> and <code>npm run build</code></td>
+<td data-label="Shape">Laravel + Inertia/Vue</td>
+<td data-label="Steps">the Laravel + Blade steps plus <code>npm install</code> and <code>npm run build</code></td>
 </tr>
 <tr>
-<td>any Laravel shape with <code>--sail</code></td>
-<td><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>cp .env.example .env</code>, <code>./vendor/bin/sail up -d</code>, <code>./vendor/bin/sail artisan key:generate</code>, <code>./vendor/bin/sail artisan migrate</code>, <code>(Windows: run sail from WSL2, or use --docker)</code>; the Vue and Inertia shapes add <code>./vendor/bin/sail npm install</code> and <code>./vendor/bin/sail npm run dev</code></td>
+<td data-label="Shape">any Laravel shape with <code>--sail</code></td>
+<td data-label="Steps"><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>cp .env.<wbr>example .env</code>, <code>./<wbr>vendor/<wbr>bin/<wbr>sail up -d</code>, <code>./<wbr>vendor/<wbr>bin/<wbr>sail artisan key:<wbr>generate</code>, <code>./<wbr>vendor/<wbr>bin/<wbr>sail artisan migrate</code>, <code>(Windows: run sail from WSL2, or use --docker)</code>; the Vue and Inertia shapes add <code>./<wbr>vendor/<wbr>bin/<wbr>sail npm install</code> and <code>./<wbr>vendor/<wbr>bin/<wbr>sail npm run dev</code></td>
 </tr>
 <tr>
-<td>any Laravel shape with <code>--docker</code></td>
-<td><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>cp .env.example .env</code>, <code>composer dev-up</code>, <code>docker compose exec app php artisan key:generate</code>, <code>docker compose exec app php artisan migrate</code>; the Vue and Inertia shapes end with <code>(Vite runs as its own service on port 5173)</code></td>
+<td data-label="Shape">any Laravel shape with <code>--docker</code></td>
+<td data-label="Steps"><code>cd &lt;dir&gt;</code>, <code>composer install</code>, <code>cp .env.<wbr>example .env</code>, <code>composer dev-up</code>, <code>docker compose exec app php artisan key:<wbr>generate</code>, <code>docker compose exec app php artisan migrate</code>; the Vue and Inertia shapes end with <code>(Vite runs as its own service on port 5173)</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -280,12 +280,12 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>dir</code></td>
-<td>the app directory to check (default: the current directory)</td>
+<td data-label="Argument or option"><code>dir</code></td>
+<td data-label="Meaning">the app directory to check (default: the current directory)</td>
 </tr>
 <tr>
-<td><code>--check</code></td>
-<td>list managed files that changed or are missing; exit 1 when anything changed</td>
+<td data-label="Argument or option"><code>--check</code></td>
+<td data-label="Meaning">list managed files that changed or are missing; exit 1 when anything changed</td>
 </tr>
 </tbody>
 </table></div>
@@ -300,16 +300,16 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>Clean: every managed file matches the manifest.</code></td>
-<td>every managed file matches the manifest</td>
+<td data-label="Output"><code>Clean: every managed file matches the manifest.</code></td>
+<td data-label="Meaning">every managed file matches the manifest</td>
 </tr>
 <tr>
-<td><code>changed  &lt;file&gt;</code></td>
-<td>a managed file changed</td>
+<td data-label="Output"><code>changed  &lt;file&gt;</code></td>
+<td data-label="Meaning">a managed file changed</td>
 </tr>
 <tr>
-<td><code>missing  &lt;file&gt;</code></td>
-<td>a managed file is missing</td>
+<td data-label="Output"><code>missing  &lt;file&gt;</code></td>
+<td data-label="Meaning">a managed file is missing</td>
 </tr>
 </tbody>
 </table></div>
@@ -327,36 +327,36 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>dir</code></td>
-<td>the app's root folder (default: the current directory), resolved with <code>realpath()</code>, so a symlinked path works</td>
+<td data-label="Argument or option"><code>dir</code></td>
+<td data-label="Meaning">the app's root folder (default: the current directory), resolved with <code>realpath()</code>, so a symlinked path works</td>
 </tr>
 <tr>
-<td><code>--shape &lt;shape&gt;</code></td>
-<td>required: what the app already is, one of <code>raw</code>, <code>raw-vue</code>, <code>laravel-blade</code>, <code>laravel-blade-vue</code>, <code>laravel-inertia</code> (the values the manifest records as <code>template</code>)</td>
+<td data-label="Argument or option"><code>--shape &lt;shape&gt;</code></td>
+<td data-label="Meaning">required: what the app already is, one of <code>raw</code>, <code>raw-vue</code>, <code>laravel-blade</code>, <code>laravel-blade-vue</code>, <code>laravel-inertia</code> (the values the manifest records as <code>template</code>)</td>
 </tr>
 <tr>
-<td><code>--name &lt;name&gt;</code></td>
-<td>the name the template writes into files (default: the basename of the resolved folder), validated as for <code>sourdough new</code></td>
+<td data-label="Argument or option"><code>--name &lt;name&gt;</code></td>
+<td data-label="Meaning">the name the template writes into files (default: the basename of the resolved folder), validated as for <code>sourdough new</code></td>
 </tr>
 <tr>
-<td><code>--sail</code>, <code>--docker</code></td>
-<td>the oven, Laravel shapes only, as for <code>sourdough new</code>; leave both off when the app has its own Docker setup</td>
+<td data-label="Argument or option"><code>--sail</code>, <code>--docker</code></td>
+<td data-label="Meaning">the oven, Laravel shapes only, as for <code>sourdough new</code>; leave both off when the app has its own Docker setup</td>
 </tr>
 <tr>
-<td><code>--no-playbook</code>, <code>--no-advisor</code></td>
-<td>as for <code>sourdough new</code>; recorded in the answers, so every later feed bakes the same way</td>
+<td data-label="Argument or option"><code>--no-playbook</code>, <code>--no-advisor</code></td>
+<td data-label="Meaning">as for <code>sourdough new</code>; recorded in the answers, so every later feed bakes the same way</td>
 </tr>
 <tr>
-<td><code>--dry-run</code></td>
-<td>print the report and write nothing; git and the folder give notes instead of refusals</td>
+<td data-label="Argument or option"><code>--dry-run</code></td>
+<td data-label="Meaning">print the report and write nothing; git and the folder give notes instead of refusals</td>
 </tr>
 <tr>
-<td><code>--json</code></td>
-<td>print the report as JSON, with or without <code>--dry-run</code></td>
+<td data-label="Argument or option"><code>--json</code></td>
+<td data-label="Meaning">print the report as JSON, with or without <code>--dry-run</code></td>
 </tr>
 <tr>
-<td><code>-v</code></td>
-<td>also list the <code>match</code> lines, and every file of a folded folder</td>
+<td data-label="Argument or option"><code>-v</code></td>
+<td data-label="Meaning">also list the <code>match</code> lines, and every file of a folded folder</td>
 </tr>
 </tbody>
 </table></div>
@@ -373,39 +373,39 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>match</code></td>
-<td><code>same as the template: Sourdough keeps it current</code></td>
-<td><code>managed</code>, the template's hash</td>
+<td data-label="Status"><code>match</code></td>
+<td data-label="Detail"><code>same as the template: Sourdough keeps it current</code></td>
+<td data-label="Recorded as"><code>managed</code>, the template's hash</td>
 </tr>
 <tr>
-<td><code>yours</code></td>
-<td><code>differs from the template: yours, never overwritten</code></td>
-<td><code>yours</code>, the template's hash</td>
+<td data-label="Status"><code>yours</code></td>
+<td data-label="Detail"><code>differs from the template: yours, never overwritten</code></td>
+<td data-label="Recorded as"><code>yours</code>, the template's hash</td>
 </tr>
 <tr>
-<td><code>yours</code></td>
-<td><code>differs; the template writes the app name here as &quot;&lt;name&gt;&quot;, and your file does not have it: ...</code></td>
-<td><code>yours</code></td>
+<td data-label="Status"><code>yours</code></td>
+<td data-label="Detail"><code>differs; the template writes the app name here as &quot;&lt;name&gt;&quot;, and your file does not have it: ...</code></td>
+<td data-label="Recorded as"><code>yours</code></td>
 </tr>
 <tr>
-<td><code>yours</code></td>
-<td><code>a symlink: Sourdough never writes through links</code> (a link, a file under a linked folder, or a file whose real path leaves the app)</td>
-<td><code>yours</code></td>
+<td data-label="Status"><code>yours</code></td>
+<td data-label="Detail"><code>a symlink: Sourdough never writes through links</code> (a link, a file under a linked folder, or a file whose real path leaves the app)</td>
+<td data-label="Recorded as"><code>yours</code></td>
 </tr>
 <tr>
-<td><code>yours</code></td>
-<td><code>named &lt;actual&gt; here; the template calls it &lt;path&gt;</code></td>
-<td><code>yours</code></td>
+<td data-label="Status"><code>yours</code></td>
+<td data-label="Detail"><code>named &lt;actual&gt; here; the template calls it &lt;path&gt;</code></td>
+<td data-label="Recorded as"><code>yours</code></td>
 </tr>
 <tr>
-<td><code>seeded</code></td>
-<td><code>yours, as in every Sourdough app</code></td>
-<td><code>seeded</code>, the template's hash</td>
+<td data-label="Status"><code>seeded</code></td>
+<td data-label="Detail"><code>yours, as in every Sourdough app</code></td>
+<td data-label="Recorded as"><code>seeded</code>, the template's hash</td>
 </tr>
 <tr>
-<td><code>missing</code></td>
-<td><code>the next sourdough feed adds it</code></td>
-<td>not recorded</td>
+<td data-label="Status"><code>missing</code></td>
+<td data-label="Detail"><code>the next sourdough feed adds it</code></td>
+<td data-label="Recorded as">not recorded</td>
 </tr>
 </tbody>
 </table></div>
@@ -419,20 +419,20 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>Not inside a git repository: a real adopt would refuse.</code></td>
-<td><code>git init</code> and commit first</td>
+<td data-label="Dry-run note"><code>Not inside a git repository: a real adopt would refuse.</code></td>
+<td data-label="Meaning"><code>git init</code> and commit first</td>
 </tr>
 <tr>
-<td><code>Uncommitted changes: a real adopt would refuse until the tree is clean.</code></td>
-<td>commit or stash first</td>
+<td data-label="Dry-run note"><code>Uncommitted changes: a real adopt would refuse until the tree is clean.</code></td>
+<td data-label="Meaning">commit or stash first</td>
 </tr>
 <tr>
-<td><code>The folder is not writable: a real adopt would fail.</code></td>
-<td>check the folder's permissions</td>
+<td data-label="Dry-run note"><code>The folder is not writable: a real adopt would fail.</code></td>
+<td data-label="Meaning">check the folder's permissions</td>
 </tr>
 <tr>
-<td><code>git is not available: a real adopt would fail.</code></td>
-<td>put git on PATH, or set <code>SOURDOUGH_GIT</code></td>
+<td data-label="Dry-run note"><code>git is not available: a real adopt would fail.</code></td>
+<td data-label="Meaning">put git on PATH, or set <code>SOURDOUGH_GIT</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -447,19 +447,19 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>adopted, or a dry run printed its plan</td>
-<td>any mix of <code>match</code>, <code>yours</code>, <code>seeded</code> and <code>missing</code>: none of them raises the exit code</td>
+<td data-label="Exit"><code>0</code></td>
+<td data-label="Meaning">adopted, or a dry run printed its plan</td>
+<td data-label="When">any mix of <code>match</code>, <code>yours</code>, <code>seeded</code> and <code>missing</code>: none of them raises the exit code</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>refused</td>
-<td>a missing or unknown shape, bad oven flags, a folder that is missing or a file, a manifest already there, a leftover <code>.sourdough/base/</code>, a bad name, not a git repository, a dirty tree</td>
+<td data-label="Exit"><code>1</code></td>
+<td data-label="Meaning">refused</td>
+<td data-label="When">a missing or unknown shape, bad oven flags, a folder that is missing or a file, a manifest already there, a leftover <code>.sourdough/<wbr>base/</code>, a bad name, not a git repository, a dirty tree</td>
 </tr>
 <tr>
-<td><code>2</code></td>
-<td>tool error</td>
-<td>no git, a folder adopt cannot write, a failed bake, a failed write</td>
+<td data-label="Exit"><code>2</code></td>
+<td data-label="Meaning">tool error</td>
+<td data-label="When">no git, a folder adopt cannot write, a failed bake, a failed write</td>
 </tr>
 </tbody>
 </table></div>
@@ -474,74 +474,74 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td>no <code>--shape</code></td>
-<td><code>--shape is required: raw, raw-vue, laravel-blade, laravel-blade-vue or laravel-inertia.</code> and, when the app's files point at one, <code>This app looks like &lt;shape&gt; (&lt;reason&gt;).</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal">no <code>--shape</code></td>
+<td data-label="Message starts with"><code>--shape is required: raw, raw-vue, laravel-blade, laravel-blade-vue or laravel-inertia.</code> and, when the app's files point at one, <code>This app looks like &lt;shape&gt; (&lt;reason&gt;).</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>an unknown shape</td>
-<td><code>Unknown shape &quot;&lt;x&gt;&quot;. The five shapes are: ...</code>, plus the replacement for a retired shape</td>
-<td><code>1</code></td>
+<td data-label="Refusal">an unknown shape</td>
+<td data-label="Message starts with"><code>Unknown shape &quot;&lt;x&gt;&quot;. The five shapes are: ...</code>, plus the replacement for a retired shape</td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>an oven on a raw shape, or both ovens</td>
-<td><code>--sail and --docker are for the Laravel paths: the raw paths run on plain PHP.</code> or <code>Choose one of --sail or --docker, not both.</code>, the words <code>sourdough new</code> uses</td>
-<td><code>1</code></td>
+<td data-label="Refusal">an oven on a raw shape, or both ovens</td>
+<td data-label="Message starts with"><code>--sail and --docker are for the Laravel paths: the raw paths run on plain PHP.</code> or <code>Choose one of --sail or --docker, not both.</code>, the words <code>sourdough new</code> uses</td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>the folder does not exist</td>
-<td><code>The app directory &quot;&lt;dir&gt;&quot; does not exist.</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal">the folder does not exist</td>
+<td data-label="Message starts with"><code>The app directory &quot;&lt;dir&gt;&quot; does not exist.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>the folder is a file</td>
-<td><code>&quot;&lt;dir&gt;&quot; is a file, not a directory: pass the app's root folder.</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal">the folder is a file</td>
+<td data-label="Message starts with"><code>&quot;&lt;dir&gt;&quot; is a file, not a directory: pass the app's root folder.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>a manifest is already there</td>
-<td><code>&quot;&lt;dir&gt;&quot; already has a Sourdough manifest: Sourdough made or adopted this app.</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal">a manifest is already there</td>
+<td data-label="Message starts with"><code>&quot;&lt;dir&gt;&quot; already has a Sourdough manifest: Sourdough made or adopted this app.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td><code>.sourdough/base/</code> with no manifest</td>
-<td><code>&quot;&lt;dir&gt;/.sourdough/base/&quot; is left from a manifest that is gone.</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal"><code>.sourdough/base/</code> with no manifest</td>
+<td data-label="Message starts with"><code>&quot;&lt;dir&gt;/.sourdough/<wbr>base/<wbr>&quot; is left from a manifest that is gone.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>a name <code>sourdough new</code> would refuse</td>
-<td>the generator's message, then <code>Pass --name &quot;&lt;a valid name&gt;&quot;.</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal">a name <code>sourdough new</code> would refuse</td>
+<td data-label="Message starts with">the generator's message, then <code>Pass --name &quot;&lt;a valid name&gt;&quot;.</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>git is not on PATH</td>
-<td><code>sourdough adopt needs git on PATH (or SOURDOUGH_GIT set to it)</code></td>
-<td><code>2</code></td>
+<td data-label="Refusal">git is not on PATH</td>
+<td data-label="Message starts with"><code>sourdough adopt needs git on PATH (or SOURDOUGH_<wbr>GIT set to it)</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>not inside a git work tree</td>
-<td><code>sourdough adopt only runs inside a git repository</code></td>
-<td><code>1</code></td>
+<td data-label="Refusal">not inside a git work tree</td>
+<td data-label="Message starts with"><code>sourdough adopt only runs inside a git repository</code></td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>uncommitted or untracked changes</td>
-<td><code>Commit or stash your changes first</code> and up to ten <code>git status</code> lines</td>
-<td><code>1</code></td>
+<td data-label="Refusal">uncommitted or untracked changes</td>
+<td data-label="Message starts with"><code>Commit or stash your changes first</code> and up to ten <code>git status</code> lines</td>
+<td data-label="Exit"><code>1</code></td>
 </tr>
 <tr>
-<td>the folder cannot be written</td>
-<td><code>Cannot write &quot;&lt;dir&gt;/.sourdough/manifest.json&quot;: the folder is not writable.</code></td>
-<td><code>2</code></td>
+<td data-label="Refusal">the folder cannot be written</td>
+<td data-label="Message starts with"><code>Cannot write &quot;&lt;dir&gt;/.sourdough/<wbr>manifest.<wbr>json&quot;: the folder is not writable.</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the bake failed</td>
-<td><code>sourdough adopt failed: could not bake a fresh &lt;shape&gt; app to compare with:</code> (the Laravel shapes add that they need Composer and the network, or a warm Composer cache)</td>
-<td><code>2</code></td>
+<td data-label="Refusal">the bake failed</td>
+<td data-label="Message starts with"><code>sourdough adopt failed: could not bake a fresh &lt;shape&gt; app to compare with:</code> (the Laravel shapes add that they need Composer and the network, or a warm Composer cache)</td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the manifest could not be written</td>
-<td><code>sourdough adopt failed:</code></td>
-<td><code>2</code></td>
+<td data-label="Refusal">the manifest could not be written</td>
+<td data-label="Message starts with"><code>sourdough adopt failed:</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -600,16 +600,16 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>dir</code></td>
-<td>the app directory to feed (default: the current directory)</td>
+<td data-label="Argument or option"><code>dir</code></td>
+<td data-label="Meaning">the app directory to feed (default: the current directory)</td>
 </tr>
 <tr>
-<td><code>--dry-run</code></td>
-<td>print the plan and write nothing; exit <code>1</code> when feeding would change files</td>
+<td data-label="Argument or option"><code>--dry-run</code></td>
+<td data-label="Meaning">print the plan and write nothing; exit <code>1</code> when feeding would change files</td>
 </tr>
 <tr>
-<td><code>--json</code></td>
-<td>print the plan, or the result, as JSON</td>
+<td data-label="Argument or option"><code>--json</code></td>
+<td data-label="Meaning">print the plan, or the result, as JSON</td>
 </tr>
 </tbody>
 </table></div>
@@ -625,32 +625,32 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>add</code></td>
-<td>new in the template (or a seeded file new to the template, where the app has none)</td>
+<td data-label="Action"><code>add</code></td>
+<td data-label="Meaning">new in the template (or a seeded file new to the template, where the app has none)</td>
 </tr>
 <tr>
-<td><code>update</code></td>
-<td>the template changed it and the app had not: replaced</td>
+<td data-label="Action"><code>update</code></td>
+<td data-label="Meaning">the template changed it and the app had not: replaced</td>
 </tr>
 <tr>
-<td><code>merge</code></td>
-<td>both changed it in different places: three-way merged by <code>git merge-file</code></td>
+<td data-label="Action"><code>merge</code></td>
+<td data-label="Meaning">both changed it in different places: three-way merged by <code>git merge-file</code></td>
 </tr>
 <tr>
-<td><code>conflict</code></td>
-<td>both changed the same lines, there was no base to merge from, or the file is binary: marked, never overwritten</td>
+<td data-label="Action"><code>conflict</code></td>
+<td data-label="Meaning">both changed the same lines, there was no base to merge from, or the file is binary: marked, never overwritten</td>
 </tr>
 <tr>
-<td><code>remove</code></td>
-<td>the template dropped it and the app had not changed it</td>
+<td data-label="Action"><code>remove</code></td>
+<td data-label="Meaning">the template dropped it and the app had not changed it</td>
 </tr>
 <tr>
-<td><code>keep</code></td>
-<td>the template dropped a file the app changed (it is the app's now), or changed a file the app deleted (it stays deleted)</td>
+<td data-label="Action"><code>keep</code></td>
+<td data-label="Meaning">the template dropped a file the app changed (it is the app's now), or changed a file the app deleted (it stays deleted)</td>
 </tr>
 <tr>
-<td><code>record</code></td>
-<td>the app already has the template's new version of the file: nothing is written, the manifest records it</td>
+<td data-label="Action"><code>record</code></td>
+<td data-label="Meaning">the app already has the template's new version of the file: nothing is written, the manifest records it</td>
 </tr>
 </tbody>
 </table></div>
@@ -666,16 +666,16 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>Fresh: the app already has everything Sourdough &lt;version&gt; bakes into a &lt;template&gt; app. Nothing to feed.</code></td>
-<td>nothing to do; nothing written, not even the manifest</td>
+<td data-label="Output"><code>Fresh: the app already has everything Sourdough &lt;version&gt; bakes into a &lt;template&gt; app. Nothing to feed.</code></td>
+<td data-label="Meaning">nothing to do; nothing written, not even the manifest</td>
 </tr>
 <tr>
-<td><code>note: Not inside a git repository: ...</code></td>
-<td>dry runs only: a real feed would refuse</td>
+<td data-label="Output"><code>note: Not inside a git repository: ...</code></td>
+<td data-label="Meaning">dry runs only: a real feed would refuse</td>
 </tr>
 <tr>
-<td><code>note: Uncommitted changes: ...</code></td>
-<td>dry runs only: a real feed would refuse until the tree is clean</td>
+<td data-label="Output"><code>note: Uncommitted changes: ...</code></td>
+<td data-label="Meaning">dry runs only: a real feed would refuse until the tree is clean</td>
 </tr>
 </tbody>
 </table></div>
@@ -691,16 +691,16 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>sourdough feed</code></td>
-<td>fed cleanly, or nothing to feed</td>
-<td>fed, with conflicts to resolve</td>
-<td>tool error</td>
+<td data-label="Run"><code>sourdough feed</code></td>
+<td data-label="0">fed cleanly, or nothing to feed</td>
+<td data-label="1">fed, with conflicts to resolve</td>
+<td data-label="2">tool error</td>
 </tr>
 <tr>
-<td><code>sourdough feed --dry-run</code></td>
-<td>fresh</td>
-<td>feeding would change files</td>
-<td>tool error</td>
+<td data-label="Run"><code>sourdough feed --dry-run</code></td>
+<td data-label="0">fresh</td>
+<td data-label="1">feeding would change files</td>
+<td data-label="2">tool error</td>
 </tr>
 </tbody>
 </table></div>
@@ -714,49 +714,49 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td>no manifest in the directory (an app Sourdough did not make: adopt it first)</td>
-<td><code>No Sourdough manifest found in &quot;&lt;dir&gt;&quot;.</code>, then <code>an app Sourdough did not make needs adopting first: sourdough adopt &lt;dir&gt; --shape &lt;shape&gt;.</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">no manifest in the directory (an app Sourdough did not make: adopt it first)</td>
+<td data-label="Message starts with"><code>No Sourdough manifest found in &quot;&lt;dir&gt;&quot;.</code>, then <code>an app Sourdough did not make needs adopting first: sourdough adopt &lt;dir&gt; --shape &lt;shape&gt;.</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>git is not on PATH</td>
-<td><code>sourdough feed needs git on PATH</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">git is not on PATH</td>
+<td data-label="Message starts with"><code>sourdough feed needs git on PATH</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the app is not inside a git repository (real run)</td>
-<td><code>sourdough feed only runs inside a git repository</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">the app is not inside a git repository (real run)</td>
+<td data-label="Message starts with"><code>sourdough feed only runs inside a git repository</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>uncommitted or untracked changes (real run)</td>
-<td><code>Commit or stash your changes first</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">uncommitted or untracked changes (real run)</td>
+<td data-label="Message starts with"><code>Commit or stash your changes first</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>conflict markers or <code>.sourdough-new</code> copies left from the last feed</td>
-<td><code>Finish the last feed first</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">conflict markers or <code>.sourdough-new</code> copies left from the last feed</td>
+<td data-label="Message starts with"><code>Finish the last feed first</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the manifest was written by a newer Sourdough</td>
-<td><code>This app was fed by Sourdough &lt;version&gt;, newer than this one</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">the manifest was written by a newer Sourdough</td>
+<td data-label="Message starts with"><code>This app was fed by Sourdough &lt;version&gt;, newer than this one</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the manifest names a template this Sourdough does not bake</td>
-<td><code>The manifest names the template</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">the manifest names a template this Sourdough does not bake</td>
+<td data-label="Message starts with"><code>The manifest names the template</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the manifest lists a path outside the app</td>
-<td><code>The manifest lists an unsafe path</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">the manifest lists a path outside the app</td>
+<td data-label="Message starts with"><code>The manifest lists an unsafe path</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 <tr>
-<td>the bake failed (for example, Composer could not fetch the Laravel skeleton)</td>
-<td><code>sourdough feed failed:</code></td>
-<td><code>2</code></td>
+<td data-label="Tool error">the bake failed (for example, Composer could not fetch the Laravel skeleton)</td>
+<td data-label="Message starts with"><code>sourdough feed failed:</code></td>
+<td data-label="Exit"><code>2</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -781,12 +781,12 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 </thead>
 <tbody>
 <tr>
-<td><code>dir</code></td>
-<td>the app directory to check (default: the current directory)</td>
+<td data-label="Argument or option"><code>dir</code></td>
+<td data-label="Meaning">the app directory to check (default: the current directory)</td>
 </tr>
 <tr>
-<td><code>--json</code></td>
-<td>print the result as JSON</td>
+<td data-label="Argument or option"><code>--json</code></td>
+<td data-label="Meaning">print the result as JSON</td>
 </tr>
 </tbody>
 </table></div>
@@ -805,24 +805,24 @@ OK: the raw app is fed and supported.
 </thead>
 <tbody>
 <tr>
-<td><code>Support:</code></td>
-<td>the shape's status and owner and the end of security support of the line the app runs on (the Laravel major, or the PHP floor on the raw shapes), from CREED's policy; left out when it cannot be worked out</td>
+<td data-label="Line"><code>Support:</code></td>
+<td data-label="Meaning">the shape's status and owner and the end of security support of the line the app runs on (the Laravel major, or the PHP floor on the raw shapes), from CREED's policy; left out when it cannot be worked out</td>
 </tr>
 <tr>
-<td><code>Manifest:</code></td>
-<td><code>clean</code>, or <code>&lt;n&gt; changed, &lt;m&gt; missing (the app owns these; feed merges them)</code></td>
+<td data-label="Line"><code>Manifest:</code></td>
+<td data-label="Meaning"><code>clean</code>, or <code>&lt;n&gt; changed, &lt;m&gt; missing (the app owns these; feed merges them)</code></td>
 </tr>
 <tr>
-<td><code>Feed:</code></td>
-<td><code>fresh: nothing to feed from Sourdough &lt;version&gt;</code>, or <code>behind: Sourdough &lt;from&gt; to &lt;to&gt;, &lt;n&gt; files would change</code></td>
+<td data-label="Line"><code>Feed:</code></td>
+<td data-label="Meaning"><code>fresh: nothing to feed from Sourdough &lt;version&gt;</code>, or <code>behind: Sourdough &lt;from&gt; to &lt;to&gt;, &lt;n&gt; files would change</code></td>
 </tr>
 <tr>
-<td><code>OK: the &lt;template&gt; app is fed and supported.</code></td>
-<td>nothing needs attention</td>
+<td data-label="Line"><code>OK: the &lt;template&gt; app is fed and supported.</code></td>
+<td data-label="Meaning">nothing needs attention</td>
 </tr>
 <tr>
-<td><code>Needs attention:</code></td>
-<td>one <code> -</code> line per problem, below</td>
+<td data-label="Line"><code>Needs attention:</code></td>
+<td data-label="Meaning">one <code> -</code> line per problem, below</td>
 </tr>
 </tbody>
 </table></div>
@@ -835,16 +835,16 @@ OK: the raw app is fed and supported.
 </thead>
 <tbody>
 <tr>
-<td><code>behind:</code></td>
-<td>feeding would change files; <code>sourdough feed --dry-run</code> shows the plan</td>
+<td data-label="Problem line starts with"><code>behind:</code></td>
+<td data-label="Meaning">feeding would change files; <code>sourdough feed --dry-run</code> shows the plan</td>
 </tr>
 <tr>
-<td><code>The &lt;shape&gt; shape is deprecated since Sourdough</code></td>
-<td>the shape's sunset notice, with the release that removes it and the shape to move to (<a href="../guides/support.html">Support and sunset</a>)</td>
+<td data-label="Problem line starts with"><code>The &lt;shape&gt; shape is deprecated since Sourdough</code></td>
+<td data-label="Meaning">the shape's sunset notice, with the release that removes it and the shape to move to (<a href="../guides/support.html">Support and sunset</a>)</td>
 </tr>
 <tr>
-<td><code>past support:</code></td>
-<td>the Laravel major or PHP floor the app runs on stopped getting security fixes; <a rel="noopener" href="https://booster.apps.wayne.edu/">Booster</a> plans the upgrade</td>
+<td data-label="Problem line starts with"><code>past support:</code></td>
+<td data-label="Meaning">the Laravel major or PHP floor the app runs on stopped getting security fixes; <a rel="noopener" href="https://booster.apps.wayne.edu/">Booster</a> plans the upgrade</td>
 </tr>
 </tbody>
 </table></div>

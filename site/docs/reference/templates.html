@@ -8,10 +8,10 @@
 <meta name="description" content="The templates Sourdough ships, from the raw base to the Laravel overlays, plus the Squire-owned deploy copy at templates/squire/.">
 <meta name="docs-version" content="1.2.5">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
 <link rel="alternate" type="text/markdown" href="templates.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,34 +54,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>raw/</code></td>
-<td>Raw PHP with WayneUI's standalone path</td>
-<td>generates</td>
+<td data-label="Directory"><code>raw/</code></td>
+<td data-label="Shape">Raw PHP with WayneUI's standalone path</td>
+<td data-label="Status">generates</td>
 </tr>
 <tr>
-<td><code>raw-vue/</code></td>
-<td>Raw PHP + Vue SPA over JSON, layered over <code>raw/</code></td>
-<td>generates</td>
+<td data-label="Directory"><code>raw-vue/</code></td>
+<td data-label="Shape">Raw PHP + Vue SPA over JSON, layered over <code>raw/</code></td>
+<td data-label="Status">generates</td>
 </tr>
 <tr>
-<td><code>laravel-blade/</code></td>
-<td>Laravel + Blade</td>
-<td>generates</td>
+<td data-label="Directory"><code>laravel-blade/</code></td>
+<td data-label="Shape">Laravel + Blade</td>
+<td data-label="Status">generates</td>
 </tr>
 <tr>
-<td><code>laravel-blade-vue/</code></td>
-<td>Laravel + Blade + Vue islands</td>
-<td>generates</td>
+<td data-label="Directory"><code>laravel-blade-vue/</code></td>
+<td data-label="Shape">Laravel + Blade + Vue islands</td>
+<td data-label="Status">generates</td>
 </tr>
 <tr>
-<td><code>laravel-inertia/</code></td>
-<td>Laravel + Inertia/Vue</td>
-<td>generates</td>
+<td data-label="Directory"><code>laravel-inertia/</code></td>
+<td data-label="Shape">Laravel + Inertia/Vue</td>
+<td data-label="Status">generates</td>
 </tr>
 <tr>
-<td><code>squire/</code></td>
-<td>Squire's exported deploy files, not a shape</td>
-<td>installed as-is into every app</td>
+<td data-label="Directory"><code>squire/</code></td>
+<td data-label="Shape">Squire's exported deploy files, not a shape</td>
+<td data-label="Status">installed as-is into every app</td>
 </tr>
 </tbody>
 </table></div>
@@ -95,24 +95,24 @@
 </thead>
 <tbody>
 <tr>
-<td>(none) or <code>--raw</code></td>
-<td>Raw PHP with WayneUI's standalone path</td>
+<td data-label="Flags">(none) or <code>--raw</code></td>
+<td data-label="Permutation">Raw PHP with WayneUI's standalone path</td>
 </tr>
 <tr>
-<td><code>--raw --vue</code></td>
-<td>Raw PHP + Vue SPA over JSON</td>
+<td data-label="Flags"><code>--raw --vue</code></td>
+<td data-label="Permutation">Raw PHP + Vue SPA over JSON</td>
 </tr>
 <tr>
-<td><code>--laravel</code></td>
-<td>Laravel + Blade</td>
+<td data-label="Flags"><code>--laravel</code></td>
+<td data-label="Permutation">Laravel + Blade</td>
 </tr>
 <tr>
-<td><code>--laravel --vue</code></td>
-<td>Laravel + Blade + Vue islands</td>
+<td data-label="Flags"><code>--laravel --vue</code></td>
+<td data-label="Permutation">Laravel + Blade + Vue islands</td>
 </tr>
 <tr>
-<td><code>--laravel --inertia</code> (or <code>--inertia</code>)</td>
-<td>Laravel + Inertia/Vue</td>
+<td data-label="Flags"><code>--laravel --inertia</code> (or <code>--inertia</code>)</td>
+<td data-label="Permutation">Laravel + Inertia/Vue</td>
 </tr>
 </tbody>
 </table></div>
@@ -189,40 +189,40 @@
 </thead>
 <tbody>
 <tr>
-<td>Stack packages</td>
-<td>HELMET <code>^1.3</code>, SESAME <code>^0.11</code>, PROCTOR <code>^1.1</code>, and in the Laravel shapes CREED <code>^0.1.8</code> (PROCTOR's <code>composer proctor</code> script is plain <code>proctor check</code>: PROCTOR refuses <code>--policy</code> in CI since 0.6 and finds CREED's released policy in <code>vendor/waynestate/creed</code> by itself; 0.7 adds <code>proctor gate</code>, which the Squire kit's release script runs; 0.8 fails a deploy script with Windows line endings; 0.9 fails two paths that differ only by case; 0.10 warns on a secret-looking <code>VITE_</code> variable; 0.11 adds <code>--record</code>; 0.12 warns when <code>composer.json</code> sets no release cooldown and when git does not track <code>composer.lock</code>; 0.13 compares the release cooldown with the CREED policy; 0.14 warns when a script in <code>scripts/</code> has no <code>.ps1</code> or <code>.sh</code> twin; 1.0, the first stable line, adds the <code>deprecations</code>, <code>npm-lock-committed</code> and <code>image-php</code> warnings, and a bake that pins it prints no out-of-date notice; 1.1 honors reasoned <code>proctor-ignore</code> markers and unchanged Squire kit files, so a bake has no <code>raw-oci</code> warning). The raw shapes also require Guzzle and <code>nyholm/psr7</code>, the HTTP client and factory the cas driver checks tickets with</td>
+<td data-label="Part">Stack packages</td>
+<td data-label="What lands in the app">HELMET <code>^1.3</code>, SESAME <code>^0.11</code>, PROCTOR <code>^1.1</code>, and in the Laravel shapes CREED <code>^0.1.8</code> (PROCTOR's <code>composer proctor</code> script is plain <code>proctor check</code>: PROCTOR refuses <code>--policy</code> in CI since 0.6 and finds CREED's released policy in <code>vendor/<wbr>waynestate/<wbr>creed</code> by itself; 0.7 adds <code>proctor gate</code>, which the Squire kit's release script runs; 0.8 fails a deploy script with Windows line endings; 0.9 fails two paths that differ only by case; 0.10 warns on a secret-looking <code>VITE_</code> variable; 0.11 adds <code>--record</code>; 0.12 warns when <code>composer.json</code> sets no release cooldown and when git does not track <code>composer.lock</code>; 0.13 compares the release cooldown with the CREED policy; 0.14 warns when a script in <code>scripts/</code> has no <code>.ps1</code> or <code>.sh</code> twin; 1.0, the first stable line, adds the <code>deprecations</code>, <code>npm-lock-committed</code> and <code>image-php</code> warnings, and a bake that pins it prints no out-of-date notice; 1.1 honors reasoned <code>proctor-ignore</code> markers and unchanged Squire kit files, so a bake has no <code>raw-oci</code> warning). The raw shapes also require Guzzle and <code>nyholm/psr7</code>, the HTTP client and factory the cas driver checks tickets with</td>
 </tr>
 <tr>
-<td>Playbook</td>
-<td><code>waynestate/playbook</code> in <code>require</code>, a git repository entry (<code>type: git</code>), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the seven setting names in <code>.env.example</code>, a <code>composer playbook</code> script that shows whether Playbook is installed, and a &quot;WSU values (PLAYBOOK)&quot; README section that explains how to get read access</td>
+<td data-label="Part">Playbook</td>
+<td data-label="What lands in the app"><code>waynestate/<wbr>playbook</code> in <code>require</code>, a git repository entry (<code>type: git</code>), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the seven setting names in <code>.env.example</code>, a <code>composer playbook</code> script that shows whether Playbook is installed, and a &quot;WSU values (PLAYBOOK)&quot; README section that explains how to get read access</td>
 </tr>
 <tr>
-<td>ADVISOR</td>
-<td><code>waynestate/advisor</code> in <code>require-dev</code>, <code>.mcp.json</code> git-ignored (a client config starts a program for whoever opens the project), a README &quot;ADVISOR&quot; section; install with <code>php vendor/bin/advisor install --client=claude --write</code></td>
+<td data-label="Part">ADVISOR</td>
+<td data-label="What lands in the app"><code>waynestate/<wbr>advisor</code> in <code>require-dev</code>, <code>.mcp.json</code> git-ignored (a client config starts a program for whoever opens the project), a README &quot;ADVISOR&quot; section; install with <code>php vendor/<wbr>bin/<wbr>advisor install --client=claude --write</code></td>
 </tr>
 <tr>
-<td>Preflight</td>
-<td><code>.gitlab-ci.yml</code> pins the Preflight CI components to the 0.15.0 release SHA (<code>8c31969773afb7666da75e6f5347a153fbe8f666</code>, with the tag in a trailing comment), which PROCTOR's <code>preflight-pinned</code> check accepts on every PROCTOR the shapes allow (0.4 to 0.7 want a 40-hex SHA; 0.8 also takes a release tag). The includes pass no <code>image</code> inputs, so each component runs its own default image, pinned by digest inside that release, and the ones that pull from Docker Hub pass <code>image_prefix: &quot;${IMAGE_PREFIX}&quot;</code>, so the components and the app's own jobs pull through the same Dependency Proxy rule (<code>a11y</code> pulls Playwright's image from Microsoft's registry and takes none)</td>
+<td data-label="Part">Preflight</td>
+<td data-label="What lands in the app"><code>.gitlab-ci.yml</code> pins the Preflight CI components to the 0.15.0 release SHA (<code>8c31969773afb766<wbr>6da75e6f5347a153<wbr>fbe8f666</code>, with the tag in a trailing comment), which PROCTOR's <code>preflight-pinned</code> check accepts on every PROCTOR the shapes allow (0.4 to 0.7 want a 40-hex SHA; 0.8 also takes a release tag). The includes pass no <code>image</code> inputs, so each component runs its own default image, pinned by digest inside that release, and the ones that pull from Docker Hub pass <code>image_<wbr>prefix: &quot;${IMAGE_<wbr>PREFIX}&quot;</code>, so the components and the app's own jobs pull through the same Dependency Proxy rule (<code>a11y</code> pulls Playwright's image from Microsoft's registry and takes none)</td>
 </tr>
 <tr>
-<td>CI gates</td>
-<td>every shape's <code>.gitlab-ci.yml</code> includes Preflight's <code>sbom</code> (Composer SBOM), <code>secret-detection</code> (Gitleaks) and <code>a11y</code> (axe-core at WCAG 2.2 AA over <code>a11y-site/</code>, which the <code>a11y-pages</code> job fills by booting the app with SESAME's fake driver and saving each page in <code>A11Y_PATHS</code>), and carries a hidden <code>.deploy</code> template that runs only on protected refs and never for a merge request; the three Laravel shapes also include <code>mysql56-migrate</code>, which runs <code>php artisan migrate</code> against a real MySQL 5.6.51 service on an <code>amd64</code>-tagged runner, because the tests' SQLite accepts DDL that 5.6 rejects. <code>tests/TemplateCiGatesTest.php</code> holds all five shapes to it; see <a href="../guides/ci.html#the-accessibility-gate">CI</a></td>
+<td data-label="Part">CI gates</td>
+<td data-label="What lands in the app">every shape's <code>.gitlab-ci.yml</code> includes Preflight's <code>sbom</code> (Composer SBOM), <code>secret-detection</code> (Gitleaks) and <code>a11y</code> (axe-core at WCAG 2.2 AA over <code>a11y-site/</code>, which the <code>a11y-pages</code> job fills by booting the app with SESAME's fake driver and saving each page in <code>A11Y_PATHS</code>), and carries a hidden <code>.deploy</code> template that runs only on protected refs and never for a merge request; the three Laravel shapes also include <code>mysql56-migrate</code>, which runs <code>php artisan migrate</code> against a real MySQL 5.6.51 service on an <code>amd64</code>-tagged runner, because the tests' SQLite accepts DDL that 5.6 rejects. <code>tests/<wbr>TemplateCiGatesTest.<wbr>php</code> holds all five shapes to it; see <a href="../guides/ci.html#the-accessibility-gate">CI</a></td>
 </tr>
 <tr>
-<td>Oracle</td>
-<td>wired but dormant: <code>ORACLE_USERNAME</code>, <code>ORACLE_PASSWORD</code>, and either <code>ORACLE_TNS</code> or <code>ORACLE_HOST</code>, <code>ORACLE_PORT</code>, <code>ORACLE_SERVICE_NAME</code> ship commented out in <code>.env.example</code>; while they are empty, nothing connects and nothing errors. Laravel apps check the wiring with <code>php artisan oracle:check</code></td>
+<td data-label="Part">Oracle</td>
+<td data-label="What lands in the app">wired but dormant: <code>ORACLE_USERNAME</code>, <code>ORACLE_PASSWORD</code>, and either <code>ORACLE_TNS</code> or <code>ORACLE_HOST</code>, <code>ORACLE_PORT</code>, <code>ORACLE_<wbr>SERVICE_<wbr>NAME</code> ship commented out in <code>.env.example</code>; while they are empty, nothing connects and nothing errors. Laravel apps check the wiring with <code>php artisan oracle:<wbr>check</code></td>
 </tr>
 <tr>
-<td>PHP floor</td>
-<td><code>require.php</code>, <code>config.platform.php</code>, the <code>.gitlab-ci.yml</code> test matrix and the README's test-suite line, read from CREED's <code>policy.json</code> at bake time (today <code>^8.3</code>, <code>8.3.0</code>, tested on 8.3, 8.4 and 8.5). The templates carry those values as the pinned fallback for a policy that cannot be read. The Docker base and the Sail runtime stay pinned, and a test holds them to a line the matrix tests. See <a href="../guides/support.html#the-php-floor">The PHP floor</a></td>
+<td data-label="Part">PHP floor</td>
+<td data-label="What lands in the app"><code>require.php</code>, <code>config.<wbr>platform.<wbr>php</code>, the <code>.gitlab-ci.yml</code> test matrix and the README's test-suite line, read from CREED's <code>policy.json</code> at bake time (today <code>^8.3</code>, <code>8.3.0</code>, tested on 8.3, 8.4 and 8.5). The templates carry those values as the pinned fallback for a policy that cannot be read. The Docker base and the Sail runtime stay pinned, and a test holds them to a line the matrix tests. See <a href="../guides/support.html#the-php-floor">The PHP floor</a></td>
 </tr>
 <tr>
-<td>Manifest</td>
-<td><code>.sourdough/manifest.json</code>: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked <code>managed</code> or <code>seeded</code></td>
+<td data-label="Part">Manifest</td>
+<td data-label="What lands in the app"><code>.sourdough/<wbr>manifest.<wbr>json</code>: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked <code>managed</code> or <code>seeded</code></td>
 </tr>
 <tr>
-<td>Plan</td>
-<td><code>.sourdough/plan.yaml</code>: the plan the app was baked from, written after the bake. Not in the manifest, so neither managed nor seeded; feed never touches it. See <a href="plan-format.html#the-saved-plan">The saved plan</a></td>
+<td data-label="Part">Plan</td>
+<td data-label="What lands in the app"><code>.sourdough/<wbr>plan.<wbr>yaml</code>: the plan the app was baked from, written after the bake. Not in the manifest, so neither managed nor seeded; feed never touches it. See <a href="plan-format.html#the-saved-plan">The saved plan</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -240,12 +240,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer squire-copy:sync</code></td>
-<td>rewrites the copy from the installed <code>waynestate/squire</code> package (dev dependency <code>^0.12</code>)</td>
+<td data-label="Command"><code>composer squire-copy:<wbr>sync</code></td>
+<td data-label="What it does">rewrites the copy from the installed <code>waynestate/<wbr>squire</code> package (dev dependency <code>^0.12</code>)</td>
 </tr>
 <tr>
-<td><code>composer squire-copy:check</code></td>
-<td>exits 1 when the committed copy has drifted; part of <code>composer ci</code></td>
+<td data-label="Command"><code>composer squire-copy:<wbr>check</code></td>
+<td data-label="What it does">exits 1 when the committed copy has drifted; part of <code>composer ci</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -266,44 +266,44 @@ php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --chec
 </thead>
 <tbody>
 <tr>
-<td>Make the permutation an explicit, validated input</td>
-<td>take the permutation from flags (<code>--raw</code>, <code>--vue</code>, <code>--laravel</code>, <code>--inertia</code>) and refuse combinations that make no sense, such as <code>--inertia</code> without <code>--laravel</code></td>
-<td>Enforced: <code>Permutation::fromFlags()</code> refuses the combinations that make no sense; <code>tests/PermutationTest.php</code> covers every valid row and every refused one (<code>--inertia</code> alone means <code>--laravel --inertia</code>)</td>
+<td data-label="Rule">Make the permutation an explicit, validated input</td>
+<td data-label="What it requires">take the permutation from flags (<code>--raw</code>, <code>--vue</code>, <code>--laravel</code>, <code>--inertia</code>) and refuse combinations that make no sense, such as <code>--inertia</code> without <code>--laravel</code></td>
+<td data-label="Stack today">Enforced: <code>Permutation::<wbr>fromFlags()</code> refuses the combinations that make no sense; <code>tests/<wbr>PermutationTest.<wbr>php</code> covers every valid row and every refused one (<code>--inertia</code> alone means <code>--laravel --inertia</code>)</td>
 </tr>
 <tr>
-<td>Offer <code>--dry-run</code>, and make it write nothing</td>
-<td>print the plan (files, packages, commands) and change nothing on disk</td>
-<td>Enforced: <code>sourdough new --dry-run</code> prints the plan and writes nothing (<code>testDryRunWritesNothingAndExitsZero</code> in <code>tests/NewCommandTest.php</code>)</td>
+<td data-label="Rule">Offer <code>--dry-run</code>, and make it write nothing</td>
+<td data-label="What it requires">print the plan (files, packages, commands) and change nothing on disk</td>
+<td data-label="Stack today">Enforced: <code>sourdough new --dry-run</code> prints the plan and writes nothing (<code>testDryRunWrites<wbr>NothingAndExitsZ<wbr>ero</code> in <code>tests/<wbr>NewCommandTest.<wbr>php</code>)</td>
 </tr>
 <tr>
-<td>Refuse a non-empty target</td>
-<td>refuse to generate into a directory that already has files; if overwriting is ever allowed, require a <code>--force</code> flag and prompt only when the session is interactive</td>
-<td>Enforced: every generator refuses a file or a non-empty directory before writing (<code>testRefusesNonEmptyTarget</code>); there is no <code>--force</code></td>
+<td data-label="Rule">Refuse a non-empty target</td>
+<td data-label="What it requires">refuse to generate into a directory that already has files; if overwriting is ever allowed, require a <code>--force</code> flag and prompt only when the session is interactive</td>
+<td data-label="Stack today">Enforced: every generator refuses a file or a non-empty directory before writing (<code>testRefusesNonEm<wbr>ptyTarget</code>); there is no <code>--force</code></td>
 </tr>
 <tr>
-<td>Use exit codes that scripts can rely on</td>
-<td>0 on success and distinct non-zero codes for the main failure modes, documented; PROCTOR uses 0 pass, 1 fail, 2 tool error</td>
-<td>Checked: 0 done, 1 refused or failed, 2 tool error, the same scheme as PROCTOR (see the commands reference)</td>
+<td data-label="Rule">Use exit codes that scripts can rely on</td>
+<td data-label="What it requires">0 on success and distinct non-zero codes for the main failure modes, documented; PROCTOR uses 0 pass, 1 fail, 2 tool error</td>
+<td data-label="Stack today">Checked: 0 done, 1 refused or failed, 2 tool error, the same scheme as PROCTOR (see the commands reference)</td>
 </tr>
 <tr>
-<td>Keep output friendly to people and to machines</td>
-<td>results to stdout and logs, warnings and errors to stderr, <code>--json</code> for the plan, color off when output is not a terminal, when <code>NO_COLOR</code> is set, or with <code>--no-color</code>, prompt only when stdin is a terminal, and <code>--no-input</code> so CI and agents never hang</td>
-<td>Checked: errors go to stderr, <code>--json</code> is tested, <code>NO_COLOR</code> wins, <code>--no-input</code> is accepted (the CLI never prompts); there is no <code>--no-color</code> flag yet</td>
+<td data-label="Rule">Keep output friendly to people and to machines</td>
+<td data-label="What it requires">results to stdout and logs, warnings and errors to stderr, <code>--json</code> for the plan, color off when output is not a terminal, when <code>NO_COLOR</code> is set, or with <code>--no-color</code>, prompt only when stdin is a terminal, and <code>--no-input</code> so CI and agents never hang</td>
+<td data-label="Stack today">Checked: errors go to stderr, <code>--json</code> is tested, <code>NO_COLOR</code> wins, <code>--no-input</code> is accepted (the CLI never prompts); there is no <code>--no-color</code> flag yet</td>
 </tr>
 <tr>
-<td>Test the generator on every permutation, in temp directories</td>
-<td>generate each permutation into a temp directory and compare the result with a stored snapshot; test commands through a tester class rather than a real terminal</td>
-<td>Documented; Laravel paths need the network, so their tests run in a pipeline job instead of the unit suite</td>
+<td data-label="Rule">Test the generator on every permutation, in temp directories</td>
+<td data-label="What it requires">generate each permutation into a temp directory and compare the result with a stored snapshot; test commands through a tester class rather than a real terminal</td>
+<td data-label="Stack today">Documented; Laravel paths need the network, so their tests run in a pipeline job instead of the unit suite</td>
 </tr>
 <tr>
-<td>Treat names, paths and templates as untrusted input</td>
-<td>check <code>&lt;dir&gt;</code> and any app or vendor name against an allow-list before the value reaches a file name, a <code>composer.json</code> or a command line; refuse any write whose resolved path falls outside the target directory; keep templates as data: placeholder substitution only, with no code in a template running during generation</td>
-<td>Enforced for names: <code>RawGenerator::assertValidName()</code> checks every name (letter or number first; then letters, numbers, spaces, dots, dashes and underscores; at most 63 characters) before generation touches the disk, and the test suite generates with hostile names (quotes, backslash, newline, NUL byte, <code>{{app_slug}}</code>, path traversal, 64 characters, empty, dashes only, leading dash or dot, a Unicode look-alike), asserting the exception and an absent or empty target dir. Paths stay inside the target by construction: the slug is <code>[a-z0-9-]</code> only and every write path is built under the target dir</td>
+<td data-label="Rule">Treat names, paths and templates as untrusted input</td>
+<td data-label="What it requires">check <code>&lt;dir&gt;</code> and any app or vendor name against an allow-list before the value reaches a file name, a <code>composer.json</code> or a command line; refuse any write whose resolved path falls outside the target directory; keep templates as data: placeholder substitution only, with no code in a template running during generation</td>
+<td data-label="Stack today">Enforced for names: <code>RawGenerator::<wbr>assertValidName()</code> checks every name (letter or number first; then letters, numbers, spaces, dots, dashes and underscores; at most 63 characters) before generation touches the disk, and the test suite generates with hostile names (quotes, backslash, newline, NUL byte, <code>{{app_slug}}</code>, path traversal, 64 characters, empty, dashes only, leading dash or dot, a Unicode look-alike), asserting the exception and an absent or empty target dir. Paths stay inside the target by construction: the slug is <code>[a-z0-9-]</code> only and every write path is built under the target dir</td>
 </tr>
 <tr>
-<td>Make the &quot;new app&quot; page and the CLI one engine</td>
-<td>the page calls the same plan code as <code>sourdough new --dry-run --json</code>, shows the equivalent command, validates on the server with the rules above, and returns the same archive the CLI would write; a snapshot test compares the two</td>
-<td>Documented for the page itself; Not yet for the shared-engine rule</td>
+<td data-label="Rule">Make the &quot;new app&quot; page and the CLI one engine</td>
+<td data-label="What it requires">the page calls the same plan code as <code>sourdough new --dry-run --json</code>, shows the equivalent command, validates on the server with the rules above, and returns the same archive the CLI would write; a snapshot test compares the two</td>
+<td data-label="Stack today">Documented for the page itself; Not yet for the shared-engine rule</td>
 </tr>
 </tbody>
 </table></div>
