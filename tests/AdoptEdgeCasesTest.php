@@ -164,9 +164,10 @@ final class AdoptEdgeCasesTest extends TestCase
             '.squire.json says Squire\'s kit 0.1.0; this Sourdough bakes kit %s. Run vendor/bin/squire update and commit: the next feed takes over each kit file that then matches.',
             $ours,
         )], $plan->notes);
-        self::assertSame([$kitFile], $this->pathsWith($plan, AdoptStatus::Yours));
+        // The bake now writes .squire.json, so it is a template path; this app's own record differs from it, which makes it yours.
+        self::assertSame(['.squire.json', $kitFile], $this->pathsWith($plan, AdoptStatus::Yours));
         self::assertSame(self::YOURS, $this->entry($plan, $kitFile)->detail);
-        self::assertArrayNotHasKey('.squire.json', $plan->manifest['files'] ?? [], 'the record is the app\'s, not a template path');
+        self::assertSame('yours', $plan->manifest['files']['.squire.json']['class'] ?? null, 'the record is the app\'s: the feed never writes over it');
 
         $this->writeSquireRecord($app, '99.0.0');
         self::assertSame([sprintf(
