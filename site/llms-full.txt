@@ -305,6 +305,31 @@ Every baked pipeline also carries three gates from Preflight: an accessibility c
 and Gitleaks over the repository. A `.deploy` template keeps any deploy job on protected refs, and each generated
 README lists the GitLab settings a file cannot hold. See [CI](https://github.com/waynestate/sourdough/blob/HEAD/docs/guides/ci.md#the-accessibility-gate).
 
+### Where it sits in WELD
+
+Sourdough is one part of WELD, the Wayne State application stack: the starter every new app rises from. The rest of the kitchen:
+
+| Part | What it is |
+|---|---|
+| **WayneUI** | interface (project 0) |
+| **CREED** | version policy and written standards |
+| **PROCTOR** | checks an app |
+| **SESAME** | sign-in inside the app |
+| **HELMET** | runtime baseline |
+| **Sourdough** | starter |
+| **Preflight** | CI components |
+| **Pinstripe** | coding standard |
+| **Booster** | upgrades |
+| **Rollcall** | fleet census |
+| **Drawbridge** | sign-in gateway |
+| **Squire** | deploy kit |
+| **Parity** | Citadel on your computer |
+| **PEREGRINE** | Markdown to accessible PDF |
+| **ADVISOR** | MCP server |
+| **WELD** | the Laravel starter app |
+
+The table is generated from ADVISOR's parts list: with ADVISOR cloned beside this repo, `composer stack-parts` rewrites it, and the `stack-parts` CI job fails when it drifts.
+
 Found a security problem? See [SECURITY.md](https://github.com/waynestate/sourdough/blob/HEAD/SECURITY.md); please do not open a public issue.
 
 ---
@@ -846,6 +871,8 @@ Source: https://sourdough.apps.wayne.edu/docs/changelog.html
 All notable changes to Sourdough are recorded here. The format follows Keep a Changelog; the project follows Semantic Versioning once 1.0 is out.
 
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
+
+- Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
 
 ### 1.2.4 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-4-2026-12-11)
 

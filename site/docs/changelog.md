@@ -12,6 +12,8 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
+
 ## 1.2.4 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-4-2026-12-11)
 
 ### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
