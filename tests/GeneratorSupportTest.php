@@ -108,6 +108,60 @@ final class GeneratorSupportTest extends TestCase
         }
     }
 
+    /**
+     * The kit install leaves the record `squire init` would: Squire's
+     * manifest shape (version, target, groups, php, files by hash), so
+     * Squire and PROCTOR both read the kit files as Squire's.
+     */
+    public function testRecordsTheInstalledKitInSquireJson(): void
+    {
+        $target = $this->makeTempDir();
+        // The raw template's own front controller is already there, so the
+        // kit's appMayOwn copy is skipped and must not be recorded.
+        mkdir($target . '/public', 0777, true);
+        file_put_contents($target . '/public/index.php', "<?php\n");
+
+        (new GeneratorSupport())->installSquireFiles($target, 'raw');
+
+        $raw = (string) file_get_contents($target . '/.squire.json');
+        self::assertStringEndsWith("}\n", $raw);
+        $record = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+        $kit = json_decode((string) file_get_contents(__DIR__ . '/../templates/squire/manifest.json'), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($record);
+        self::assertIsArray($kit);
+        self::assertSame(['squire', 'version', 'target', 'groups', 'php', 'files'], array_keys($record));
+        self::assertSame($kit['version'], $record['version']);
+        self::assertSame('raw', $record['target']);
+        self::assertSame(['release', 'images'], $record['groups']);
+        self::assertSame('8.6r1', $record['php'], 'the line the copy names in .squire/Dockerfile');
+
+        $files = $record['files'];
+        self::assertIsArray($files);
+        self::assertArrayHasKey('scripts/release.sh', $files);
+        self::assertArrayNotHasKey('public/index.php', $files, 'the app\'s own file is not Squire\'s');
+        self::assertArrayHasKey('public/.htaccess', $files, 'an appMayOwn file Squire did write is recorded');
+        $sorted = $files;
+        ksort($sorted);
+        self::assertSame($sorted, $files, 'files are sorted, as Squire writes them');
+        $kitFiles = $kit['files'];
+        self::assertIsArray($kitFiles);
+        foreach ($files as $path => $hash) {
+            $entry = $kitFiles['raw/' . $path] ?? null;
+            self::assertIsArray($entry, $path);
+            self::assertSame($entry['sha256'], $hash, $path . ': the hash Squire exported');
+        }
+    }
+
+    public function testLeavesAnExistingSquireRecordAlone(): void
+    {
+        $target = $this->makeTempDir();
+        file_put_contents($target . '/.squire.json', "{\"target\": \"raw\", \"files\": {}}\n");
+
+        (new GeneratorSupport())->installSquireFiles($target, 'raw');
+
+        self::assertSame("{\"target\": \"raw\", \"files\": {}}\n", (string) file_get_contents($target . '/.squire.json'));
+    }
+
     public function testInstallsTheVueNpmrcWhenTheTargetHasNone(): void
     {
         $target = $this->makeTempDir();

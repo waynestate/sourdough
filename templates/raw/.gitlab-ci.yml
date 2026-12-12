@@ -129,22 +129,25 @@ sourdough-feed:
 
 # The pages the a11y gate checks. axe-core needs a page in a browser and
 # this app's pages come from PHP, so this job serves the app on PHP's
-# built-in server, as on your desk, with APP_ENV=local so SESAME signs in
-# with its fake driver. It saves each path in A11Y_PATHS, with public/'s
-# static files, into a11y-site/, and the a11y job checks that folder. Add
-# each page you build to A11Y_PATHS and to the a11y include's pages. The
-# gate finds only part of the problems: try each page with a keyboard and
-# a screen reader too. public/wayne-ui.php is fetched as the README says
-# when it is not committed.
+# built-in server, as on your desk, with the local settings from
+# .env.example (the file Docker and Parity read), so SESAME signs in with
+# its fake driver. The pipeline itself sets no environment: the local one
+# stays in the local file, and PROCTOR's app-env check keeps it that way.
+# It saves each path in A11Y_PATHS, with public/'s static files, into
+# a11y-site/, and the a11y job checks that folder. Add each page you build
+# to A11Y_PATHS and to the a11y include's pages. The gate finds only part
+# of the problems: try each page with a keyboard and a screen reader too.
+# public/wayne-ui.php is fetched as the README says when it is not
+# committed.
 a11y-pages:
   extends: .composer-cache
   image: ${IMAGE_PREFIX}/composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0
   variables:
-    APP_ENV: local
     A11Y_PATHS: "/"
   script:
     - composer install --no-interaction --no-progress --prefer-dist
     - test -f public/wayne-ui.php || curl -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
+    - set -a; . ./.env.example; set +a
     - php -S 127.0.0.1:8080 -t public > a11y-server.log 2>&1 &
     # Wait for /up, copy public/'s static files (never its PHP), then save
     # each page in A11Y_PATHS as <path>/index.html and each JSON answer in

@@ -139,6 +139,12 @@ final class TemplateCiGatesTest extends TestCase
             $blocks[$shape] = (string) $snapshot;
             if (in_array($shape, ['laravel-blade', 'laravel-inertia', 'laravel-blade-vue'], true)) {
                 self::assertStringContainsString('setenv SESAME_FAKE_ALLOWED true', $job, "$shape: the a11y-pages job asks for the local sign-in");
+            } else {
+                // The raw app has no dotenv loader: the server gets the local
+                // settings (APP_ENV=local, SESAME_FAKE_ALLOWED=true) from
+                // .env.example, never from the pipeline's own variables.
+                self::assertStringContainsString("    - set -a; . ./.env.example; set +a\n    - php -S 127.0.0.1:8080 -t public", $job, "$shape: the a11y-pages job serves with .env.example's local sign-in");
+                self::assertStringNotContainsString('APP_ENV:', $job, "$shape: the pipeline sets no environment of its own");
             }
         }
 

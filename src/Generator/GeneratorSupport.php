@@ -27,6 +27,11 @@ use Waynestate\Sourdough\ShapeSupport;
  */
 final class GeneratorSupport
 {
+    /**
+     * The file Squire keeps in an app to remember which kit files it wrote.
+     */
+    public const SQUIRE_RECORD = '.squire.json';
+
     public function __construct(
         private readonly string $squireDir = __DIR__ . '/../../templates/squire',
     ) {}
@@ -124,7 +129,8 @@ final class GeneratorSupport
      * public/index.php and .htaccess) is the app's own when the template
      * already wrote one: it is installed only where the path is free,
      * never overwritten. A path in NO_LONGER_SHIPPED is never installed,
-     * whatever the copy's manifest still lists.
+     * whatever the copy's manifest still lists. Last, the files written are
+     * recorded in `.squire.json`, as `squire init` records them.
      *
      * @throws \RuntimeException when the copy is missing or a file cannot be read or written
      */
@@ -162,6 +168,7 @@ final class GeneratorSupport
             }
         }
 
+        $written = [];
         foreach ($entries as $path => $mode) {
             if (in_array($path, self::NO_LONGER_SHIPPED, true)) {
                 continue;
@@ -198,7 +205,84 @@ final class GeneratorSupport
             // the executable bit on Windows, where the bit is not tracked; the
             // mode is still recorded in the manifest, so this is best-effort.
             chmod($target, intval($mode, 8));
+
+            $written[$path] = hash('sha256', str_replace("\r\n", "\n", $content));
         }
+
+        $this->writeSquireRecord($targetDir, $flavour, $manifest, $kind, $written);
+    }
+
+    /**
+     * Write `.squire.json`, the record `squire init` leaves in an app, for
+     * the kit files just installed: the kit's version, the flavour as
+     * Squire's target, the catalog groups those files belong to, the PHP
+     * line the copy was rendered on, and each file's hash the way Squire
+     * hashes it (sha256 of the content with CRLF read as LF). A file the
+     * app already owned (appMayOwn) is not recorded, as Squire records none.
+     *
+     * With the record, the kit files are Squire's in every tool's eyes:
+     * `squire init --check` and `squire update` know the app, and PROCTOR's
+     * script-pair check reads scripts/release.sh as a deploy-host script
+     * (an info note) instead of a developer script missing its .ps1 twin.
+     * An app that already has a record keeps it: it is the app's own.
+     *
+     * @param array<string, mixed>  $manifest the copy's manifest.json
+     * @param mixed                 $kind     the copy's catalog entries for this flavour
+     * @param array<string, string> $written  destination => sha256 of what was written
+     *
+     * @throws \RuntimeException when the record cannot be encoded or written
+     */
+    private function writeSquireRecord(string $targetDir, string $flavour, array $manifest, mixed $kind, array $written): void
+    {
+        $path = $targetDir . '/' . self::SQUIRE_RECORD;
+        if ([] === $written || file_exists($path)) {
+            return;
+        }
+
+        $groups = [];
+        foreach (is_array($kind) ? $kind : [] as $entry) {
+            if (!is_array($entry) || !isset($entry['path'], $entry['group'])) {
+                continue;
+            }
+            $group = (string) $entry['group'];
+            if (isset($written[(string) $entry['path']]) && !in_array($group, $groups, true)) {
+                $groups[] = $group;
+            }
+        }
+
+        $record = [
+            'squire' => 'Written by Sourdough for Squire\'s kit, the record `squire init` keeps. Commit this file: `vendor/bin/squire init --check` reads it to report drift.',
+            'version' => is_string($manifest['version'] ?? null) ? $manifest['version'] : 'unknown',
+            'target' => $flavour,
+            'groups' => $groups,
+        ];
+        $php = $this->squirePhpLine($flavour);
+        if (null !== $php) {
+            $record['php'] = $php;
+        }
+        ksort($written);
+        $record['files'] = $written;
+
+        $json = json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        if (false === $json || false === file_put_contents($path, $json . "\n")) {
+            throw new \RuntimeException(sprintf('Could not write "%s".', $path));
+        }
+    }
+
+    /**
+     * The Citadel PHP line the copy was rendered on (8.6r1), read from the
+     * image the kit's Dockerfile names, or null when it names none. Squire
+     * renders its export on its default line, so this is the line
+     * `squire update` must keep.
+     */
+    private function squirePhpLine(string $flavour): ?string
+    {
+        $dockerfile = @file_get_contents($this->squireDir . '/' . $flavour . '/.squire/Dockerfile');
+        if (false === $dockerfile || 1 !== preg_match('#citadel/php-apache:(\d+\.\d+r\d+)#', $dockerfile, $match)) {
+            return null;
+        }
+
+        return $match[1];
     }
 
     /**

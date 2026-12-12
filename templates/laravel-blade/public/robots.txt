@@ -1,0 +1,6 @@
+# Crawlers stay out: a campus app is for the people who sign in to it, not
+# for search results (CREED production). When this app should be found,
+# replace "Disallow: /" with "Allow: /"; PROCTOR's robots-txt check reads
+# either line as a decision. This loaf is for the bakery, not the window.
+User-agent: *
+Disallow: /
