@@ -97,6 +97,32 @@ final class ProctorCleanBakeTest extends TestCase
         $this->assertCleanRun($shape . ', committed', self::proctor($app));
     }
 
+    public function testOnlyTheSecurityOnlyFloorWarningsAreAllowed(): void
+    {
+        $allowed = [
+            'WARN php-floor: php floor 8.3 is in security-only support until 2027-12-31 (384 days left)',
+            'WARN node-eol: node 22 (.nvmrc) is in security-only support until 2027-04-30 (139 days left)',
+            'WARN node-eol: engines.node ">=22" (package.json) allows node 22, which is in security-only support until 2027-04-30 (139 days left)',
+            'PASS php-floor: fine',
+            'INFO portability: dynamic-call: cannot analyze 5 call(s)',
+        ];
+        $refused = [
+            'WARN robots-txt: public/robots.txt is missing',
+            'WARN lock-committed: composer.lock is out of sync with composer.json (content-hash differs); run composer update',
+            'WARN php-floor: php floor 8.2 is end of life since 2026-12-31',
+            'WARN node-eol: node 20 has no support left',
+            'FAIL php-floor: php floor 8.3 is past its security support',
+            'FAIL composer-version: composer 2.9.5 is below the CREED policy tools.composer.minimum 2.11.0',
+        ];
+
+        foreach ($allowed as $line) {
+            self::assertFalse(self::isUnexpected($line), $line);
+        }
+        foreach ($refused as $line) {
+            self::assertTrue(self::isUnexpected($line), $line);
+        }
+    }
+
     /** @return iterable<string, array{string}> */
     public static function everyShape(): iterable
     {
@@ -181,6 +207,28 @@ final class ProctorCleanBakeTest extends TestCase
     }
 
     /**
+     * Whether a PROCTOR output line breaks "nothing to explain". Any FAIL and
+     * any WARN do, with one narrow allowance: the php-floor and node-eol
+     * WARNs that say "is in security-only support until <date> (<n> days
+     * left)". The stack keeps PHP at ^8.3 until each package's 2.0 (D-076)
+     * and Node on 22 stack-wide (D-113), and CREED's policy lists both lines
+     * as security-only, so every fresh bake carries these. Remove this
+     * allowance when the floors move. A FAIL (php-floor after 2027-12-31),
+     * any other WARN, or these two checks worded otherwise still fail.
+     */
+    private static function isUnexpected(string $line): bool
+    {
+        if (str_starts_with($line, 'FAIL ')) {
+            return true;
+        }
+        if (!str_starts_with($line, 'WARN ')) {
+            return false;
+        }
+
+        return 1 !== preg_match('/^WARN (?:php-floor|node-eol): .* is in security-only support until \d{4}-\d{2}-\d{2} \(\d+ days? left\)$/', $line);
+    }
+
+    /**
      * @param array{exit: int, stdout: string, stderr: string} $run
      */
     private function assertCleanRun(string $label, array $run): void
@@ -190,7 +238,7 @@ final class ProctorCleanBakeTest extends TestCase
         $unexpected = [];
         $allowed = [];
         foreach (preg_split('/\R/', $run['stdout']) ?: [] as $line) {
-            if (str_starts_with($line, 'FAIL ') || str_starts_with($line, 'WARN ')) {
+            if (self::isUnexpected($line)) {
                 $unexpected[] = $line;
                 continue;
             }
