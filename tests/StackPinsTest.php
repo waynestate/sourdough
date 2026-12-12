@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The stack lines every shape bakes in, read straight from the templates:
- * the released HELMET 1.3, SESAME 0.11, PROCTOR 1.0 and CREED 0.1.8 lines in
+ * the released HELMET 1.3, SESAME 0.11, PROCTOR 1.1 and CREED 0.1.8 lines in
  * every composer file that pulls them in, and Inertia 3 on both sides of the
  * Inertia shape. A pin that slips back
  * fails here before a bake ever tastes stale.
@@ -44,8 +44,10 @@ final class StackPinsTest extends TestCase
         // crlf-deploy-script, 0.9 case-clash, 0.10 vite-secrets and
         // 0.11 `--record`, the JSON Rollcall reads.
         // 1.0 is the first stable line, so a fresh bake no longer prints
-        // PROCTOR's out-of-date notice on its first composer ci.
-        self::assertSame('^1.0', $composer['require-dev']['waynestate/proctor'] ?? null, $file);
+        // PROCTOR's out-of-date notice on its first composer ci. 1.1
+        // honors the template's proctor-ignore raw-oci markers and Squire's
+        // unchanged oracle-check.php, so a bake has no raw-oci warning.
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/proctor'] ?? null, $file);
     }
 
     #[DataProvider('proctorComposerFiles')]

@@ -159,6 +159,7 @@ final class Oracle
             throw new OracleException(self::DRIVER_MISSING);
         }
 
+        // proctor-ignore raw-oci: this helper is the app's one Oracle layer; values reach Oracle only as binds
         $connection = oci_connect($this->settings['ORACLE_USERNAME'], $this->settings['ORACLE_PASSWORD'], $this->descriptor());
         if (false === $connection) {
             // No argument: report the last driver error. The failed
@@ -167,6 +168,7 @@ final class Oracle
         }
 
         try {
+            // proctor-ignore raw-oci: the same layer; the SQL is a literal-string and every value is bound below
             $statement = oci_parse($connection, $sql);
             if (false === $statement) {
                 throw $this->failure(oci_error());

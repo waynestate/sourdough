@@ -23,15 +23,15 @@ use Waynestate\Sourdough\PlaybookMode;
  * after `git init` and a first commit, where PROCTOR grades only what git
  * tracks.
  *
- * The one exception is raw-oci against the template's own Oracle code,
- * src/Oracle.php (the raw helper) and Squire's oracle-check.php (the
- * deploy-time connection probe). Both call oci_* on purpose (most WSU apps
- * need Oracle, and Citadel's images carry oci8), and PROCTOR 1.0 has no
- * documented way to mark that intended: no allowance, no override (an
- * override only turns a fail into a warning). KNOWN_RAW_OCI names those
- * four calls, so any other raw-oci warning still fails, and the list
- * empties the day PROCTOR ships an allowance. A loaf with a known air
- * pocket is still sold, but the baker writes it on the label.
+ * No exceptions. The template's own Oracle code still calls oci_* on purpose
+ * (most WSU apps need Oracle, and Citadel's images carry oci8): the raw
+ * helper src/Oracle.php carries a reasoned proctor-ignore raw-oci marker
+ * above each call, and Squire's deploy-time probe oracle-check.php is an
+ * unchanged Squire kit file in .squire.json. PROCTOR 1.1 reports both as
+ * INFO lines ending in "(allowed: <reason>)", and EXPECTED_ALLOWED holds
+ * them to exactly those four calls, so the allowance stays on the label
+ * where everyone can read it. A loaf with a known air pocket is still
+ * sold, but the baker writes it on the label.
  *
  * The class is skipped only when composer cannot run here or the install
  * fails, with the reason: never silently.
@@ -39,16 +39,16 @@ use Waynestate\Sourdough\PlaybookMode;
 final class ProctorCleanBakeTest extends TestCase
 {
     /**
-     * The raw-oci warnings the template ships on purpose, as "call at path":
-     * the only WARN lines a clean bake may print.
+     * The raw-oci calls a raw bake ships on purpose, as "call at path": each
+     * must be printed as an allowed INFO line, never a WARN.
      *
      * @var list<string>
      */
-    private const KNOWN_RAW_OCI = [
-        '`oci_connect()` at src/Oracle.php',
-        '`oci_parse()` at src/Oracle.php',
+    private const EXPECTED_ALLOWED = [
         '`oci_connect()` at oracle-check.php',
         '`oci_parse()` at oracle-check.php',
+        '`oci_connect()` at src/Oracle.php',
+        '`oci_parse()` at src/Oracle.php',
     ];
 
     /** The temp root holding the baked apps and their logs. */
@@ -188,35 +188,25 @@ final class ProctorCleanBakeTest extends TestCase
         $report = $run['stdout'] . "\n--- stderr ---\n" . $run['stderr'];
 
         $unexpected = [];
+        $allowed = [];
         foreach (preg_split('/\R/', $run['stdout']) ?: [] as $line) {
-            if (str_starts_with($line, 'FAIL ')) {
+            if (str_starts_with($line, 'FAIL ') || str_starts_with($line, 'WARN ')) {
                 $unexpected[] = $line;
                 continue;
             }
-            if (!str_starts_with($line, 'WARN ')) {
-                continue;
+            if (str_starts_with($line, 'INFO raw-oci: ') && str_contains($line, ' (allowed: ')) {
+                $allowed[] = (string) preg_replace('/^INFO raw-oci: (`[^`]+` at [^:]+):\d+.*$/', '$1', $line);
             }
-            if (str_starts_with($line, 'WARN raw-oci: ') && self::isKnownRawOci($line)) {
-                continue;
-            }
-            $unexpected[] = $line;
         }
 
         self::assertSame([], $unexpected, "$label: a fresh bake must pass PROCTOR with nothing to explain.\n" . $report);
+        sort($allowed);
+        $expected = self::EXPECTED_ALLOWED;
+        sort($expected);
+        self::assertSame($expected, $allowed, "$label: the template's own Oracle calls are allowed out loud, each with its reason.\n" . $report);
         self::assertSame(0, $run['exit'], "$label: proctor check exits 0.\n" . $report);
         self::assertStringContainsString('RESULT: pass', $run['stdout'], "$label: PROCTOR passes.\n" . $report);
         self::assertStringNotContainsString('is out of date', $run['stderr'], "$label: the bake requires the newest PROCTOR line, so no update notice.\n" . $report);
-    }
-
-    private static function isKnownRawOci(string $line): bool
-    {
-        foreach (self::KNOWN_RAW_OCI as $known) {
-            if (str_contains($line, $known . ':')) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /**
