@@ -5,6 +5,8 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.7 (2026-12-13)
+
 ### Security
 
 - PHPStan no longer copies secrets into its cache: every shape runs PHPStan through Pinstripe's `pinstripe-phpstan` wrapper (the raw shapes' `analyse` script, the Laravel shapes' `ci` line), which strips secret-looking environment variables before the analysis. On 2026-12-12 a stack run found an exported git.wayne.edu token written in plain text to `/tmp/phpstan`, because PHPStan compiles the whole process environment into its container cache; the wrapper keeps that from happening in every app at once.

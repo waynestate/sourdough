@@ -31,7 +31,7 @@ Sourdough 1.2.1
 
 Then read the section for the version you are moving to.
 
-## Unreleased
+## 1.2.7 (2026-12-13)
 
 PHPStan now runs through Pinstripe's `pinstripe-phpstan` wrapper, which strips secret-looking environment variables before the analysis, so an exported token never lands in PHPStan's container cache under `/tmp/phpstan`. **What changes for an app baked with an older version:** in each app's `composer.json`, bump `"waynestate/pinstripe"` from `^0.4` to `^1.1` and switch the PHPStan call to the wrapper (the raw shapes' `analyse` script becomes `pinstripe-phpstan analyse`; the Laravel shapes' `ci` line becomes `pinstripe-phpstan analyse --memory-limit=1G`); `sourdough feed` brings both lines, since `composer.json` is managed, then run `composer update waynestate/pinstripe --with-dependencies` and `composer ci`.
 
