@@ -1,3 +1,6 @@
 /vendor/
 .env
 .mcp.json
+
+# PHPUnit's result cache, written by composer test and composer ci.
+/.phpunit.cache/

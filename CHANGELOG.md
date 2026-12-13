@@ -5,6 +5,14 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+## 1.2.6 (2026-12-12)
+
+### Fixed
+
+- A new raw app's `composer ci` no longer leaves an untracked `.phpunit.cache/` behind (found by the m7 walk on the Linux run: the person committed it, or Booster refused the dirty tree). The raw and raw-vue shapes now ignore `/.phpunit.cache/`, the cacheDirectory their `phpunit.xml.dist` names; the Laravel shapes already did. After a full run of each shape's own checks (`composer ci`, and `php artisan test`, `npm run build` and `npm run typecheck` where the shape has them) the only untracked file in any shape is `composer.lock`, which belongs in the first commit. A new test bakes both raw shapes, with ADVISOR on and off, and fails when the baked `.gitignore` does not cover the cacheDirectory.
+
+### Changed
+
 - Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 
 ## 1.2.5 (2026-12-12)

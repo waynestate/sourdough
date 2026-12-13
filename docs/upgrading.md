@@ -31,6 +31,10 @@ Sourdough 1.2.1
 
 Then read the section for the version you are moving to.
 
+## 1.2.6 (2026-12-12)
+
+Nothing to change in a baked app by hand. A raw or raw-vue app made before 1.2.6 shows `.phpunit.cache/` as untracked after `composer ci`: add `/.phpunit.cache/` to your `.gitignore`. **How to verify:** run `composer ci`, then `git status --short`; the only untracked file is `composer.lock` until you commit it.
+
 ## 1.2.5 (2026-12-12)
 
 Nothing to change in a baked app by hand: every shape now requires PROCTOR `^1.1`, so a fresh bake's first `composer ci` is quiet. Run `sourdough feed` to take the new requirement.

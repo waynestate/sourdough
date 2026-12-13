@@ -12,11 +12,19 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+## 1.2.6 (2026-12-12) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-6-2026-12-12)
+
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
+
+- A new raw app's `composer ci` no longer leaves an untracked `.phpunit.cache/` behind (found by the m7 walk on the Linux run: the person committed it, or Booster refused the dirty tree). The raw and raw-vue shapes now ignore `/.phpunit.cache/`, the cacheDirectory their `phpunit.xml.dist` names; the Laravel shapes already did. After a full run of each shape's own checks (`composer ci`, and `php artisan test`, `npm run build` and `npm run typecheck` where the shape has them) the only untracked file in any shape is `composer.lock`, which belongs in the first commit. A new test bakes both raw shapes, with ADVISOR on and off, and fails when the baked `.gitignore` does not cover the cacheDirectory.
+
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
+
 - Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 
 ## 1.2.5 (2026-12-12) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-5-2026-12-12)
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-1)
 
 - A fresh bake's first `composer ci` is quiet (weld#2, found by the WELD Start here page's clean-room walk). Every shape requires PROCTOR `^1.1` (was `^0.18`, which never reaches 1.x), so the new app no longer prints PROCTOR's out-of-date notice. Three warnings are gone, each by giving the check what it asks for: every shape ships `public/robots.txt` with `Disallow: /` for every crawler (`robots-txt`; write `Allow: /` when the app should be found); every bake writes `.squire.json`, the record `squire init` keeps, for the Squire kit files it installed, so PROCTOR reads `scripts/release.sh` as a deploy-host script instead of a developer script missing its `.ps1` twin (`script-pair`), and `squire init --check` and `squire update` now know the app; and the raw shapes' `a11y-pages` job reads its local settings from `.env.example` instead of setting `APP_ENV: local` in the pipeline (`app-env`). That last one also mends the job: it set no `SESAME_FAKE_ALLOWED=true`, without which the raw app refuses to boot the fake driver (`tests/RawServeBootTest.php` holds that refusal), and `.env.example` carries both settings. `tests/ProctorCleanBakeTest.php` bakes the raw and raw + Vue shapes, installs them and runs `proctor check` on disk and after a first commit, failing on any WARN or FAIL line and on the update notice.
 - No `raw-oci` warnings either (needs PROCTOR 1.1, so every shape now requires `^1.1`; PROCTOR releases first). The template's own Oracle code still calls `oci_*` on purpose, and now says so where PROCTOR can read it: `src/Oracle.php` carries a `// proctor-ignore raw-oci: <reason>` marker above each of its two calls, and Squire's `oracle-check.php` is an unchanged Squire kit file in `.squire.json`. PROCTOR 1.1 prints all four (two on the Laravel shapes) as INFO lines ending in `(allowed: <reason>)`, never silent, and `tests/ProctorCleanBakeTest.php` now allows zero warnings and requires exactly those four allowed lines.
@@ -24,21 +32,21 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## 1.2.4 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-4-2026-12-11)
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-1)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-2)
 
 - CI: the smoke installs (`scripts/smoke-shape.sh`) turn off Composer's release cooldown with `COMPOSER_POLICY_COOLDOWN_PERIOD=0`, so a security fix still inside the apps' three days no longer turns the smoke jobs red (pipeline 8904). Advisory and malware blocking stay on, and the baked apps keep their own cooldown. The release is unchanged.
 - Fixed: a raw app's `composer ci` passes after the README's first step. `phpstan.neon` leaves the fetched `public/wayne-ui.php` out (WayneUI's own file; PHPStan reads `stubs/wayne-ui.php` instead), so `composer analyse` no longer reports 20 errors in it. Found by the WELD Start here page's CI walk.
 
 ## 1.2.3 (2026-12-11) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-3-2026-12-11)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-1)
 
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), as do the cast in the docs overview and in "Same kitchen, many ovens", and on the front page's shelf its tag is a link to peregrine.apps.wayne.edu like the rest (no more dashed "soon" tag).
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Site: on a phone the front page shelf tags are as wide as their spot on the shelf again, so PROCTOR no longer breaks as "PROCTO / R" and the linked tags match the unlinked ones.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-2)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-3)
 
 - Fixed: a raw or raw + Vue app set up from Playbook no longer fails its boot with "SESAME_CAS_URL is not set": the raw shapes read `SESAME_CAS_BASE_URL` and `SESAME_CAS_SERVICE_URL` in production, the names Playbook and SESAME use; the old `SESAME_CAS_URL` and `SESAME_SERVICE_URL` still work, with one deprecation line per old name in the log.
 
@@ -49,14 +57,14 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## 1.2.2 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-2-2026-12-09)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-1)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-2)
 
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: the Squire copy in `templates/squire/` is exported on the 8.6r1 line (Squire 0.13.2): the fallback base is php:8.6.0-apache pinned by digest and the comments name 8.6r1, no longer 8.4r5. `sourdough feed` brings it to an app.
 
 ## 1.2.1 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-1-2026-12-09)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-2)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-3)
 
 - Changed: the Laravel + Inertia template moves its lint plugin to eslint-plugin-vue ^10.0.0 (10.13.0 in its lock); the template lint config needed no change.
 - Changed: the bundled Squire kit (templates/squire) is Squire 0.13.1: a Laravel release now stops when APP_ENV is set to anything but production (D-133), so an app baked from this version fails its release on a staging APP_ENV instead of warning.
@@ -64,37 +72,37 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ## 1.2.0 (2026-12-09) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-0-2026-12-09)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-3)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-4)
 
 - Changed: the bundled Squire kit (`templates/squire`) is Squire 0.13.0: new apps start on the Citadel PHP line 8.6r1, and the fallback base builds mbstring and phpredis on PHP 8.6 (ZTS).
 - Changed: the generated Docker files (`--docker`) and the smoke image run PHP 8.6.0, which is ZTS and ships without pecl and mbstring, so both images now build mbstring; the bases are pinned by multi-arch list digest, as before.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-3)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-4)
 
 - Docs: the quick start guide says `parity init` (`--mysql` in the Laravel shapes), as the baked READMEs do since 1.1.2.
 
 ## 1.1.2 (2026-12-04) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-1-2-2026-12-04)
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-4)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-5)
 
 - Fixed: every shape's README, the `--docker` and `--sail` sections and the Laravel guide said `parity init --from-squire`, which stops with "no Squire parity kit" on an app baked since Squire 0.12.0 left the kit out. They now say `parity init` (raw shapes) or `parity init --mysql` (Laravel shapes), which read the folder itself. Apps already baked: use the same command; nothing else changes.
 
 ## 1.1.1 (2026-12-03) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-1-1-2026-12-03)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-4)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-5)
 
 - Changed: generated apps list Playbook as a `git` Composer repository instead of `vcs`, so Composer clones it with the developer's own git sign-in and no personal access token is needed; the `gitlab-domains` config entry is no longer generated; `sourdough new`'s access check probes with `git ls-remote` first and falls back to a Composer token (which needs the `read_api` and `read_repository` scopes); every shape's pipeline signs in to git.wayne.edu with an http-basic `COMPOSER_AUTH` (`gitlab-ci-token` and the job token) instead of the GitLab API token form. Apps made by older versions change one line in composer.json (see Upgrading).
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-5)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-6)
 
 - Fixed: the raw shapes' `composer serve` now also sets `SESAME_FAKE_ALLOWED=true`, so a fresh raw app no longer crashes with `FakeDriverInProduction`; `.env.example` lists it for Docker and Parity runs. Apps already baked: add `"@putenv SESAME_FAKE_ALLOWED=true"` to the `serve` script (see Upgrading).
 - Changed: Preflight 0.13.1 (commit 332e965) in Sourdough's own pipeline, the five templates and the GitHub workflow (was 0.13.0): the a11y image moves to Playwright v1.65.1-noble, and the local a11y scripts and checker packages follow with @axe-core/playwright 4.14.1 and Playwright 1.65.1 (axe-core stays 4.14.1, the vendored check.mjs is unchanged).
 
 ## 1.1.0 (2026-11-29) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-1-0-2026-11-29)
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-6)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-7)
 
 - Fixed: raw bakes no longer put a PHP line newer than 8.5 in the required test matrix; newer supported lines go to Preflight php-test's `php_advisory_version` (allowed to fail).
 
@@ -102,7 +110,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 - Security: symfony/http-client 7.4.25 in the lock (CVE-2026-133750, CVE-2026-133757, CVE-2026-133758, CVE-2026-134792). Lock only; no code change.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-5)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-6)
 
 - Changed: every shape's pipeline runs branch pipelines only (no duplicate merge request pipeline) and auto-cancels superseded pipelines (`default: interruptible: true`; `.deploy` stays uninterruptible). Every job still runs on every push (D-177).
 - Changed: Sourdough's own CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the smoke bakes) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
@@ -117,11 +125,11 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 ## 0.6.1 (2026-11-22) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#0-6-1-2026-11-22)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-6)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-7)
 
 - Changed: Preflight 0.12.0 (commit b1fa380) in every shape's pipeline, Sourdough's own pipeline and GitHub workflow (was 0.9.0): the php-test component now also runs an advisory PHP 8.6 job, the components gain a tag_pipeline input, and the a11y image digest moves.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-7)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-8)
 
 - Fixed: every shape's pipeline can install the private Playbook package: COMPOSER_AUTH sends the job's own CI token (GitLab's JOB-TOKEN header), so composer install no longer fails with "Could not authenticate against git.wayne.edu". The project must be in a group Playbook's job-token allowlist admits (enterprise-apps is, D-169).
 
@@ -131,7 +139,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Added: the Laravel templates (`laravel-blade`, `laravel-inertia`) ship a `config/auth.php` with the `web` guard on SESAME's `sesame` driver (D-166), so `$request->user()`, `@can`, policies and `$this->authorize()` see the SESAME user inside `auth.sesame` routes; before, the skeleton's `session` driver applied and those calls saw no user. The `laravel-blade-vue` shape layers `laravel-blade`, so it takes the file too. `tests/SesameWebGuardTemplateTest.php` holds both shapes to it.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-7)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-8)
 
 - Changed: every shape that ships SESAME asks for ^0.11 (was ^0.8), and the fake driver is now asked for on purpose. The Laravel shapes' config/sesame.php reads fake.allowed from SESAME_FAKE_ALLOWED (default false); env-additions.txt ships the fake lines commented out; the tests, the a11y CI jobs and the smoke script set APP_ENV=local, the fake driver and SESAME_FAKE_ALLOWED=true. The raw shapes' front controller needs SESAME_FAKE_ALLOWED=true too. A generated app that signed in with the fake driver from its .env.example now sets those three values in its .env.
 
@@ -139,7 +147,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Removed: the Squire parity kit's local-running files from generated apps and deploy/ (D-095); requires Squire ^0.12.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-8)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-9)
 
 - Fixed: the Inertia shape's eslint, Prettier and Pint, and the Inertia and Blade shapes' .gitignore, keep `.cache` out: Squire's release kit keeps its package download cache in `.cache/squire`, and eslint failed on the files in it.
 
@@ -150,7 +158,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 ## 0.5.1 (2026-11-21) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#0-5-1-2026-11-21)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-8)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-9)
 
 - Changed: the deploy kit is Squire 0.12.0 (was 0.11.1): the parity scripts and the parity group leave the kit, so a generated app no longer carries them; the fallback cache fix and the PHP 8.6r1 line come with it, and `waynestate/squire` is `^0.12` as a dev dependency.
 - Docs: the Squire copy docs name the `^0.12` dev dependency.
@@ -161,7 +169,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 ## 0.5.0 (2026-11-19) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#0-5-0-2026-11-19)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-9)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-10)
 
 - Docs: the Windows rule for .bat and .cmd shims is written (every-OS guide, BEST_PRACTICES 5.4), and MAINTAINING has a three-system smoke checklist to run before a minor release (BEST_PRACTICES 5.8, backlog items 10 and 24).
 - Changed: Sourdough's own GitLab pipeline gains a blocking `smoke-php84` job that bakes the raw and Inertia shapes on PHP 8.4, so the line between the 8.3 floor and 8.5 is baked too (`tests/SmokeFloorTest.php` holds it).
@@ -203,7 +211,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Site: `assets/stack-env.js` knows Parity, so a pre-production page links Parity's pre-production site and a dev page links its local `site/` folder. Until now Parity, of all parts, was the one link that ignored its environment.
 - Version mentions: ADVISOR ^0.3 in the templates and generator, Squire kit 0.10.5 re-export, docs stamps current.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-9)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-10)
 
 - Fixed: a fresh app installs again right after a stack release; the Composer cooldown now exempts the stack's own packages (`policy.cooldown.ignore`: `["waynestate/*"]`), which the templates require at their newest versions.
 
@@ -213,7 +221,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Added: every shape's README gains "Run it like Citadel" at the end of "Run it locally": the [Parity](https://git.wayne.edu/enterprise-apps/parity) commands that run the app on Citadel's PHP image, Apache, `php.ini`, proxy and MySQL 5.6.51, beside the everyday bench (`composer serve` or `php artisan serve`), which stays. Parity is a separate install, so Sourdough bakes no `parity.json`: `parity init --from-squire` writes it from the Squire kit every shape already ships, and that was proofed on a raw and a Blade bake (init, check, up and test). The raw shapes add `--no-cron`, because Parity would otherwise offer Laravel's scheduler to an app with no `artisan`, and say plainly that Citadel sets no `APP_ENV`, so a page boots as production and asks for CAS settings Parity 0.1.0 cannot set yet. The Laravel shapes add `npm install` for the Blade lock file and two `parity shell --user citadel` lines that migrate MySQL 5.6.51 and cache it, because the first deployment reads only `.env`. README is a seeded file, so apps you already baked keep theirs; copy the section from a fresh bake if you want it. New `tests/ParityReadmeTest.php` holds all five shapes to it.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-10)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-11)
 
 - Docs: Parity joins the party. The README cast, the docs overview, Same kitchen, many ovens and the front page's "Also in the kitchen" shelf carry Parity next to Squire, with its spirit-level mark: the stack's new tool that runs Citadel on your computer (its PHP image, its proxy and MySQL 5.6.51). It has no site yet, so it links to its repository on git.wayne.edu and hangs on the shelf with the dashed "coming soon" tag. Squire packs the loaf for the trip; Parity checks it rises the same in the home oven.
 - Docs: the pages that pick a local runner say when to use Parity. Building on Laravel gains "Run it like Citadel: Parity" with a which-to-use-when list (the bench, Sail or `--docker` while you write code; Parity before a release, after a PHP or Laravel upgrade, or for a bug that only shows on Citadel), and Every developer, every operating system, Quick start, Commands and the README's `--docker` line point at it. The `--docker` and `--sail` README sections drop "swap in Squire's Citadel-parity image when it exists" and "local parity with Citadel's database is not possible": Parity runs Citadel's MySQL 5.6.51 today. They also say that those ovens point `.env` at their own MySQL, so set `DB_CONNECTION=sqlite` for Parity runs, or the first deployment stops at the migrate step with `Access denied` (proofed on a Blade bake).
@@ -224,11 +232,11 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Added: the Laravel shapes (Blade, Blade + Vue islands, Inertia) carry the Pinstripe extras WELD carries. A `composer lint:gitlab` script writes Pint's findings as a GitLab Code Quality report (`pint-codequality.json`, `[]` when clean, ignored by git); the `composer-ci` job runs it in `after_script`, so it still reports when `composer ci` fails, and keeps it as a `codequality` artifact for seven days, which puts Pint's findings in the merge request widget. Each bake also gets `tests/Unit/PinstripeWiringTest.php`, the app's own test that Pinstripe is a dev dependency, that `phpstan.neon` includes its Laravel preset and leaves the level and the bans to it, and that `pint.json` is Pinstripe's `laravel.json` plus the three recorded skips for Squire's files (`deploy`, `health.php`, `oracle-check.php`). A fed app whose `pint.json` skips more paths fails that test until each extra skip is written into the test with its reason. The raw shapes are unchanged: they use Pinstripe's per preset and have no Laravel wiring to guard. New `tests/PinstripeLaravelTest.php` holds every Laravel overlay and pipeline to the same extras.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-11)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-12)
 
 - Changed: the GitHub `smoke` matrix blocks: `continue-on-error: true` is gone, because every shape baked green there (as on GitLab, whose smoke jobs block since 0.4.0). A red shape now fails the GitHub workflow too.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-10)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-11)
 
 - Fixed: Sourdough's own tests pass on a tag build. Two `ManifestTest` tests expected the manifest's `sourdough_version` to be `dev`, but from a checkout sitting on a release tag Composer reports that tag, so `Manifest::packageVersion()` rightly says `0.4.0`; the 0.4.0 tag pipelines failed on it on both GitLab and GitHub. Branch pipelines never saw it (Composer reports a `dev-` branch there), and neither did a local Docker run, where git refuses the copied files as another user's and Composer falls back to its `no-version-set` placeholder. The tests now accept `dev` or a release, and the new `Manifest::versionFrom()` (which `packageVersion()` now calls) is tested on its own: a release stays as it is, and nothing, a branch or the placeholder becomes `dev`. No change to what a bake writes.
 
@@ -238,7 +246,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Upgrading: Pinstripe 0.3 may fail apps that build SQL by joining strings. Feed moves every shape to Pinstripe `^0.3`, and PHPStan then fails a variable concatenated, interpolated or `sprintf()`'d into the SQL given to `oci_parse()`, PDO, mysqli or Laravel's `DB::select()` and friends. Bind the value instead, or type your own whole-SQL helper's parameter `literal-string`. The fix, with an example, is in the [Upgrading page's 0.4.0 section](https://sourdough.apps.wayne.edu/docs/upgrading.html#0-4-0-2026-11-09).
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-12)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-13)
 
 - Changed: Sourdough's own GitLab smoke jobs (`smoke-raw`, `smoke-raw-vue`, `smoke-blade`, `smoke-blade-vue`, `smoke-inertia`) block the pipeline: `allow_failure: true` is gone from `.smoke-base`, because every shape baked green on CI. The scheduled `proof` job, which extends the same base, now fails a scheduled pipeline when it is red; started by hand it still only warns. The GitHub `smoke` matrix keeps `continue-on-error: true` for now.
 - Changed: every shape's `.gitlab-ci.yml` pins the Preflight CI components to the 0.5.0 release SHA (`60314791565a264e97cb210813ef4f3e76512402` with `# 0.5.0`, was 0.4.0), and Sourdough's own pipeline names the `0.5.0` tag. Inputs and job names are unchanged. What 0.5.0 brings a baked app: every Composer default is 2.11.1 by digest, and on PROCTOR 0.11 (which the shapes require) the raw shapes' proctor job also keeps PROCTOR's JSON report as `proctor.json`, the file Rollcall reads. Sourdough's own composer-audit include drops its `image` input (a `composer:2` digest), because 0.5.0's default is `composer:2.11.1` by digest. The vendored a11y checker is unchanged at 0.5.0; `tests/PreflightPinTest.php`, `tests/A11yCheckerPinTest.php` and `tests/RawGeneratorTest.php` expect the new pin.
@@ -280,7 +288,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Added: Laravel apps (Blade, Blade with Vue, Inertia) refuse to boot in production with APP_DEBUG on (ProductionDebug, beside the dummy-key guard).
 - Added: every shape's `.gitlab-ci.yml` runs a `sourdough-feed` job (BEST_PRACTICES 3.2, now `Checked`): on the shape's `composer` image, through `${IMAGE_PREFIX}` and the Composer cache, it installs the newest Sourdough release and runs `sourdough manifest --check` and `sourdough feed --dry-run`. Drift in managed files is listed and never fails (feed merges it); a template release the app has not fed exits 1, which `allow_failure: exit_codes: [1]` shows as a warning, so it never blocks a deploy; exit 2 (no manifest, a newer manifest, leftover conflict markers, a failed bake) fails the job. Apps already baked get the job with their next `sourdough feed`. New `tests/TemplateFeedJobTest.php` holds every shape to the same job and runs its lines on fresh, edited, older and broken bakes of all five shapes and both ovens. BEST_PRACTICES 1.1, 1.2 and 1.3 are `Enforced` and name the tests that hold them.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-13)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-14)
 
 - Changed: new bakes require HELMET `^1.3` (was `^1.0`), SESAME `^0.7` (was `^0.6`) and PROCTOR `^0.11` (was `^0.8`) in the raw `composer.json` and both Laravel overlays, and the Laravel overlays CREED `^0.1.8` (was `^0.1`). SESAME 0.7 and PROCTOR 0.11 are minor moves across a 0.x line: SESAME's `NativeSession` now warns once per request when the session cookie lacks HttpOnly, Secure or a Lax or Strict SameSite (the raw shapes call `helmet_boot()` before `session_start()`, and the kit's `php.ini` sets Lax, so a baked app stays quiet), and PROCTOR 0.9 to 0.11 add checks that mostly warn (`case-clash` and Boost or Debugbar in `require` fail). The front page's deploy layer moves to CREED `^0.1.8`, HELMET `^1.3` and PROCTOR `^0.11` (locked 0.1.8, 1.3.0 and 0.11.1; were 0.1.7, 1.0.0 and 0.8.0), and Sourdough's own CREED requirement to `^0.1.8` (Pinstripe locked 0.1.4, was 0.1.0). BEST_PRACTICES 4.4, 4.6 and 5.2 name the new constraint, and 4.6 and 5.2 lose the gaps that waited for it.
 - Changed: every shape bakes Squire 0.10.2's kit (was 0.10.0), and the front page's deploy layer runs it too (`squire update`; `squire init --check` passes; the dev dependency stays `^0.10`, locked 0.10.2). `.squire/php.ini` sets `session.cookie_samesite = Lax` (it was empty), so a raw app's session cookie gives SESAME 0.7 nothing to warn about; the kit's Dockerfiles name every image in full (`docker.io/library/...`) so Buildah and Podman build them, the fallback base copies Composer 2.11.1 from a `COMPOSER_IMAGE` stage, and the portable image drops `node_modules/` after the frontend build. A fed app takes the three files on its next `sourdough feed`, like any kit move.
@@ -311,7 +319,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Changed: HELMET moves to `^1.0`, its first stable release, wherever this repo requires it.
 - Changed: every shape requires PROCTOR ^0.8 (was ^0.7): the raw `composer.json` and both Laravel overlays. Breaking for apps you feed whose deploy scripts have Windows line endings, which PROCTOR 0.8's `crlf-deploy-script` fails; the upgrading page has the steps. The deploy layer requires PROCTOR ^0.8 (locked 0.8.0).
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-11)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-12)
 
 - Fixed: the raw and raw + Vue pipelines' header comment says the components are pinned to the Preflight 0.4.0 release commit (it said 0.3.0; the pin was already 0.4.0), and the comment on Sourdough's own deploy-layer PROCTOR job no longer lists findings PROCTOR 0.11 does not report. Comments only.
 - Fixed: the manifest leaves out database/database.sqlite, so sourdough feed never treats an app's database as a template file and WELD's regen gate does not see it as drift.
@@ -339,7 +347,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Added: a third agent recipe on the front page, for the Laravel shapes (Blade, Blade with Vue islands and Inertia/Vue), and the stale "join the rack" line is gone.
 - Added: every bake saves its plan in the app as `.sourdough/plan.yaml` (ADR-0014, decision 3), after the bake succeeds: a `--plan` bake saves that plan with the name the app got, a bake from flags saves the shape, the name and all four parts. The file is not in the manifest, so it is neither managed nor seeded: `sourdough feed` and `sourdough manifest --check` never read, rewrite or flag it, and feed writes none for apps baked before. `--plan` now reads YAML plans (`.yaml` or `.yml`) as well as JSON, through the same schema, so the saved plan bakes the same loaf again. Sourdough requires `symfony/yaml` `^7.4`. `tests/SavedPlanTest.php` and `tests/FeedCommandTest.php` cover it.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-14)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-15)
 
 - Changed: every shape's `.gitlab-ci.yml` pins the Preflight CI components to the 0.3.0 release SHA (`23038dfe767f6ef60e3b2efca1128f53d9acdff7` with `# 0.3.0`, was 0.1.4; Preflight 0.2.0 and later need GitLab 18.7 or later). From Preflight 0.3.0 each Docker Hub component adds the registry prefix itself (`image_prefix`, D-054), so the includes pass `image_prefix: "${IMAGE_PREFIX}"` and drop their `image` inputs, which only carried the prefix in front of the components' own defaults: the components and the app's own jobs follow one proxy rule. Apps already baked take it with `sourdough feed`; a Preflight include an owner added with a prefixed `image` keeps the plain name (docs/upgrading.md).
 - Changed: Sourdough's own GitLab pipeline pins the Preflight components to the `0.3.0` release tag (was 0.1.4), and their `image` inputs are plain names (the components add the proxy prefix); the jobs Sourdough defines itself keep `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/`. The GitHub workflow stays on Preflight 0.1.4: GitHub's copy of Preflight has no tag after 0.1.4 yet (D-069).
@@ -352,7 +360,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Changed: the Laravel shapes' `config/sesame.php` names SESAME 0.5's `cas.require_pending_login` (env `SESAME_CAS_REQUIRE_PENDING_LOGIN`, default on), with a note to leave it on; the Laravel adapter already hands the cas driver the session.
 - Changed: every shape's `.gitlab-ci.yml` caches its downloads. Docker Hub images in the app's own jobs are `${IMAGE_PREFIX}/<image>`, digest pins kept, and the Preflight components get the same prefix as their `image_prefix` input; `IMAGE_PREFIX` defaults to `docker.io`, and a `workflow:` rule sets it to the group's GitLab Dependency Proxy when the GitLab has one. Composer and npm installs extend `.composer-cache` (keyed on `composer.lock`) and `.npm-cache` (keyed on `package-lock.json` and `package.json`). A project variable `IMAGE_PREFIX=docker.io` skips the proxy. New `tests/TemplateCiCacheTest.php` keeps every shape that way. Apps already baked take it with `sourdough feed`.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-12)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-13)
 
 - Fixed: the pipeline's PROCTOR jobs no longer pass `--policy`, which PROCTOR 0.7 refuses in CI; PROCTOR checks against the CREED policy it bundles.
 - Fixed: BEST_PRACTICES.md's "Keeping generated apps current" tags match the code, each naming the file that holds it: 3.1 (record where the app came from) and 3.3 (merge, not overwrite) are `Enforced` by the manifest and `sourdough feed`, 3.2 (a check that fails CI) is `Partly enforced` (`feed --dry-run` and `manifest --check` exist; no template runs them in CI yet), 3.4 (tags and migration notes) is `Documented` in the release steps, and 3.5 (compatibility CI) is `Checked` by the smoke gate, which still only warns. They all said `Not yet` or `Documented`. 4.3 keeps `Partly enforced` and now names its templates and test.
@@ -370,7 +378,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Added: the smoke gate checks more of every loaf. Right after the bake, `sourdough manifest --check` must be clean. Every shape runs its own suite as its own step (the count goes in the proof table) and `composer proctor`. The Laravel shapes now boot too, on Laravel's own router: `/` must answer with the shape's home page (the Blade page, the built Vue islands, or the Inertia `Home` page), `/dashboard` after SESAME's fake sign-in, `/nope` 404 and `/up` 200; the raw shape's `/` must carry its home page in WayneUI's shell. A second argument, `--sail` or `--docker`, proves a Laravel shape's oven (the scaffold's files, install, suite, PROCTOR), and `SMOKE_FEED_FROM=<version>` bakes that release from Packagist and feeds it forward. `scripts/smoke-shape.ps1` takes `-Oven` and `-FeedFrom` to match.
 - Added: the Laravel shapes ship skeleton feature tests (`tests/Feature/SkeletonTest.php`, Pest, next to the starter's example tests): `/up` answers 200, the home page answers 200 for a guest (the Blade page, the built Vue island, or the Inertia `Home` component), a guest at `/dashboard` goes to the sign-in flow, the dashboard renders for a signed-in user after SESAME's fake sign-in (with the islands view's `data-vue-island="counter"` island and the Inertia `Dashboard` component checked too), a missing page answers 404, and `UserResolver::refreshUser()` turns a stored user array back into the `User` by username, or `null` when the username no longer exists. Each baked Laravel suite grows from two tests to nine, and the proof table quotes the new counts.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-15)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-16)
 
 - Changed: the front page's deploy layer (`deploy/`) runs Squire's kit 0.5.0 (was 0.4.0): `.squire/base-fallback.Dockerfile` and `scripts/parity.ps1` take the new templates, so `squire init --check` passes. `site/assets/stack-env.js` takes the stack's one copy, with bindingless catch blocks.
 - Changed: The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived copy.
@@ -378,7 +386,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Changed: new apps in every shape require PROCTOR `^0.6` (was `^0.4`). The Laravel shapes' `composer proctor` script is now plain `proctor check`: PROCTOR 0.6 refuses `--policy` in CI unless the job sets `PROCTOR_ALLOW_OVERRIDES=1`, and without the option it still reads CREED's released policy from `vendor/waynestate/creed` on its own. PROCTOR 0.6 also fails `composer-audit` when the app has no `composer.lock` or Composer is not on `PATH`; every baked pipeline installs first, so a baked app passes as before.
 - Changed: the smoke gate reads the Inertia `Home` and `Dashboard` pages from Inertia 3's JSON page element, and `tests/StackPinsTest.php` keeps the PROCTOR and Inertia lines, the plain `proctor check` script and the `data-inertia` title from slipping back.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-13)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-14)
 
 - Fixed: the Inertia shape's progress bar wears its styles again. Inertia injects them in an inline `<style>`, and HELMET's CSP admits one only with the request's nonce, so the browser refused it on every page ("Refused to apply inline style") and the bar ran unstyled. `resources/js/app.ts` now reads the nonce from the pre-paint script's `nonce` property and hands it to Inertia 3's new `nonce` option, which stamps it on everything Inertia injects; no CSP is loosened.
 - Fixed: the Laravel templates' `UserResolver` lists its interfaces in Pint's order (`RefreshesUser` before `UserResolverContract`), so a freshly baked app passes its own `pint --test` on the first run instead of failing `composer ci`.
@@ -407,7 +415,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Added: the raw template ships Pinstripe's coding standard: `pint.json` (the per preset, with the fetched `public/wayne-ui.php` kept out and `vendor` excluded) and `phpstan.neon` (Pinstripe's raw preset, level 8 over `src/` and `public/`), `waynestate/pinstripe` in require-dev with the extension-installer plugin allowed, and `lint`, `fix` and `analyse` scripts, so `composer ci` runs test, lint, analyse, proctor and audit in that order.
 - Added: the front page's main nav links the docs site.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-16)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-17)
 
 - Changed: the Inertia shape draws with WayneUI instead of the Tailwind starter kit, the same wiring WELD ships. `@waynestate/wayne-ui-css` and `@waynestate/wayne-ui-vue` 2.0.8 are pinned exactly; every page wears WayneUI's app bar (shield, theme toggle), the sidebar that becomes a focus-trapping drawer on phones, breadcrumbs, cards and footer; a pre-paint script under HELMET's nonce stops the dark-mode flash; Ziggy's client comes from the `ziggy-js` npm package. The home page and the dashboard are new, in WayneUI's components and tokens. `eslint.config.js` refuses `components/ui` imports and the kit's helper packages, `.prettierrc` is the stack's, and a `frontend` CI job runs lint, Prettier, vue-tsc and the build.
 - Changed: the Laravel shapes (Blade, Blade + Vue, Inertia) generate apps on Pest 4 (`tests/Pest.php`, a Pest example test, `composer test` and `composer ci` run Pest, PHPUnit tests unchanged, tests read `.env`, or `.env.example` when there is no `.env`); the raw shape is unchanged.
@@ -423,7 +431,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Removed: from the Inertia shape, `tailwind.config.js`, `cn()` (`resources/js/lib/utils.ts`), `tailwindcss`, `autoprefixer`, `tailwind-merge`, `clsx`, `lucide-vue-next`, `@vueuse/core`, `prettier-plugin-tailwindcss`, the Bunny Fonts link and the ten kit components they served.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-14)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-15)
 
 - Fixed: `--sail` apps answer 200 on `/` and `/up` when the checkout is one Sail's `sail` user cannot write (a Windows drive under Docker Desktop, or files a root container wrote). Every page was a 500 naming `tempnam()`, because Blade could not write `storage/framework/views`. The compose file's entrypoint now gives the `sail` user its `WWWUSER` uid first (so a `sail artisan` run the moment `sail up -d` returns no longer runs as the image's uid 1337 and leaves a log file the server cannot append to), opens the app's files to that user only when it cannot write them (`vendor/`, `node_modules/` and `.git` untouched), then starts Sail as usual.
 - Fixed: `--docker` apps with a vite service (Blade + Vue, Inertia) serve `/` on the first `composer dev-up`. Nothing installed `node_modules`, so the vite service exited with `vite: not found` and `/` was a 500 (`Vite manifest not found`). The service now runs `npm install` when Vite is missing, then `npm run dev`.
@@ -458,7 +466,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Added: generated apps ship ADVISOR by default. `waynestate/advisor` lands in `require-dev` (raw template and the laravel-blade overlay), `.mcp.json` is git-ignored, the README gains an "ADVISOR" section, and the Next steps print `php vendor/bin/advisor install --client=claude --write`. `--no-advisor` skips all of it and records the choice in the manifest.
 - Added: the smoke gate (`scripts/smoke-shape.sh`, `scripts/smoke-shape.ps1`, `scripts/smoke.Dockerfile`) bakes a shape with this checkout's own CLI and runs the generated app's own checks; CI runs one job per shape, all `allow_failure: true` until seen green once.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-17)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-18)
 
 - Changed: `--name` on the Laravel bakes reaches every place WELD applies it by hand: `composer.json`'s `name` becomes `app/<slug>` (an application is not a published package) with the description reading `"<name>, a Wayne State app baked from Sourdough."`, `.env.example`'s `APP_NAME` carries the app name (quoted when it holds a space), and the `config/app.php` default follows it.
 - Changed: the raw template pins WayneUI 2.0.8 (`https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php`) instead of fetching the floating `main` branch copy.
@@ -473,7 +481,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - Changed: docs and package metadata name the previous server as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.
 - Changed: the front page tells the truth about the shapes. The Laravel + Blade, Laravel + Blade + Vue islands and Laravel + Inertia/Vue loaves come out of the oven with their real commands; the hero, the rack note and the two agent prompts name the four that bake in 0.1; and WELD reads as the Inertia/Vue shape already built from Sourdough, not the other starter. Only raw PHP with Vue stays proofing.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-15)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-16)
 
 - Fixed: the laravel-inertia bake drops the skeleton leftovers before the manifest is written: `vite.config.js` (next to the overlay's `vite.config.ts` it breaks `npm run build`), the dead `resources/js/app.js` stub, and `resources/views/welcome.blade.php` (no route renders it); the manifest no longer lists a file that is gone.
 - Fixed: `php artisan oracle:check` finds the kit where it lives, in both the laravel-blade and the laravel-inertia templates: `oracle-check.php` at the app root (Squire's Laravel layout) first, then `deploy/oracle-check.php` (WELD's home).
@@ -491,14 +499,14 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - Added: agent-ready site (prompt blocks, Markdown twins, llms.txt), from Squire's kit.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-18)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-19)
 
 - The Squire template copy in `templates/squire/` now comes from the `waynestate/squire` Composer package (new dev dependency, `^0.2`) instead of a Squire checkout. `composer squire-copy:sync` rewrites the copy from `vendor/waynestate/squire`, and `composer squire-copy:check` (now part of `composer ci`) exits 1 when the committed copy has drifted. The refresh brings Squire 0.2.0's deploy files: `scripts/release.sh` gains the `SQUIRE_PROCTOR=enforce` handling, and the `static` target joins the catalog. Fresh flour, straight from the mill.
 - Changed: project names written as words except acronyms.
 - Changed: generated apps require SESAME ^0.2 (Entra sign-in).
 - Changed: the Squire copy comes from Squire 0.3.0.
 
-### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-16)
+### Fixed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#fixed-17)
 
 - Fixed: `--laravel --inertia` is accepted.
 - Fixed: stale capability claims in the site and README.
@@ -515,13 +523,13 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 
 - `sourdough new` validates the app name before writing anything: it must start with a letter or number and use only letters, numbers, spaces, dots, dashes and underscores, at most 63 characters (`RawGenerator::assertValidName`). Hostile names (quotes, backslashes, newlines, NUL bytes, placeholders, path traversal, overlong or empty names) are refused with exit 1 and write nothing.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-19)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-20)
 
 - The raw template now requires HELMET `^0.2` and PROCTOR `^0.2`, so `sourdough new` installs the current stack releases instead of the 0.1 line. SESAME stays at `^0.1` until it cuts 0.2.
 
 ## 0.1.1 (2026-10-29) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#0-1-1-2026-10-29)
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-20)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-21)
 
 - PHPStan and Pint now take their settings from Pinstripe (`waynestate/pinstripe` ^0.1) instead of a hand copy: `phpstan.neon` includes the raw preset, and `pint.json` extends the per preset. Same cut, off the rack.
 
@@ -532,7 +540,7 @@ The first stable release. A bake needs no change; `sourdough feed` carries the t
 - The raw app now installs SQUIRE's deploy files from a checked copy at `templates/squire/`: `build.sh`, `deployments/001-first-release.sh`, `scripts/release.sh`, `scripts/parity.sh`, `scripts/parity.ps1`, `health.php`, `public/up.php`, `docker-compose.squire.yml`, `.env.squire.example`, and the `.squire/` build context. SQUIRE owns them; Sourdough copies them as-is and records them in the manifest.
 - `composer squire-copy:check`: verify that `templates/squire/` still matches a fresh export from the SQUIRE checkout (`SQUIRE_PATH`, default `/squire`). Skips with exit 0 when no checkout is mounted.
 
-### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-21)
+### Changed [#](https://sourdough.apps.wayne.edu/docs/changelog.html#changed-22)
 
 - Refreshed the SQUIRE template copy in `templates/squire/` from e66f07b to 2a893c0: the Vue layer's `.npmrc` and `docker-compose.squire.yml` joined the batch. Fresh flour, same recipe.
 
