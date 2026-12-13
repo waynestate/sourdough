@@ -115,6 +115,22 @@ final class LaravelBladeVueGeneratorTest extends TestCase
         self::assertSame('^8.3', $composer['require']['php']);
     }
 
+    /**
+     * The islands layer has no composer.overlay.json of its own, so the
+     * blade overlay's wiring lands as-is: PHPStan runs through Pinstripe's
+     * wrapper, which strips secret-looking environment variables before the
+     * analysis, so a token exported in the shell never lands in PHPStan's
+     * container cache (P-2345).
+     */
+    public function testGeneratedComposerRunsPinstripePhpStan(): void
+    {
+        $target = $this->generate();
+        $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertContains('pinstripe-phpstan analyse --memory-limit=1G', $composer['scripts']['ci']);
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/pinstripe']);
+    }
+
     public function testShipsPestInheritedFromTheBladeOverlay(): void
     {
         $target = $this->generate();

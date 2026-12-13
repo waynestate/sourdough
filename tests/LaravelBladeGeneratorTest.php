@@ -76,7 +76,7 @@ final class LaravelBladeGeneratorTest extends TestCase
         self::assertSame('^3.13', $composer['require-dev']['larastan/larastan']);
         self::assertSame('^0.4', $composer['require-dev']['waynestate/advisor']);
         self::assertSame('^0.1.8', $composer['require-dev']['waynestate/creed']);
-        self::assertSame('^0.4', $composer['require-dev']['waynestate/pinstripe']);
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/pinstripe']);
         self::assertSame('^1.1', $composer['require-dev']['waynestate/proctor']);
         // ...and Pest is the test runner for new tests...
         self::assertSame('^4.0', $composer['require-dev']['pestphp/pest']);
@@ -86,7 +86,7 @@ final class LaravelBladeGeneratorTest extends TestCase
         self::assertContains('pest', $composer['scripts']['ci']);
         self::assertNotContains('phpunit', $composer['scripts']['ci']);
         self::assertSame('pest', $composer['scripts']['test']);
-        self::assertContains('phpstan analyse --memory-limit=1G', $composer['scripts']['ci']);
+        self::assertContains('pinstripe-phpstan analyse --memory-limit=1G', $composer['scripts']['ci']);
         self::assertSame(
             'proctor check',
             $composer['scripts']['proctor'],
@@ -112,6 +112,20 @@ final class LaravelBladeGeneratorTest extends TestCase
         // The skeleton's own packages survive the merge.
         self::assertSame('^13.17', $composer['require']['laravel/framework']);
         self::assertSame('^8.3', $composer['require']['php']);
+    }
+
+    /**
+     * PHPStan runs through Pinstripe's wrapper, which strips secret-looking
+     * environment variables before the analysis, so a token exported in the
+     * shell never lands in PHPStan's container cache (P-2345).
+     */
+    public function testGeneratedComposerRunsPinstripePhpStan(): void
+    {
+        $target = $this->generate();
+        $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertContains('pinstripe-phpstan analyse --memory-limit=1G', $composer['scripts']['ci']);
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/pinstripe']);
     }
 
     public function testShipsPestForNewTests(): void

@@ -441,10 +441,24 @@ final class RawGeneratorTest extends TestCase
 
         self::assertSame('phpunit', $composer['scripts']['test']);
         self::assertSame('pint --test', $composer['scripts']['lint']);
-        self::assertSame('phpstan analyse', $composer['scripts']['analyse']);
+        self::assertSame('pinstripe-phpstan analyse', $composer['scripts']['analyse']);
         self::assertSame('proctor check', $composer['scripts']['proctor']);
         self::assertSame(['@test', '@lint', '@analyse', '@proctor', 'composer audit'], $composer['scripts']['ci']);
         self::assertArrayHasKey('scripts-descriptions', $composer);
+    }
+
+    /**
+     * PHPStan runs through Pinstripe's wrapper, which strips secret-looking
+     * environment variables before the analysis, so a token exported in the
+     * shell never lands in PHPStan's container cache (P-2345).
+     */
+    public function testGeneratedComposerRunsPinstripePhpStan(): void
+    {
+        $target = $this->generateFromRealTemplate();
+        $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertSame('pinstripe-phpstan analyse', $composer['scripts']['analyse']);
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/pinstripe']);
     }
 
     public function testBakedGitlabCiPinsPreflightToTheReleaseSha(): void

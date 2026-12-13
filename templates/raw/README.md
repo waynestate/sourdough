@@ -72,7 +72,9 @@ The app ships with Pinstripe's coding standard wired in. After
 
 - `composer lint` checks the code style with Pint, on the per preset.
   `composer fix` applies the fixes instead.
-- `composer analyse` runs PHPStan at level 8 over `src/` and `public/`.
+- `composer analyse` runs PHPStan at level 8 over `src/` and `public/`,
+  through Pinstripe's `pinstripe-phpstan`, which leaves secret-looking
+  environment variables out so no token gets baked into PHPStan's cache.
 
 `stubs/wayne-ui.php` tells PHPStan about the run-time WayneUI functions,
 which come from the fetched `public/wayne-ui.php` and are not in the

@@ -29,7 +29,7 @@
         "pestphp/pest-plugin-laravel": "^4.0",
         "waynestate/advisor": "^0.4",
         "waynestate/creed": "^0.1.8",
-        "waynestate/pinstripe": "^0.4",
+        "waynestate/pinstripe": "^1.1",
         "waynestate/proctor": "^1.1"
     },
     "scripts": {
@@ -38,7 +38,7 @@
             "@composer validate --strict",
             "pest",
             "pint --test",
-            "phpstan analyse --memory-limit=1G",
+            "pinstripe-phpstan analyse --memory-limit=1G",
             "@composer audit"
         ],
         "lint:gitlab": "pint --test --format=gitlab > pint-codequality.json",

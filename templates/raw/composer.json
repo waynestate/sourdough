@@ -18,7 +18,7 @@
     "require-dev": {
         "phpunit/phpunit": "^11.5",
         "waynestate/advisor": "^0.4",
-        "waynestate/pinstripe": "^0.4",
+        "waynestate/pinstripe": "^1.1",
         "waynestate/proctor": "^1.1"
     },
     "config": {
@@ -45,7 +45,7 @@
         ],
         "lint": "pint --test",
         "fix": "pint",
-        "analyse": "phpstan analyse",
+        "analyse": "pinstripe-phpstan analyse",
         "proctor": "proctor check",
         "ci": [
             "@test",
@@ -60,7 +60,7 @@
         "serve": "Start the local dev server on http://localhost:8000 with APP_ENV=local and SESAME_FAKE_ALLOWED=true, so SESAME uses its fake driver.",
         "lint": "Check the code style with Pint (Pinstripe's per preset).",
         "fix": "Fix the code style with Pint (Pinstripe's per preset).",
-        "analyse": "Analyse the code with PHPStan (Pinstripe's raw preset, level 8).",
+        "analyse": "Analyse the code with PHPStan (Pinstripe's raw preset, level 8), through pinstripe-phpstan so secret-looking environment variables stay out of its cache.",
         "proctor": "Run PROCTOR's stack checks against the app.",
         "ci": "Run the full local gate: tests, Pint, PHPStan, PROCTOR and composer audit."
     },

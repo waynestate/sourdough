@@ -28,7 +28,7 @@
         "league/commonmark": "^2.10",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
-        "waynestate/pinstripe": "^0.4"
+        "waynestate/pinstripe": "^1.1"
     },
     "config": {
         "allow-plugins": {
@@ -73,7 +73,7 @@
         "test": "phpunit",
         "lint": "pint --test",
         "fix": "pint",
-        "analyse": "phpstan analyse --memory-limit=1G",
+        "analyse": "pinstripe-phpstan analyse --memory-limit=1G",
         "squire-copy:sync": "php bin/sync-squire",
         "squire-copy:check": "php bin/sync-squire --check",
         "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",

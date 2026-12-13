@@ -110,6 +110,22 @@ final class RawVueGeneratorTest extends TestCase
         self::assertStringContainsString('needs both set by hand', $readme);
     }
 
+    /**
+     * The Vue overlay ships no composer.json of its own, so the raw
+     * template's wiring lands as-is: PHPStan runs through Pinstripe's
+     * wrapper, which strips secret-looking environment variables before the
+     * analysis, so a token exported in the shell never lands in PHPStan's
+     * container cache (P-2345).
+     */
+    public function testGeneratedComposerRunsPinstripePhpStan(): void
+    {
+        $target = $this->generate();
+        $composer = json_decode((string) file_get_contents($target . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertSame('pinstripe-phpstan analyse', $composer['scripts']['analyse']);
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/pinstripe']);
+    }
+
     public function testWiresWayneUiFromThePinnedVuePackageAndTheLayeredDist(): void
     {
         $target = $this->generate();

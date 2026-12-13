@@ -39,11 +39,11 @@ final class PinstripeRawTest extends TestCase
         $target = $this->bakeApp();
         $composer = $this->readJson($target . '/composer.json');
 
-        self::assertSame('^0.4', $composer['require-dev']['waynestate/pinstripe']);
+        self::assertSame('^1.1', $composer['require-dev']['waynestate/pinstripe']);
         self::assertTrue($composer['config']['allow-plugins']['phpstan/extension-installer']);
         self::assertSame('pint --test', $composer['scripts']['lint']);
         self::assertSame('pint', $composer['scripts']['fix']);
-        self::assertSame('phpstan analyse', $composer['scripts']['analyse']);
+        self::assertSame('pinstripe-phpstan analyse', $composer['scripts']['analyse']);
         self::assertSame(['@test', '@lint', '@analyse', '@proctor', 'composer audit'], $composer['scripts']['ci']);
         self::assertArrayHasKey('lint', $composer['scripts-descriptions']);
         self::assertArrayHasKey('analyse', $composer['scripts-descriptions']);

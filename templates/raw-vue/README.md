@@ -97,7 +97,9 @@ The app ships with Pinstripe's coding standard wired in. After
 
 - `composer lint` checks the code style with Pint, on the per preset.
   `composer fix` applies the fixes instead.
-- `composer analyse` runs PHPStan at level 8 over `src/` and `public/`.
+- `composer analyse` runs PHPStan at level 8 over `src/` and `public/`,
+  through Pinstripe's `pinstripe-phpstan`, which leaves secret-looking
+  environment variables out so no token gets baked into PHPStan's cache.
 
 `composer ci` runs the test suite (including `tests/ViteTest.php`), both
 checks, PROCTOR and `composer audit`, in that order. A well-kneaded starter
