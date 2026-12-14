@@ -11,7 +11,7 @@ From a machine where `sourdough` is installed (see [Install](../install.md)), ba
 
 1. Scaffold the app.
 
-   ```
+   ```sh
    sourdough new my-app
    ```
 
@@ -23,7 +23,7 @@ From a machine where `sourdough` is installed (see [Install](../install.md)), ba
 
    From inside `my-app/`:
 
-   ```
+   ```sh
    composer ci
    ```
 

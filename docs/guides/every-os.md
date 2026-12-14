@@ -23,25 +23,25 @@ Windows gets PowerShell (`.ps1`), which never needs bash or WSL. Linux and macOS
 
 PowerShell's execution policy decides which script files it runs. Microsoft calls it defense in depth, not a security boundary. On a Windows client where nobody has set a policy, the effective policy is `Restricted`: PowerShell runs commands you type but no script files at all, so `scripts\your-script.ps1` in your own app fails with "running scripts is disabled on this system". See what is set, scope by scope:
 
-```
+```powershell
 Get-ExecutionPolicy -List
 ```
 
 If every scope says `Undefined`, set `RemoteSigned` for your own account. It needs no administrator and changes nothing for anyone else:
 
-```
+```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 `RemoteSigned` runs scripts written on your computer and asks for a signature only on files marked as downloaded from the internet. If you got the app as a zip from a browser, its scripts carry that mark; read them, then clear it:
 
-```
+```powershell
 Get-ChildItem -Recurse -Filter *.ps1 | Unblock-File
 ```
 
 To run one script without changing any setting, start it in a PowerShell of its own, for that run only:
 
-```
+```powershell
 powershell -ExecutionPolicy RemoteSigned -File scripts\your-script.ps1
 ```
 

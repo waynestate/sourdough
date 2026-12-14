@@ -141,7 +141,7 @@ Every bake also writes `.squire.json`, the record `squire init` keeps in an app:
 
 When Squire's templates change, regenerate the copy from a Squire checkout, then verify it:
 
-```
+```sh
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --check
 ```

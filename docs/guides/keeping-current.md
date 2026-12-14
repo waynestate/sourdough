@@ -173,7 +173,7 @@ Copier's `copier check-update` is the same idea: `--quiet` makes it exit 2 when 
 
 Feed needs a manifest. An app without one gets exit `2`, with the way in: `sourdough adopt <dir> --shape <shape>` (ADR-0014). Adopt bakes the shape fresh, compares the app with it file by file, and writes the manifest the app would have had: files that match become `managed`, files that differ stay `yours` and are never touched, and files the app lacks arrive with the first feed. [Adopt an existing app](./adopt.md) walks through it, from picking the shape to the first feed.
 
-```
+```sh
 sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
 git add .sourdough && git commit -m "Adopt with Sourdough 1.2.7"

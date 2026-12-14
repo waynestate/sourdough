@@ -21,7 +21,7 @@ Every loaf gets proofed before it ships. Checks: `composer ci` (the same command
 
 ## Install
 
-```
+```sh
 composer global require waynestate/sourdough
 ```
 
@@ -29,13 +29,13 @@ After `composer global require`, the `sourdough` command lives in `composer glob
 
 ## First run
 
-```
+```sh
 sourdough new my-app
 ```
 
 Expected: exit code `0` (done), a `my-app` directory holding a Wayne State app with the stack wired in, and Next steps printed for it. Then run the app's own gate from inside `my-app/`:
 
-```
+```sh
 composer ci
 ```
 
