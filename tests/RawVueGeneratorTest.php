@@ -133,8 +133,8 @@ final class RawVueGeneratorTest extends TestCase
 
         self::assertSame('my-cool-app', $package['name']);
         // The same pins as the Inertia template's front end.
-        self::assertSame('2.0.8', $package['dependencies']['@waynestate/wayne-ui-css']);
-        self::assertSame('2.0.8', $package['dependencies']['@waynestate/wayne-ui-vue']);
+        self::assertSame('2.1.0', $package['dependencies']['@waynestate/wayne-ui-css']);
+        self::assertSame('2.1.0', $package['dependencies']['@waynestate/wayne-ui-vue']);
         self::assertSame('^3.5.13', $package['dependencies']['vue']);
         self::assertSame('^6.4.1', $package['dependencies']['vite']);
         self::assertArrayNotHasKey('laravel-vite-plugin', $package['dependencies']);

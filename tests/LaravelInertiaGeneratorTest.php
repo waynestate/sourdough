@@ -632,8 +632,8 @@ final class LaravelInertiaGeneratorTest extends TestCase
         $package = json_decode((string) file_get_contents($target . '/package.json'), true);
         $deps = array_merge($package['dependencies'] ?? [], $package['devDependencies'] ?? []);
 
-        self::assertSame('2.0.8', $deps['@waynestate/wayne-ui-css'] ?? null);
-        self::assertSame('2.0.8', $deps['@waynestate/wayne-ui-vue'] ?? null);
+        self::assertSame('2.1.0', $deps['@waynestate/wayne-ui-css'] ?? null);
+        self::assertSame('2.1.0', $deps['@waynestate/wayne-ui-vue'] ?? null);
         foreach (['tailwindcss', 'tailwind-merge', 'clsx', 'lucide-vue-next', 'prettier-plugin-tailwindcss', 'autoprefixer'] as $gone) {
             self::assertArrayNotHasKey($gone, $deps, $gone);
         }
