@@ -8,8 +8,8 @@
 <meta name="description" content="Every sourdough command and option, from sourdough new&#039;s flags to sourdough manifest --check, sourdough adopt, sourdough feed and sourdough check, with their exit codes.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="commands.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -213,7 +213,7 @@
 <p>After generation the Next steps point at <code>composer playbook</code>. <code>--playbook</code> is kept for compatibility and changes nothing; <code>--no-playbook</code> skips all of it. The two flags together are refused with exit <code>1</code>.</p>
 <h3 id="advisor-wiring">ADVISOR <span class="docs-heading-tail"><span>wiring</span><a class="docs-heading-link" aria-label="Link to this section" href="#advisor-wiring">#</a></span></h3>
 <p>Generated apps ship with ADVISOR wired in by default: <code>waynestate/advisor</code> lands in <code>require-dev</code>, <code>.mcp.json</code> is git-ignored (a client config starts a program for whoever opens the project), and the README gains an &quot;ADVISOR&quot; section. The Next steps print the install line once dependencies are in:</p>
-<pre tabindex="0"><code>php vendor/bin/advisor install --client=claude --write
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">php</span> vendor/bin/advisor install <span class="hl-attribute">--client=claude --write</span>
 </code></pre>
 <p><code>--no-advisor</code> skips all of it.</p>
 <p>The three Laravel shapes also ship Laravel Boost as a dev-only tool, whatever the ADVISOR answer: <code>laravel/boost</code> in <code>require-dev</code>, a guarded <code>composer boost-update</code> after <code>composer update</code>, a <code>.gitignore</code> block for what <code>php artisan boost:install</code> writes (<code>/.mcp.json</code>, <code>/boost.json</code>, <code>/CLAUDE.md</code>, <code>/AGENTS.md</code>, <code>/.claude/skills/</code>, <code>/.junie/</code>), the stack's guidelines and two starter rules in <code>.ai/</code>, and <code>tests/Feature/BoostDevOnlyTest.php</code>. ADVISOR complements Boost: Boost knows Laravel, ADVISOR knows the stack. See <a href="../guides/laravel.html#laravel-boost-dev-only">Laravel Boost, dev only</a>.</p>
@@ -548,35 +548,35 @@ Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security
 <h3 id="json"><span class="docs-heading-tail"><span>JSON</span><a class="docs-heading-link" aria-label="Link to this section" href="#json">#</a></span></h3>
 <p><code>--json</code> prints one object with sorted keys: <code>dir</code>, <code>dry_run</code>, <code>exit</code>, <code>files</code>, <code>name</code>, <code>notes</code>, <code>shape</code>, <code>sourdough_version</code> and <code>summary</code>. <code>files</code> lists every template path, <code>match</code> included, sorted and never folded, as <code>{path, status, detail}</code>; <code>summary</code> counts each status.</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;dir&quot;: &quot;/srv/apps/course-finder&quot;,
-    &quot;dry_run&quot;: true,
-    &quot;exit&quot;: 0,
-    &quot;files&quot;: [
+    <span class="hl-property">&quot;dir&quot;</span>: <span class="hl-string">&quot;/srv/apps/course-finder&quot;</span>,
+    <span class="hl-property">&quot;dry_run&quot;</span>: <span class="hl-constant">true</span>,
+    <span class="hl-property">&quot;exit&quot;</span>: <span class="hl-constant">0</span>,
+    <span class="hl-property">&quot;files&quot;</span>: [
         {
-            &quot;path&quot;: &quot;.env.example&quot;,
-            &quot;status&quot;: &quot;seeded&quot;,
-            &quot;detail&quot;: &quot;yours, as in every Sourdough app&quot;
+            <span class="hl-property">&quot;path&quot;</span>: <span class="hl-string">&quot;.env.example&quot;</span>,
+            <span class="hl-property">&quot;status&quot;</span>: <span class="hl-string">&quot;seeded&quot;</span>,
+            <span class="hl-property">&quot;detail&quot;</span>: <span class="hl-string">&quot;yours, as in every Sourdough app&quot;</span>
         },
         {
-            &quot;path&quot;: &quot;build.sh&quot;,
-            &quot;status&quot;: &quot;match&quot;,
-            &quot;detail&quot;: &quot;same as the template: Sourdough keeps it current&quot;
+            <span class="hl-property">&quot;path&quot;</span>: <span class="hl-string">&quot;build.sh&quot;</span>,
+            <span class="hl-property">&quot;status&quot;</span>: <span class="hl-string">&quot;match&quot;</span>,
+            <span class="hl-property">&quot;detail&quot;</span>: <span class="hl-string">&quot;same as the template: Sourdough keeps it current&quot;</span>
         },
         {
-            &quot;path&quot;: &quot;phpstan.neon&quot;,
-            &quot;status&quot;: &quot;missing&quot;,
-            &quot;detail&quot;: &quot;the next sourdough feed adds it&quot;
+            <span class="hl-property">&quot;path&quot;</span>: <span class="hl-string">&quot;phpstan.neon&quot;</span>,
+            <span class="hl-property">&quot;status&quot;</span>: <span class="hl-string">&quot;missing&quot;</span>,
+            <span class="hl-property">&quot;detail&quot;</span>: <span class="hl-string">&quot;the next sourdough feed adds it&quot;</span>
         }
     ],
-    &quot;name&quot;: &quot;course-finder&quot;,
-    &quot;notes&quot;: [],
-    &quot;shape&quot;: &quot;raw&quot;,
-    &quot;sourdough_version&quot;: &quot;1.2.7&quot;,
-    &quot;summary&quot;: {
-        &quot;match&quot;: 33,
-        &quot;missing&quot;: 1,
-        &quot;seeded&quot;: 2,
-        &quot;yours&quot;: 0
+    <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;course-finder&quot;</span>,
+    <span class="hl-property">&quot;notes&quot;</span>: [],
+    <span class="hl-property">&quot;shape&quot;</span>: <span class="hl-string">&quot;raw&quot;</span>,
+    <span class="hl-property">&quot;sourdough_version&quot;</span>: <span class="hl-string">&quot;1.2.7&quot;</span>,
+    <span class="hl-property">&quot;summary&quot;</span>: {
+        <span class="hl-property">&quot;match&quot;</span>: <span class="hl-constant">33</span>,
+        <span class="hl-property">&quot;missing&quot;</span>: <span class="hl-constant">1</span>,
+        <span class="hl-property">&quot;seeded&quot;</span>: <span class="hl-constant">2</span>,
+        <span class="hl-property">&quot;yours&quot;</span>: <span class="hl-constant">0</span>
     }
 }
 </code></pre>

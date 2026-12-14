@@ -8,8 +8,8 @@
 <meta name="description" content="Bake your first app with sourdough new, follow its Next steps, and run the app&#039;s own checks.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="quick-start.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -45,7 +45,7 @@
 <ol>
 <li>
 <p>Scaffold the app.</p>
-<pre tabindex="0"><code>sourdough new my-app
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> new my-app
 </code></pre>
 <p>Expected: exit code <code>0</code> (done). The <code>my-app</code> directory appears with a Wayne State app in it: SESAME (auth), HELMET (baseline runtime), PROCTOR (checks), and the Preflight CI components already wired in. Sourdough prints Next steps for the new app.</p>
 <p>Not sure which flags you want? The order counter on the <a rel="noopener" href="https://sourdough.apps.wayne.edu/#order">front page</a> writes the command for a shape, an oven and a name, with the same plan and Next steps this command prints. Its &quot;Copy a link to this order&quot; button gives you a link to send a coworker, and the link opens the counter on the same order.</p>
@@ -53,7 +53,7 @@
 <li>
 <p>Run the app's own checks.</p>
 <p>From inside <code>my-app/</code>:</p>
-<pre tabindex="0"><code>composer ci
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> ci
 </code></pre>
 <p>Expected: exit code <code>0</code>. A freshly baked app passes its own <code>composer ci</code> on the first run.</p>
 </li>

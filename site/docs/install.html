@@ -8,8 +8,8 @@
 <meta name="description" content="Install Sourdough with composer global require, or scaffold a project without installing it with composer create-project.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="install.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -62,13 +62,13 @@
 <p>Where the code lives: the canonical repository is <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/sourdough">enterprise-apps/sourdough</a> on git.wayne.edu. Open issues and merge requests there; tags are made there, by the maintainer, with an approver. GitHub (<a rel="noopener" href="https://github.com/waynestate/sourdough">waynestate/sourdough</a>) is a read-only push mirror of it: nobody pushes to it, and Packagist reads from it. git.wayne.edu is the starter culture now; GitHub is the slice Packagist eats.</p>
 <h2 id="install-1"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-1">#</a></span></h2>
 <p>Two ways in: install the <code>sourdough</code> command on your machine, or scaffold without installing.</p>
-<div class="docs-tabs" data-tabs="composer global require|composer create-project"><div class="docs-tabs__panel" data-tab-label="composer global require"><p class="docs-tabs__label">composer global require</p><pre tabindex="0"><code class="language-bash">composer global require waynestate/sourdough
+<div class="docs-tabs" data-tabs="composer global require|composer create-project"><div class="docs-tabs__panel" data-tab-label="composer global require"><p class="docs-tabs__label">composer global require</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> global require waynestate/sourdough
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="composer create-project"><p class="docs-tabs__label">composer create-project</p><pre tabindex="0"><code class="language-bash">composer create-project waynestate/sourdough
+<div class="docs-tabs__panel" data-tab-label="composer create-project"><p class="docs-tabs__label">composer create-project</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> create-project waynestate/sourdough
 </code></pre></div></div>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p>After <code>composer global require</code>, the <code>sourdough</code> command lives in <code>composer global config bin-dir --absolute</code>; put that directory on your PATH.</p></aside>
 <h2 id="verify"><span class="docs-heading-tail"><span>Verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#verify">#</a></span></h2>
-<pre tabindex="0"><code class="language-bash">sourdough --version
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> <span class="hl-attribute">--version</span>
 </code></pre>
 <p>Expected:</p>
 <pre tabindex="0"><code>Sourdough 1.2.7

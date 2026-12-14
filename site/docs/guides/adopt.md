@@ -24,7 +24,7 @@ WELD is not adopted yet: it was built by hand and checks its drift against a fre
 
 Adopt only runs inside a git repository, on a clean tree, so the adoption is one commit you can review and `git revert` can take back. An app that is not in git yet:
 
-```
+```sh
 git init
 git add -A
 git commit -m "Before Sourdough"
@@ -70,7 +70,7 @@ note: 2 files differ where the template writes the app name; if the app goes by 
 
 ## Look first [#](https://sourdough.apps.wayne.edu/docs/guides/adopt.html#look-first)
 
-```
+```sh
 sourdough adopt --shape raw --dry-run
 ```
 
@@ -135,7 +135,7 @@ A vendored Squire kit gets a note too. When `.squire.json` says an older kit tha
 
 ## Commit the adoption [#](https://sourdough.apps.wayne.edu/docs/guides/adopt.html#commit-the-adoption)
 
-```
+```sh
 git add .sourdough
 git commit -m "Adopt with Sourdough 1.2.7"
 ```
@@ -144,7 +144,7 @@ The adoption is its own commit, so `git revert` takes it back cleanly. Commit th
 
 ## The first feed [#](https://sourdough.apps.wayne.edu/docs/guides/adopt.html#the-first-feed)
 
-```
+```sh
 sourdough feed --dry-run
 ```
 
@@ -161,7 +161,7 @@ Run sourdough feed without --dry-run to apply it.
 
 Then feed for real, on the clean tree:
 
-```
+```sh
 sourdough feed
 git status
 git diff
@@ -175,7 +175,7 @@ This is how the stack's wiring (Squire's kit, the pipeline with PROCTOR and the 
 
 When `.gitlab-ci.yml` is `yours`, the app's pipeline has no `sourdough-feed` job, so nothing warns when the app falls behind. Copy the job by hand from a fresh bake of the same shape:
 
-```
+```sh
 sourdough new ../fresh-bake --raw
 ```
 

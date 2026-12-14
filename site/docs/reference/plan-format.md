@@ -136,7 +136,7 @@ Edit it as the app grows (a new model, a new page), so it stays the record of wh
 
 Instead of choosing flags, describe what the app does and let a model plan it:
 
-```
+```sh
 sourdough new --describe "A blog with posts and comments"
 ```
 
@@ -144,13 +144,13 @@ Sourdough asks an OpenAI-compatible model for a plan, validates it against `reso
 
 To see the plan as JSON without writing anything:
 
-```
+```sh
 sourdough new --describe "A blog with posts and comments" --plan-only
 ```
 
 `--describe` stops at the plan: baking straight from a description is not built yet. Save the plan to a file and pass it with `--plan`, which bakes it:
 
-```
+```sh
 sourdough new my-app --plan plan.json
 ```
 

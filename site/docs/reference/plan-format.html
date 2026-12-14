@@ -8,8 +8,8 @@
 <meta name="description" content="The plan format behind resources/plan.schema.json, covering required and optional keys, permutations, parts, models, pages, and the .sourdough/plan.yaml every bake saves.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="plan-format.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -44,19 +44,19 @@
 <h2 id="the-plan-object">The plan <span class="docs-heading-tail"><span>object</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-plan-object">#</a></span></h2>
 <p>A plan is a small JSON object:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;permutation&quot;: &quot;raw&quot;,
-    &quot;parts&quot;: [&quot;sesame&quot;, &quot;helmet&quot;],
-    &quot;name&quot;: &quot;my-app&quot;,
-    &quot;models&quot;: [
+    <span class="hl-property">&quot;permutation&quot;</span>: <span class="hl-string">&quot;raw&quot;</span>,
+    <span class="hl-property">&quot;parts&quot;</span>: [<span class="hl-string">&quot;sesame&quot;</span>, <span class="hl-string">&quot;helmet&quot;</span>],
+    <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;my-app&quot;</span>,
+    <span class="hl-property">&quot;models&quot;</span>: [
         {
-            &quot;name&quot;: &quot;Post&quot;,
-            &quot;fields&quot;: [
-                { &quot;name&quot;: &quot;title&quot;, &quot;type&quot;: &quot;string&quot; },
-                { &quot;name&quot;: &quot;body&quot;, &quot;type&quot;: &quot;text&quot; }
+            <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;Post&quot;</span>,
+            <span class="hl-property">&quot;fields&quot;</span>: [
+                { <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;title&quot;</span>, <span class="hl-property">&quot;type&quot;</span>: <span class="hl-string">&quot;string&quot;</span> },
+                { <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;body&quot;</span>, <span class="hl-property">&quot;type&quot;</span>: <span class="hl-string">&quot;text&quot;</span> }
             ]
         }
     ],
-    &quot;pages&quot;: [&quot;/&quot;, &quot;/posts&quot;]
+    <span class="hl-property">&quot;pages&quot;</span>: [<span class="hl-string">&quot;/&quot;</span>, <span class="hl-string">&quot;/posts&quot;</span>]
 }
 </code></pre>
 <p><code>permutation</code>, <code>parts</code>, and <code>name</code> are required; <code>models</code> and <code>pages</code> are optional.</p>
@@ -196,28 +196,28 @@
 </tbody>
 </table></div>
 <p><code>--dry-run</code> and a refused bake write nothing, so they save no plan. <code>--describe</code> prints a plan and writes nothing (generation from a description is not built yet), so it saves none either; pass its plan with <code>--plan</code> and that bake saves it. The plan from the example above is saved as:</p>
-<pre tabindex="0"><code class="language-yaml"># The plan this app was baked from, saved by sourdough new (ADR-0014).
-# It matches Sourdough's plan schema, so it bakes the same shape again:
-#   sourdough new &lt;dir&gt; --plan=.sourdough/plan.yaml
-# Sourdough never rewrites it after the bake: sourdough feed and
-# sourdough manifest --check leave it alone. Commit it with the app.
+<pre tabindex="0"><code class="language-yaml"><span class="hl-comment"># The plan this app was baked from, saved by sourdough new (ADR-0014).</span>
+<span class="hl-comment"># It matches Sourdough's plan schema, so it bakes the same shape again:</span>
+<span class="hl-comment">#   sourdough new &lt;dir&gt; --plan=.sourdough/plan.yaml</span>
+<span class="hl-comment"># Sourdough never rewrites it after the bake: sourdough feed and</span>
+<span class="hl-comment"># sourdough manifest --check leave it alone. Commit it with the app.</span>
 
-permutation: raw
-parts:
+<span class="hl-property">permutation</span>: raw
+<span class="hl-property">parts</span>:
   - sesame
   - helmet
-name: my-app
-models:
-  - name: Post
-    fields:
-      - { name: title, type: string }
-      - { name: body, type: text }
-pages:
+<span class="hl-property">name</span>: my-app
+<span class="hl-property">models</span>:
+  - <span class="hl-property">name</span>: Post
+    <span class="hl-property">fields</span>:
+      - { <span class="hl-property">name</span>: title, <span class="hl-property">type</span>: string }
+      - { <span class="hl-property">name</span>: body, <span class="hl-property">type</span>: text }
+<span class="hl-property">pages</span>:
   - /
   - /posts
 </code></pre>
 <p>The keys are the plan object's, in the same order, and the comment lines are YAML comments, so the file still matches the schema (which allows no extra keys). <code>--plan</code> reads a file ending in <code>.yaml</code> or <code>.yml</code> as YAML and anything else as JSON, through the same schema, so the saved plan bakes the same loaf again:</p>
-<pre tabindex="0"><code class="language-bash">sourdough new my-app-copy --plan my-app/.sourdough/plan.yaml
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app-copy <span class="hl-attribute">--plan</span> my-app/.sourdough/plan.yaml
 </code></pre>
 <h3 id="neither-managed-nor-seeded">Neither managed nor <span class="docs-heading-tail"><span>seeded</span><a class="docs-heading-link" aria-label="Link to this section" href="#neither-managed-nor-seeded">#</a></span></h3>
 <p>The saved plan is not in the manifest. The manifest lists the files the template wrote, and the plan is not template output: it is what you asked for. Like the manifest itself and <code>.sourdough/base/</code>, it is Sourdough's record about the app, not a file of the app, so it carries neither class:</p>
@@ -228,14 +228,14 @@ pages:
 <p>Edit it as the app grows (a new model, a new page), so it stays the record of what the app is for, and commit it with the manifest.</p>
 <h2 id="getting-a-plan">Getting a <span class="docs-heading-tail"><span>plan</span><a class="docs-heading-link" aria-label="Link to this section" href="#getting-a-plan">#</a></span></h2>
 <p>Instead of choosing flags, describe what the app does and let a model plan it:</p>
-<pre tabindex="0"><code>sourdough new --describe &quot;A blog with posts and comments&quot;
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> new <span class="hl-attribute">--describe</span> <span class="hl-string">&quot;A blog with posts and comments&quot;</span>
 </code></pre>
 <p>Sourdough asks an OpenAI-compatible model for a plan, validates it against <code>resources/plan.schema.json</code>, and prints it. The model kneads the dough, but you decide when the loaf is ready to bake: if the answer is not valid JSON, does not match the schema, or the model gives up after one retry, Sourdough refuses with a message pointing you to <code>--plan=&lt;file&gt;</code> (exit <code>1</code>). You write the plan yourself and pass it in.</p>
 <p>To see the plan as JSON without writing anything:</p>
-<pre tabindex="0"><code>sourdough new --describe &quot;A blog with posts and comments&quot; --plan-only
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> new <span class="hl-attribute">--describe</span> <span class="hl-string">&quot;A blog with posts and comments&quot;</span> <span class="hl-attribute">--plan-only</span>
 </code></pre>
 <p><code>--describe</code> stops at the plan: baking straight from a description is not built yet. Save the plan to a file and pass it with <code>--plan</code>, which bakes it:</p>
-<pre tabindex="0"><code>sourdough new my-app --plan plan.json
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--plan</span> plan.json
 </code></pre>
 <p><code>--plan</code> reads the file, validates it against the schema, and continues the normal generation flow using the plan's permutation and name. A YAML plan (<code>.yaml</code> or <code>.yml</code>) works the same way, and the bake saves the plan as <a href="#the-saved-plan">the saved plan</a>.</p>
 <h3 id="model-configuration">Model <span class="docs-heading-tail"><span>configuration</span><a class="docs-heading-link" aria-label="Link to this section" href="#model-configuration">#</a></span></h3>

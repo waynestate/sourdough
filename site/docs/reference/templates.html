@@ -8,8 +8,8 @@
 <meta name="description" content="The templates Sourdough ships, from the raw base to the Laravel overlays, plus the Squire-owned deploy copy at templates/squire/.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="templates.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -118,15 +118,15 @@
 </table></div>
 <p>All five permutations bake: raw PHP since 0.1.0, the three Laravel shapes since 0.1.5 and raw PHP + Vue since 0.1.6. <code>--raw --vue</code> is the raw PHP bake with a Vue 3 front end over it: PHP answers JSON under <code>/api/</code>, Vite builds the Vue app, and <code>src/Vite.php</code> loads it from the build or the dev server.</p>
 <p>Bake commands for the five shapes:</p>
-<div class="docs-tabs" data-tabs="raw|raw + vue|laravel|laravel + vue|inertia"><div class="docs-tabs__panel" data-tab-label="raw"><p class="docs-tabs__label">raw</p><pre tabindex="0"><code class="language-bash">sourdough new my-app --raw
+<div class="docs-tabs" data-tabs="raw|raw + vue|laravel|laravel + vue|inertia"><div class="docs-tabs__panel" data-tab-label="raw"><p class="docs-tabs__label">raw</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--raw</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="raw + vue"><p class="docs-tabs__label">raw + vue</p><pre tabindex="0"><code class="language-bash">sourdough new my-app --raw --vue
+<div class="docs-tabs__panel" data-tab-label="raw + vue"><p class="docs-tabs__label">raw + vue</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--raw --vue</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="laravel"><p class="docs-tabs__label">laravel</p><pre tabindex="0"><code class="language-bash">sourdough new my-app --laravel
+<div class="docs-tabs__panel" data-tab-label="laravel"><p class="docs-tabs__label">laravel</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--laravel</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="laravel + vue"><p class="docs-tabs__label">laravel + vue</p><pre tabindex="0"><code class="language-bash">sourdough new my-app --laravel --vue
+<div class="docs-tabs__panel" data-tab-label="laravel + vue"><p class="docs-tabs__label">laravel + vue</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--laravel --vue</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="inertia"><p class="docs-tabs__label">inertia</p><pre tabindex="0"><code class="language-bash">sourdough new my-app --inertia
+<div class="docs-tabs__panel" data-tab-label="inertia"><p class="docs-tabs__label">inertia</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--inertia</span>
 </code></pre></div></div>
 <h2 id="what-each-template-carries">What each template <span class="docs-heading-tail"><span>carries</span><a class="docs-heading-link" aria-label="Link to this section" href="#what-each-template-carries">#</a></span></h2>
 <h3 id="raw"><span class="docs-heading-tail"><span>raw/</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw">#</a></span></h3>
@@ -250,8 +250,8 @@
 </tbody>
 </table></div>
 <p>When Squire's templates change, regenerate the copy from a Squire checkout, then verify it:</p>
-<pre tabindex="0"><code>php ../squire/bin/export-templates.php --to=../sourdough/templates/squire
-php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --check
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">php</span> ../squire/bin/export-templates.php <span class="hl-attribute">--to=../sourdough/templates/squire</span>
+<span class="hl-function">php</span> ../squire/bin/export-templates.php <span class="hl-attribute">--to=../sourdough/templates/squire --check</span>
 </code></pre>
 <p>Commit the refreshed copy with the Squire commit in the message, and add a CHANGELOG line.</p>
 <h2 id="rules-the-generator-applies">Rules the generator <span class="docs-heading-tail"><span>applies</span><a class="docs-heading-link" aria-label="Link to this section" href="#rules-the-generator-applies">#</a></span></h2>

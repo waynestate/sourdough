@@ -8,8 +8,8 @@
 <meta name="description" content="Describe what your app does in a sentence and let an OpenAI-compatible model plan it against the plan schema.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="describe-a-plan.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -42,23 +42,23 @@
       <article class="docs-article"><h1 id="describe-a-plan">Describe a <span class="docs-heading-tail"><span>plan</span><a class="docs-heading-link" aria-label="Link to this section" href="#describe-a-plan">#</a></span></h1>
 <p>Instead of choosing flags, describe what the app does in a sentence and let an OpenAI-compatible model plan it. This page covers the command, the model configuration, the plan format, and the steps a plan becomes; when you have a plan you trust, save it to a file and generate with <code>--plan</code>.</p>
 <h2 id="describe-it-in-a-sentence">Describe it in a <span class="docs-heading-tail"><span>sentence</span><a class="docs-heading-link" aria-label="Link to this section" href="#describe-it-in-a-sentence">#</a></span></h2>
-<pre tabindex="0"><code class="language-bash">sourdough new --describe &quot;A blog with posts and comments&quot;
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new <span class="hl-attribute">--describe</span> <span class="hl-string">&quot;A blog with posts and comments&quot;</span>
 </code></pre>
 <p>Sourdough asks an OpenAI-compatible model for a plan, validates it against <code>resources/plan.schema.json</code>, and prints it. The model kneads the dough, but you decide when the loaf is ready to bake: if the answer is not valid JSON, does not match the schema, or the model gives up after one retry, Sourdough refuses with a message pointing you to <code>--plan=&lt;file&gt;</code> (exit <code>1</code>). You write the plan yourself and pass it in.</p>
 <p>The model does the work but never gates. When an answer fails, Sourdough retries once, telling the model why the previous answer was not valid. If the second answer fails too, the command stops with:</p>
 <pre tabindex="0"><code class="language-text">The model could not produce a valid plan. Write the plan yourself and pass it with --plan=&lt;file&gt;.
 </code></pre>
 <h2 id="see-the-plan-without-writing-anything">See the plan without writing <span class="docs-heading-tail"><span>anything</span><a class="docs-heading-link" aria-label="Link to this section" href="#see-the-plan-without-writing-anything">#</a></span></h2>
-<pre tabindex="0"><code class="language-bash">sourdough new --describe &quot;A blog with posts and comments&quot; --plan-only
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new <span class="hl-attribute">--describe</span> <span class="hl-string">&quot;A blog with posts and comments&quot;</span> <span class="hl-attribute">--plan-only</span>
 </code></pre>
 <h2 id="pass-a-ready-made-plan">Pass a ready-made <span class="docs-heading-tail"><span>plan</span><a class="docs-heading-link" aria-label="Link to this section" href="#pass-a-ready-made-plan">#</a></span></h2>
 <p><code>--describe</code> stops at the plan: baking straight from a description is not built yet. Save the plan to a file and pass it with <code>--plan</code>, which bakes it:</p>
-<pre tabindex="0"><code class="language-bash">sourdough new my-app --plan plan.json
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app <span class="hl-attribute">--plan</span> plan.json
 </code></pre>
 <p><code>--plan</code> reads the file, validates it against the schema, and continues the normal generation flow using the plan's permutation and name. A file ending in <code>.yaml</code> or <code>.yml</code> is read as YAML, anything else as JSON. A missing file, or a file that does not parse or does not match the schema, is refused with the reason printed.</p>
 <h2 id="the-plan-stays-with-the-app">The plan stays with the <span class="docs-heading-tail"><span>app</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-plan-stays-with-the-app">#</a></span></h2>
 <p>The bake saves the plan in the app as <code>.sourdough/plan.yaml</code>, next to the manifest, so the app keeps a record of what it was asked to be. It is a valid plan file, so the same loaf bakes again from it:</p>
-<pre tabindex="0"><code class="language-bash">sourdough new my-app-copy --plan my-app/.sourdough/plan.yaml
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> new my-app-copy <span class="hl-attribute">--plan</span> my-app/.sourdough/plan.yaml
 </code></pre>
 <p>Sourdough never rewrites it after the bake: <code>sourdough feed</code> and <code>sourdough manifest --check</code> leave it alone, and you may edit it as the app grows. Commit it with the manifest. See <a href="../reference/plan-format.html#the-saved-plan">The saved plan</a>.</p>
 <h2 id="model-configuration">Model <span class="docs-heading-tail"><span>configuration</span><a class="docs-heading-link" aria-label="Link to this section" href="#model-configuration">#</a></span></h2>
@@ -93,19 +93,19 @@
 <h2 id="what-a-plan-looks-like">What a plan looks <span class="docs-heading-tail"><span>like</span><a class="docs-heading-link" aria-label="Link to this section" href="#what-a-plan-looks-like">#</a></span></h2>
 <p>A plan is a small JSON object:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;permutation&quot;: &quot;raw&quot;,
-    &quot;parts&quot;: [&quot;sesame&quot;, &quot;helmet&quot;],
-    &quot;name&quot;: &quot;my-app&quot;,
-    &quot;models&quot;: [
+    <span class="hl-property">&quot;permutation&quot;</span>: <span class="hl-string">&quot;raw&quot;</span>,
+    <span class="hl-property">&quot;parts&quot;</span>: [<span class="hl-string">&quot;sesame&quot;</span>, <span class="hl-string">&quot;helmet&quot;</span>],
+    <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;my-app&quot;</span>,
+    <span class="hl-property">&quot;models&quot;</span>: [
         {
-            &quot;name&quot;: &quot;Post&quot;,
-            &quot;fields&quot;: [
-                { &quot;name&quot;: &quot;title&quot;, &quot;type&quot;: &quot;string&quot; },
-                { &quot;name&quot;: &quot;body&quot;, &quot;type&quot;: &quot;text&quot; }
+            <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;Post&quot;</span>,
+            <span class="hl-property">&quot;fields&quot;</span>: [
+                { <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;title&quot;</span>, <span class="hl-property">&quot;type&quot;</span>: <span class="hl-string">&quot;string&quot;</span> },
+                { <span class="hl-property">&quot;name&quot;</span>: <span class="hl-string">&quot;body&quot;</span>, <span class="hl-property">&quot;type&quot;</span>: <span class="hl-string">&quot;text&quot;</span> }
             ]
         }
     ],
-    &quot;pages&quot;: [&quot;/&quot;, &quot;/posts&quot;]
+    <span class="hl-property">&quot;pages&quot;</span>: [<span class="hl-string">&quot;/&quot;</span>, <span class="hl-string">&quot;/posts&quot;</span>]
 }
 </code></pre>
 <p><code>permutation</code>, <code>parts</code>, and <code>name</code> are required; <code>models</code> and <code>pages</code> are optional. <code>parts</code> is a subset of <code>sesame</code>, <code>helmet</code>, <code>proctor</code>, and <code>preflight</code>.</p>

@@ -8,8 +8,8 @@
 <meta name="description" content="How Sourdough proves every loaf: the proof harness bakes each shape and each oven with the current Sourdough, installs it, runs its own suite and PROCTOR, boots it, checks the manifest and feeds the last release forward.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="proof.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -154,10 +154,10 @@
 <p>The run above closed the last failure, in all six oven runs: <strong>a 0.1.6 oven bake conflicted on <code>composer.json</code> at its first feed after a template change.</strong> 0.1.6 hashed <code>composer.json</code> before the oven's scaffold edited it, so the manifest named a version no checkout ever held: the app's file carried the scaffold's edits, and the base for a three-way merge was nowhere, not in <code>.sourdough/base/</code> (first feed) and not in the app's git history (the pre-scaffold version was never committed). While the template's <code>composer.json</code> stayed the same as 0.1.6's, the post-scaffold files matched and nothing happened; once the template's file changed (this cycle, the platform pin), feed marked both versions and stopped. Feed now rebuilds that base: it undoes the scaffold's edit to recover the pre-scaffold composer data, verifies the data against the recorded hash, and reapplies the scaffold to get the exact file the app started from. An oven app that never touched <code>composer.json</code> takes the template's as an update, and a real app edit still merges over the rebuilt base, or conflicts as before. All eleven runs pass.</p>
 <h2 id="run-it">Run <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#run-it">#</a></span></h2>
 <p>The proof harness is a pair: <code>scripts/proof.sh</code> on Linux and macOS, <code>scripts/proof.ps1</code> on Windows. Both build the smoke image (<code>scripts/smoke.Dockerfile</code>: PHP 8.6, Composer 2.11.1, Node 22, pinned) and run every bake inside it, one after another, so the result is the same on every machine.</p>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-bash">sh scripts/proof.sh            # every run
-sh scripts/proof.sh raw inertia+docker
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">sh</span> scripts/proof.sh            <span class="hl-comment"># every run</span>
+<span class="hl-function">sh</span> scripts/proof.sh raw inertia+docker
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\scripts\proof.ps1            # every run
+<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\scripts\proof.ps1            <span class="hl-comment"># every run</span>
 .\scripts\proof.ps1 raw inertia+docker -OutDir C:\temp\proof
 </code></pre></div></div>
 <p>It needs git and Docker, and the network for Composer, npm, Packagist and the WayneUI release. It needs no credentials: every bake passes <code>--no-playbook</code> and <code>--no-advisor</code>, and the gate drops any Oracle, CAS or Composer credential the host leaks in.</p>
@@ -275,7 +275,7 @@ sh scripts/proof.sh raw inertia+docker
 <p>A Laravel shape with <code>--sail</code> or <code>--docker</code> is proven up to the oven door. The run bakes it, checks the manifest, the reproducible bake and the feed from the last release as above, checks that the scaffold wrote its files (<code>compose.yaml</code> and <code>laravel/sail</code> for Sail; the <code>Dockerfile</code>, <code>compose.yaml</code>, <code>.dockerignore</code> and the <code>dev-up</code> script for Docker), then installs the app and runs its own suite and PROCTOR. The oven's <code>.env.example</code> points at MySQL, which the gate does not run; the suite keeps to SQLite in memory, as <code>phpunit.xml</code> says.</p>
 <h2 id="composer-ci">composer <span class="docs-heading-tail"><span>ci</span><a class="docs-heading-link" aria-label="Link to this section" href="#composer-ci">#</a></span></h2>
 <p>Sourdough's own gate, the same command on GitLab and GitHub:</p>
-<pre tabindex="0"><code class="language-sh">composer ci   # validate, PHPUnit, Pint, PHPStan, the Squire copy, agent-ready files, the docs site, audit
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> ci   <span class="hl-comment"># validate, PHPUnit, Pint, PHPStan, the Squire copy, agent-ready files, the docs site, audit</span>
 </code></pre>
 <p>The PHPUnit suite covers every generator, the manifest, <code>sourdough feed</code> on every shape with local edits, merges, conflicts and refusals (<code>tests/FeedCommandTest.php</code>, offline), and the Sail and Docker scaffolds file by file. <code>tests/ProofHarnessTest.php</code> keeps the two harness scripts, the gate, the CI job and the table on this page listing the same runs.</p>
 <h2 id="on-ci">On <span class="docs-heading-tail"><span>CI</span><a class="docs-heading-link" aria-label="Link to this section" href="#on-ci">#</a></span></h2>

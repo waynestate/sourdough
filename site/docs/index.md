@@ -24,7 +24,7 @@ The proofing log from the front page: what goes into the tub when you run `sourd
 
 ## Install [#](https://sourdough.apps.wayne.edu/docs/#install)
 
-```
+```sh
 composer global require waynestate/sourdough
 ```
 
@@ -32,13 +32,13 @@ After `composer global require`, the `sourdough` command lives in `composer glob
 
 ## First run [#](https://sourdough.apps.wayne.edu/docs/#first-run)
 
-```
+```sh
 sourdough new my-app
 ```
 
 Expected: exit code `0` (done), a `my-app` directory holding a Wayne State app with the stack wired in, and Next steps printed for it. Then run the app's own gate from inside `my-app/`:
 
-```
+```sh
 composer ci
 ```
 

@@ -8,8 +8,8 @@
 <meta name="description" content="Set up the generated app&#039;s CI with the Preflight components on GitLab and GitHub, and why a git.wayne.edu instance runner is strongly recommended.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="ci.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -89,14 +89,14 @@
 <h2 id="secrets-and-deploy-credentials">Secrets and deploy <span class="docs-heading-tail"><span>credentials</span><a class="docs-heading-link" aria-label="Link to this section" href="#secrets-and-deploy-credentials">#</a></span></h2>
 <p>Preflight's <code>secret-detection</code> component runs Gitleaks over the checkout and fails on anything shaped like a credential, redacted in the log and in <code>gitleaks.json</code>. A freshly baked app of every shape scans clean.</p>
 <p>Citadel deploys an app with a Quick Update, so a baked pipeline holds no deploy credential and runs no deploy job (BEST_PRACTICES 6.5). Each shape ships the part a pipeline file can express, a hidden <code>.deploy</code> template for the day an app adds a deploy job:</p>
-<pre tabindex="0"><code class="language-yaml">.deploy:
-  stage: deploy
-  resource_group: deploy
-  interruptible: false
-  rules:
-    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
-      when: never
-    - if: $CI_COMMIT_REF_PROTECTED == &quot;true&quot;
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">.deploy</span>:
+  <span class="hl-property">stage</span>: deploy
+  <span class="hl-property">resource_group</span>: deploy
+  <span class="hl-property">interruptible</span>: <span class="hl-constant">false</span>
+  <span class="hl-property">rules</span>:
+    - <span class="hl-property">if</span>: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+      <span class="hl-property">when</span>: never
+    - <span class="hl-property">if</span>: $CI_COMMIT_REF_PROTECTED == &quot;true&quot;
 </code></pre>
 <p>A job that extends it never runs for a merge request and runs only on a protected branch or tag, the only refs where GitLab hands a job its protected variables. One deploy runs at a time, and a newer pipeline never cancels one halfway. <code>tests/TemplateCiGatesTest.php</code> fails Sourdough's suite when a shape's job deploys (<code>stage: deploy</code> or <code>environment:</code>) without extending <code>.deploy</code>, when a component input references any variable but the GitLab host and <code>IMAGE_PREFIX</code>, or when the file sets a variable named like a credential.</p>
 <p>The rest are project settings, so each generated README lists them under &quot;Pipeline&quot;: protect <code>main</code> and the release tags; keep each deploy credential in a protected, masked (or masked and hidden) variable; never put a credential in the file or a component's inputs; keep the job token allowlist on and add other projects by name; read a fork's merge request before running its pipeline in the project; prefer the deploy target's own secret store for anything long-lived. The pipeline also needs the project to sit in a group that Playbook's job-token allowlist admits (enterprise-apps is, D-169): the file's <code>COMPOSER_AUTH</code> variable signs Composer in to git.wayne.edu with the job's own CI token as the password of an http-basic login, so <code>composer install</code> can fetch the private Playbook package with no stored secret. All of it works on GitLab Community Edition. Protected environments, which would add an approval step, are a paid tier feature, so the file does not rely on them.</p>
@@ -111,22 +111,22 @@
 <h2 id="dependency-caching">Dependency <span class="docs-heading-tail"><span>caching</span><a class="docs-heading-link" aria-label="Link to this section" href="#dependency-caching">#</a></span></h2>
 <p>A pipeline that downloads every image and package on every run can get the runner's address rate limited by Docker Hub, and a busy afternoon of fifty jobs can look like abuse. Every shape's <code>.gitlab-ci.yml</code> keeps those downloads cached, so a fed starter does not go asking the neighbors for flour.</p>
 <p><strong>Images.</strong> Each job's image is <code>${IMAGE_PREFIX}/&lt;image&gt;</code>, digest pins kept. <code>IMAGE_PREFIX</code> defaults to <code>docker.io</code>, and a <code>workflow:</code> rule sets it to the group's <a rel="noopener" href="https://docs.gitlab.com/user/packages/dependency_proxy/">GitLab Dependency Proxy</a> (<code>$CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX</code>) when the GitLab has one. The runner signs in to the proxy on its own; the proxy asks Docker Hub once and serves its copy after that. The Preflight components (0.3.0 and later) put a prefix in front of their own default images themselves, through their <code>image_prefix</code> input; every shape hands them <code>image_prefix: &quot;${IMAGE_PREFIX}&quot;</code>, so components and jobs follow the same rule. The shapes pass no <code>image</code> input, so each component runs the default image its pinned release carries, pinned by digest.</p>
-<pre tabindex="0"><code class="language-yaml">workflow:
-  auto_cancel:
-    on_new_commit: interruptible
-  rules:
-    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
-      when: never
-    - if: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
-      variables:
-        IMAGE_PREFIX: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
-    - when: always
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">workflow</span>:
+  <span class="hl-property">auto_cancel</span>:
+    <span class="hl-property">on_new_commit</span>: interruptible
+  <span class="hl-property">rules</span>:
+    - <span class="hl-property">if</span>: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+      <span class="hl-property">when</span>: never
+    - <span class="hl-property">if</span>: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
+      <span class="hl-property">variables</span>:
+        <span class="hl-property">IMAGE_PREFIX</span>: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
+    - <span class="hl-property">when</span>: always
 
-default:
-  interruptible: true
+<span class="hl-property">default</span>:
+  <span class="hl-property">interruptible</span>: <span class="hl-constant">true</span>
 
-variables:
-  IMAGE_PREFIX: docker.io
+<span class="hl-property">variables</span>:
+  <span class="hl-property">IMAGE_PREFIX</span>: docker.io
 </code></pre>
 <p>On a group whose proxy is turned off, set <code>IMAGE_PREFIX</code> to <code>docker.io</code> in <strong>Settings &gt; CI/CD &gt; Variables</strong>: a project variable beats the file's own.</p>
 <aside class="docs-callout docs-callout--warning" role="note"><p class="docs-callout__label">Warning</p><p>To run a component on another image, give its <code>image</code> input the plain name, such as <code>php:8.4-cli-trixie@sha256:&lt;digest&gt;</code>, never <code>${IMAGE_PREFIX}/php:...</code>. The component already adds <code>image_prefix</code> in front, so a prefixed image is pulled from a path that does not exist and the job fails before it starts.</p></aside>

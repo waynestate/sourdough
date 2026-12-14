@@ -32,7 +32,7 @@ Maintainers: how to build, test and release this project, and where its data com
 
 The same lines work in PowerShell and sh:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
 ```
@@ -41,7 +41,7 @@ The `stack-composer-cache` volume keeps Composer's downloads between runs; Docke
 
 ## From the repo root [#](https://sourdough.apps.wayne.edu/docs/guides/testing.html#from-the-repo-root)
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer install --no-interaction
 docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli vendor/bin/phpunit
 docker run --rm -v "${PWD}:/app" -w /app php:8.4-cli vendor/bin/phpunit

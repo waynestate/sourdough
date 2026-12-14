@@ -8,8 +8,8 @@
 <meta name="description" content="How sourdough feed reads the manifest and brings template updates into your app without clobbering what you have changed.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="keeping-current.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -47,7 +47,7 @@
 <p><a href="./manifest.html">The manifest</a> has the full key list and the managed, seeded and yours split.</p>
 <h2 id="poke-it-one-check-for-the-whole-story">Poke it: one check for the whole <span class="docs-heading-tail"><span>story</span><a class="docs-heading-link" aria-label="Link to this section" href="#poke-it-one-check-for-the-whole-story">#</a></span></h2>
 <p>Bakers poke the dough: if it springs back, it is ready. <code>sourdough check</code> is that poke for an app. In one read-only run it says whether the app is fed, which managed files you have changed, and whether its shape and the framework line it runs on are still supported:</p>
-<pre tabindex="0"><code class="language-bash">sourdough check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> check
 </code></pre>
 <pre tabindex="0"><code>Support:     supported, owned by Sourdough maintainers; PHP 8.3 gets security fixes until 2027-12-31
 Manifest:    clean: every managed file matches the manifest
@@ -57,12 +57,12 @@ OK: the raw app is fed and supported.
 <p>It writes nothing and needs no clean tree, so run it any time. Exit codes: <code>0</code> fed and supported, <code>1</code> needs attention (the app is behind its template, its shape is deprecated, or its Laravel major or PHP floor is past security support; each gets a line under <code>Needs attention:</code>), <code>2</code> tool error. Your own edits to managed files are listed and never fail it, for the reason under <a href="#check-for-drift">Check for drift</a>. <code>--json</code> gives machines the same answer. The two commands it puts together are below; <a href="../reference/commands.html#sourdough-check">Commands</a> has every line it prints.</p>
 <h2 id="check-for-drift">Check for <span class="docs-heading-tail"><span>drift</span><a class="docs-heading-link" aria-label="Link to this section" href="#check-for-drift">#</a></span></h2>
 <p><code>sourdough manifest --check</code> lists the managed files that have drifted from the manifest, the ones you (or someone) edited since Sourdough wrote them:</p>
-<pre tabindex="0"><code class="language-bash">sourdough manifest --check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> manifest <span class="hl-attribute">--check</span>
 </code></pre>
 <p>Exit codes: <code>0</code> clean, <code>1</code> a managed file changed or is missing, <code>2</code> tool error (no manifest, or no <code>--check</code>). Seeded and yours files are never reported. They're yours. Line endings are forgiven, as <code>feed</code> forgives them: a checkout that turned a file to CRLF (the raw shapes' <code>.gitattributes</code> does it for <code>*.ps1</code>) has not drifted. Drift is not wrong: <code>feed</code> merges your edits with the template's. The check tells you which files a feed will have to merge rather than simply replace, which is why the <a href="#feed-in-ci">CI job</a> reports drift and never fails on it.</p>
 <h2 id="feed-the-app-a-merge-not-an-overwrite">Feed the app: a merge, not an <span class="docs-heading-tail"><span>overwrite</span><a class="docs-heading-link" aria-label="Link to this section" href="#feed-the-app-a-merge-not-an-overwrite">#</a></span></h2>
 <p>Upgrade the Sourdough CLI first (<a href="../upgrading.html">Upgrading</a>), then, in the app, on a clean git tree, look before you leap:</p>
-<pre tabindex="0"><code class="language-bash">sourdough feed --dry-run
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> feed <span class="hl-attribute">--dry-run</span>
 </code></pre>
 <p>The report opens with the same <code>Support:</code> line <code>sourdough new</code> prints (the shape's owner, its status and the framework's end-of-security date from CREED's policy; <code>--json</code> carries it as <code>support</code>), so every feed, and every <code>sourdough-feed</code> CI run, reminds the app when its framework stops getting security fixes. The plan then lists one line per file that would change, with the reason, and writes nothing:</p>
 <pre tabindex="0"><code>Would feed the laravel-inertia app: Sourdough 0.1.5 to 0.1.6 (dry run: nothing written)
@@ -73,9 +73,9 @@ Would keep the template's version of 2 changed files in .sourdough/base/, so the
 Plan: 1 update, 1 merge, 1 conflict.
 </code></pre>
 <p>Then feed it for real, and review it like any other change:</p>
-<pre tabindex="0"><code class="language-bash">sourdough feed
-git status
-git diff
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> feed
+<span class="hl-function">git</span> status
+<span class="hl-function">git</span> diff
 </code></pre>
 <h3 id="what-feed-does">What feed <span class="docs-heading-tail"><span>does</span><a class="docs-heading-link" aria-label="Link to this section" href="#what-feed-does">#</a></span></h3>
 <p>Feed is the update model of Copier and cruft (ADR-0014), built on plain git instead of a Python runtime:</p>
@@ -203,14 +203,14 @@ the template's version
 <p>Add <code>--json</code> to either for a machine-readable plan: the template, <code>from</code> and <code>to</code> versions, one entry per file (<code>path</code>, <code>action</code>, <code>detail</code>), a summary count per action, the base copies, any notes, and the exit code.</p>
 <h3 id="feed-in-ci">Feed in <span class="docs-heading-tail"><span>CI</span><a class="docs-heading-link" aria-label="Link to this section" href="#feed-in-ci">#</a></span></h3>
 <p>Every shape's <code>.gitlab-ci.yml</code> ships a <code>sourdough-feed</code> job, so an app that falls behind its template says so in its own pipeline instead of surfacing as drift months later; that is what makes a starter &quot;fed&quot;. The job runs on the shape's <code>composer</code> image (multi-arch, through <code>${IMAGE_PREFIX}</code>, on the <code>.composer-cache</code>), installs the newest Sourdough release with <code>composer create-project</code>, and asks it two questions:</p>
-<pre tabindex="0"><code class="language-yaml">sourdough-feed:
-  extends: .composer-cache
-  image: ${IMAGE_PREFIX}/composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0
-  variables:
-    SOURDOUGH_HOME: /tmp/sourdough
-  allow_failure:
-    exit_codes: [1]
-  script:
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">sourdough-feed</span>:
+  <span class="hl-property">extends</span>: .composer-cache
+  <span class="hl-property">image</span>: ${IMAGE_PREFIX}/composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0
+  <span class="hl-property">variables</span>:
+    <span class="hl-property">SOURDOUGH_HOME</span>: /tmp/sourdough
+  <span class="hl-property">allow_failure</span>:
+    <span class="hl-property">exit_codes</span>: [<span class="hl-constant">1</span>]
+  <span class="hl-property">script</span>:
     - composer create-project --no-dev --no-interaction --no-progress --prefer-dist waynestate/sourdough &quot;$SOURDOUGH_HOME&quot;
     - mkdir -p .git/info &amp;&amp; echo .cache/ &gt;&gt; .git/info/exclude
     - drift=0; php &quot;$SOURDOUGH_HOME/bin/sourdough&quot; manifest --check || drift=$?
@@ -259,10 +259,10 @@ the template's version
 <p>Copier's <code>copier check-update</code> is the same idea: <code>--quiet</code> makes it exit 2 when an update exists, and <code>--output-format json</code> gives machines the answer.</p>
 <h3 id="apps-sourdough-did-not-make-and-weld">Apps Sourdough did not make, and <span class="docs-heading-tail"><span>WELD</span><a class="docs-heading-link" aria-label="Link to this section" href="#apps-sourdough-did-not-make-and-weld">#</a></span></h3>
 <p>Feed needs a manifest. An app without one gets exit <code>2</code>, with the way in: <code>sourdough adopt &lt;dir&gt; --shape &lt;shape&gt;</code> (ADR-0014). Adopt bakes the shape fresh, compares the app with it file by file, and writes the manifest the app would have had: files that match become <code>managed</code>, files that differ stay <code>yours</code> and are never touched, and files the app lacks arrive with the first feed. <a href="./adopt.html">Adopt an existing app</a> walks through it, from picking the shape to the first feed.</p>
-<pre tabindex="0"><code>sourdough adopt --shape raw --dry-run
-sourdough adopt --shape raw
-git add .sourdough &amp;&amp; git commit -m &quot;Adopt with Sourdough 1.2.7&quot;
-sourdough feed --dry-run
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> adopt <span class="hl-attribute">--shape</span> raw <span class="hl-attribute">--dry-run</span>
+<span class="hl-function">sourdough</span> adopt <span class="hl-attribute">--shape</span> raw
+<span class="hl-function">git</span> add .sourdough &amp;&amp; <span class="hl-function">git</span> commit <span class="hl-attribute">-m</span> <span class="hl-string">&quot;Adopt with Sourdough 1.2.7&quot;</span>
+<span class="hl-function">sourdough</span> feed <span class="hl-attribute">--dry-run</span>
 </code></pre>
 <p>A <code>yours</code> file gets no step in any feed, so the <code>sourdough-feed</code> job stays green on every release; the day your copy equals the template's, feed records it (<code>record</code>) and manages it from then on.</p>
 <p>WELD itself is not adopted yet: it was built by hand and checks its drift against a fresh Inertia bake with its own regen check.</p>
@@ -276,8 +276,8 @@ sourdough feed --dry-run
 <p>Starters die quietly. The React team deprecated Create React App on 2025-02-14, saying it had no active maintainers, and installing it now prints a warning that points at current frameworks. Laravel replaced Breeze and Jetstream with new kits when Laravel 12 shipped. Each permutation should name an owner, tie its support window to the framework and PHP end dates, run the scheduled build, and have the check print a deprecation notice with the migration note.</p>
 <h2 id="refreshing-the-squire-templates">Refreshing the Squire <span class="docs-heading-tail"><span>templates</span><a class="docs-heading-link" aria-label="Link to this section" href="#refreshing-the-squire-templates">#</a></span></h2>
 <p>The deploy files in your app (<code>build.sh</code>, <code>scripts/release.sh</code>, the <code>.squire/</code> config, and their friends) come from Squire's exported copy, checked into the Sourdough repository at <code>templates/squire/</code>. Squire owns them; Sourdough installs them as-is and records them in the manifest, so you never edit them by hand. When Squire's templates change, regenerate the copy from a Squire checkout, then verify it:</p>
-<pre tabindex="0"><code class="language-bash">php ../squire/bin/export-templates.php --to=../sourdough/templates/squire
-php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> ../squire/bin/export-templates.php <span class="hl-attribute">--to=../sourdough/templates/squire</span>
+<span class="hl-function">php</span> ../squire/bin/export-templates.php <span class="hl-attribute">--to=../sourdough/templates/squire --check</span>
 </code></pre>
 <p>Commit the refreshed copy with the Squire commit in the message, and add a CHANGELOG line. From the installed package the same refresh is <code>composer squire-copy:sync</code>, verified by <code>composer squire-copy:check</code> (part of <code>composer ci</code>). Apps generated earlier pick up the refreshed files with their next <code>sourdough feed</code>.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

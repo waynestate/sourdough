@@ -36,7 +36,7 @@ Development happens on git.wayne.edu, the canonical repository ([enterprise-apps
 
 With only Docker (the same lines work in PowerShell and sh):
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
 ```
@@ -73,14 +73,14 @@ Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.6, composer 2 a
 
 Linux and macOS:
 
-```
+```sh
 docker build -f scripts/smoke.Dockerfile -t sourdough-smoke:local .
 docker run --rm -v "$PWD:/repo:ro" -v /work -e SMOKE_WORK=/work sourdough-smoke:local sh /repo/scripts/smoke-shape.sh <shape>
 ```
 
 Windows PowerShell:
 
-```
+```powershell
 .\scripts\smoke-shape.ps1 <shape>
 ```
 
@@ -111,7 +111,7 @@ A digest pin never moves on its own, so schedule these bumps (for example when a
 
 When Squire's templates change, regenerate the copy from a Squire checkout, then verify it:
 
-```
+```sh
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --check
 ```
@@ -122,7 +122,7 @@ Commit the refreshed copy with the Squire commit in the message, and add a CHANG
 
 Each template that ships a `package.json` (`raw-vue`, `laravel-blade-vue`, `laravel-inertia`) ships the `package-lock.json` that goes with it, so a fresh app passes `npm ci` on its first pipeline. `tests/TemplateNpmLockTest.php` fails when the two drift. After editing a template's `package.json`, write its lock again in the pinned Node image the pipelines use (`node:22.21.1-alpine3.22`, by digest), in a scratch folder that holds a copy of that `package.json` and of `templates/squire/vue/.npmrc`:
 
-```
+```sh
 sed -i 's/{{app_slug}}/app-slug-placeholder/' package.json
 npm install --package-lock-only --ignore-scripts --no-audit --no-fund --before=<yesterday, as 2026-11-07T00:00:00Z>
 sed 's/"app-slug-placeholder"/"{{app_slug}}"/g' package-lock.json > <repo>/templates/<shape>/package-lock.json

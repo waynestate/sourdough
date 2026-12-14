@@ -872,6 +872,8 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 28 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
+
 ### 1.2.7 (2026-12-13) [#](https://sourdough.apps.wayne.edu/docs/changelog.html#1-2-7-2026-12-13)
 
 #### Security [#](https://sourdough.apps.wayne.edu/docs/changelog.html#security)
@@ -1440,7 +1442,7 @@ WELD is not adopted yet: it was built by hand and checks its drift against a fre
 
 Adopt only runs inside a git repository, on a clean tree, so the adoption is one commit you can review and `git revert` can take back. An app that is not in git yet:
 
-```
+```sh
 git init
 git add -A
 git commit -m "Before Sourdough"
@@ -1486,7 +1488,7 @@ note: 2 files differ where the template writes the app name; if the app goes by 
 
 ### Look first [#](https://sourdough.apps.wayne.edu/docs/guides/adopt.html#look-first)
 
-```
+```sh
 sourdough adopt --shape raw --dry-run
 ```
 
@@ -1551,7 +1553,7 @@ A vendored Squire kit gets a note too. When `.squire.json` says an older kit tha
 
 ### Commit the adoption [#](https://sourdough.apps.wayne.edu/docs/guides/adopt.html#commit-the-adoption)
 
-```
+```sh
 git add .sourdough
 git commit -m "Adopt with Sourdough 1.2.7"
 ```
@@ -1560,7 +1562,7 @@ The adoption is its own commit, so `git revert` takes it back cleanly. Commit th
 
 ### The first feed [#](https://sourdough.apps.wayne.edu/docs/guides/adopt.html#the-first-feed)
 
-```
+```sh
 sourdough feed --dry-run
 ```
 
@@ -1577,7 +1579,7 @@ Run sourdough feed without --dry-run to apply it.
 
 Then feed for real, on the clean tree:
 
-```
+```sh
 sourdough feed
 git status
 git diff
@@ -1591,7 +1593,7 @@ This is how the stack's wiring (Squire's kit, the pipeline with PROCTOR and the 
 
 When `.gitlab-ci.yml` is `yours`, the app's pipeline has no `sourdough-feed` job, so nothing warns when the app falls behind. Copy the job by hand from a fresh bake of the same shape:
 
-```
+```sh
 sourdough new ../fresh-bake --raw
 ```
 
@@ -1926,25 +1928,25 @@ Windows gets PowerShell (`.ps1`), which never needs bash or WSL. Linux and macOS
 
 PowerShell's execution policy decides which script files it runs. Microsoft calls it defense in depth, not a security boundary. On a Windows client where nobody has set a policy, the effective policy is `Restricted`: PowerShell runs commands you type but no script files at all, so `scripts\your-script.ps1` in your own app fails with "running scripts is disabled on this system". See what is set, scope by scope:
 
-```
+```powershell
 Get-ExecutionPolicy -List
 ```
 
 If every scope says `Undefined`, set `RemoteSigned` for your own account. It needs no administrator and changes nothing for anyone else:
 
-```
+```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 `RemoteSigned` runs scripts written on your computer and asks for a signature only on files marked as downloaded from the internet. If you got the app as a zip from a browser, its scripts carry that mark; read them, then clear it:
 
-```
+```powershell
 Get-ChildItem -Recurse -Filter *.ps1 | Unblock-File
 ```
 
 To run one script without changing any setting, start it in a PowerShell of its own, for that run only:
 
-```
+```powershell
 powershell -ExecutionPolicy RemoteSigned -File scripts\your-script.ps1
 ```
 
@@ -2170,7 +2172,7 @@ Copier's `copier check-update` is the same idea: `--quiet` makes it exit 2 when 
 
 Feed needs a manifest. An app without one gets exit `2`, with the way in: `sourdough adopt <dir> --shape <shape>` (ADR-0014). Adopt bakes the shape fresh, compares the app with it file by file, and writes the manifest the app would have had: files that match become `managed`, files that differ stay `yours` and are never touched, and files the app lacks arrive with the first feed. [Adopt an existing app](https://sourdough.apps.wayne.edu/docs/guides/adopt.html) walks through it, from picking the shape to the first feed.
 
-```
+```sh
 sourdough adopt --shape raw --dry-run
 sourdough adopt --shape raw
 git add .sourdough && git commit -m "Adopt with Sourdough 1.2.7"
@@ -2517,14 +2519,14 @@ From a machine where `sourdough` is installed (see [Install](https://sourdough.a
 ### Steps [#](https://sourdough.apps.wayne.edu/docs/guides/quick-start.html#steps)
 
 1. Scaffold the app.
-   ```
+   ```sh
    sourdough new my-app
    ```
    Expected: exit code `0` (done). The `my-app` directory appears with a Wayne State app in it: SESAME (auth), HELMET (baseline runtime), PROCTOR (checks), and the Preflight CI components already wired in. Sourdough prints Next steps for the new app.
    Not sure which flags you want? The order counter on the [front page](https://sourdough.apps.wayne.edu/#order) writes the command for a shape, an oven and a name, with the same plan and Next steps this command prints. Its "Copy a link to this order" button gives you a link to send a coworker, and the link opens the counter on the same order.
 2. Run the app's own checks.
    From inside `my-app/`:
-   ```
+   ```sh
    composer ci
    ```
    Expected: exit code `0`. A freshly baked app passes its own `composer ci` on the first run.
@@ -2761,7 +2763,7 @@ Maintainers: how to build, test and release this project, and where its data com
 
 The same lines work in PowerShell and sh:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
 ```
@@ -2770,7 +2772,7 @@ The `stack-composer-cache` volume keeps Composer's downloads between runs; Docke
 
 ### From the repo root [#](https://sourdough.apps.wayne.edu/docs/guides/testing.html#from-the-repo-root)
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer install --no-interaction
 docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli vendor/bin/phpunit
 docker run --rm -v "${PWD}:/app" -w /app php:8.4-cli vendor/bin/phpunit
@@ -2923,7 +2925,7 @@ The proofing log from the front page: what goes into the tub when you run `sourd
 
 ### Install [#](https://sourdough.apps.wayne.edu/docs/#install)
 
-```
+```sh
 composer global require waynestate/sourdough
 ```
 
@@ -2931,13 +2933,13 @@ After `composer global require`, the `sourdough` command lives in `composer glob
 
 ### First run [#](https://sourdough.apps.wayne.edu/docs/#first-run)
 
-```
+```sh
 sourdough new my-app
 ```
 
 Expected: exit code `0` (done), a `my-app` directory holding a Wayne State app with the stack wired in, and Next steps printed for it. Then run the app's own gate from inside `my-app/`:
 
-```
+```sh
 composer ci
 ```
 
@@ -3082,7 +3084,7 @@ Development happens on git.wayne.edu, the canonical repository ([enterprise-apps
 
 With only Docker (the same lines work in PowerShell and sh):
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
 ```
@@ -3119,14 +3121,14 @@ Run it per OS. The image (`scripts/smoke.Dockerfile`) pins php 8.6, composer 2 a
 
 Linux and macOS:
 
-```
+```sh
 docker build -f scripts/smoke.Dockerfile -t sourdough-smoke:local .
 docker run --rm -v "$PWD:/repo:ro" -v /work -e SMOKE_WORK=/work sourdough-smoke:local sh /repo/scripts/smoke-shape.sh <shape>
 ```
 
 Windows PowerShell:
 
-```
+```powershell
 .\scripts\smoke-shape.ps1 <shape>
 ```
 
@@ -3157,7 +3159,7 @@ A digest pin never moves on its own, so schedule these bumps (for example when a
 
 When Squire's templates change, regenerate the copy from a Squire checkout, then verify it:
 
-```
+```sh
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --check
 ```
@@ -3168,7 +3170,7 @@ Commit the refreshed copy with the Squire commit in the message, and add a CHANG
 
 Each template that ships a `package.json` (`raw-vue`, `laravel-blade-vue`, `laravel-inertia`) ships the `package-lock.json` that goes with it, so a fresh app passes `npm ci` on its first pipeline. `tests/TemplateNpmLockTest.php` fails when the two drift. After editing a template's `package.json`, write its lock again in the pinned Node image the pipelines use (`node:22.21.1-alpine3.22`, by digest), in a scratch folder that holds a copy of that `package.json` and of `templates/squire/vue/.npmrc`:
 
-```
+```sh
 sed -i 's/{{app_slug}}/app-slug-placeholder/' package.json
 npm install --package-lock-only --ignore-scripts --no-audit --no-fund --before=<yesterday, as 2026-11-07T00:00:00Z>
 sed 's/"app-slug-placeholder"/"{{app_slug}}"/g' package-lock.json > <repo>/templates/<shape>/package-lock.json
@@ -3285,7 +3287,7 @@ After generation the Next steps point at `composer playbook`. `--playbook` is ke
 
 Generated apps ship with ADVISOR wired in by default: `waynestate/advisor` lands in `require-dev`, `.mcp.json` is git-ignored (a client config starts a program for whoever opens the project), and the README gains an "ADVISOR" section. The Next steps print the install line once dependencies are in:
 
-```
+```sh
 php vendor/bin/advisor install --client=claude --write
 ```
 
@@ -3726,7 +3728,7 @@ Edit it as the app grows (a new model, a new page), so it stays the record of wh
 
 Instead of choosing flags, describe what the app does and let a model plan it:
 
-```
+```sh
 sourdough new --describe "A blog with posts and comments"
 ```
 
@@ -3734,13 +3736,13 @@ Sourdough asks an OpenAI-compatible model for a plan, validates it against `reso
 
 To see the plan as JSON without writing anything:
 
-```
+```sh
 sourdough new --describe "A blog with posts and comments" --plan-only
 ```
 
 `--describe` stops at the plan: baking straight from a description is not built yet. Save the plan to a file and pass it with `--plan`, which bakes it:
 
-```
+```sh
 sourdough new my-app --plan plan.json
 ```
 
@@ -4079,7 +4081,7 @@ Every bake also writes `.squire.json`, the record `squire init` keeps in an app:
 
 When Squire's templates change, regenerate the copy from a Squire checkout, then verify it:
 
-```
+```sh
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire
 php ../squire/bin/export-templates.php --to=../sourdough/templates/squire --check
 ```

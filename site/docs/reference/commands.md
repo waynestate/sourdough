@@ -82,7 +82,7 @@ After generation the Next steps point at `composer playbook`. `--playbook` is ke
 
 Generated apps ship with ADVISOR wired in by default: `waynestate/advisor` lands in `require-dev`, `.mcp.json` is git-ignored (a client config starts a program for whoever opens the project), and the README gains an "ADVISOR" section. The Next steps print the install line once dependencies are in:
 
-```
+```sh
 php vendor/bin/advisor install --client=claude --write
 ```
 

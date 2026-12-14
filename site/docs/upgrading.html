@@ -8,8 +8,8 @@
 <meta name="description" content="How to upgrade Sourdough itself and bring the apps it baked up to date with the manifest and sourdough feed.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="upgrading.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -42,12 +42,12 @@
       <article class="docs-article"><h1 id="upgrading"><span class="docs-heading-tail"><span>Upgrading</span><a class="docs-heading-link" aria-label="Link to this section" href="#upgrading">#</a></span></h1>
 <p>How to move the Sourdough CLI to a new release, and what each release changes for the apps it bakes. Upgrading the CLI does not rewrite apps you already baked: after the upgrade, run <code>sourdough feed --dry-run</code>, then <code>sourdough feed</code>, in each app to bring the new release's template changes in, merged with your own. The <code>.sourdough/manifest.json</code> in each app is the record it works from. See <a href="guides/keeping-current.html">Keeping apps current</a>.</p>
 <h2 id="upgrade-the-cli">Upgrade the <span class="docs-heading-tail"><span>CLI</span><a class="docs-heading-link" aria-label="Link to this section" href="#upgrade-the-cli">#</a></span></h2>
-<div class="docs-tabs" data-tabs="composer global require|composer create-project"><div class="docs-tabs__panel" data-tab-label="composer global require"><p class="docs-tabs__label">composer global require</p><pre tabindex="0"><code class="language-bash">composer global require waynestate/sourdough
+<div class="docs-tabs" data-tabs="composer global require|composer create-project"><div class="docs-tabs__panel" data-tab-label="composer global require"><p class="docs-tabs__label">composer global require</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> global require waynestate/sourdough
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="composer create-project"><p class="docs-tabs__label">composer create-project</p><pre tabindex="0"><code class="language-bash">composer create-project waynestate/sourdough
+<div class="docs-tabs__panel" data-tab-label="composer create-project"><p class="docs-tabs__label">composer create-project</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> create-project waynestate/sourdough
 </code></pre></div></div>
 <p>Verify with:</p>
-<pre tabindex="0"><code class="language-bash">sourdough --version
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> <span class="hl-attribute">--version</span>
 </code></pre>
 <p>Expected for the current release:</p>
 <pre tabindex="0"><code>Sourdough 1.2.1
@@ -80,10 +80,10 @@
 </li>
 <li>
 <p><code>.gitlab-ci.yml</code>: the top-level <code>COMPOSER_AUTH</code> variable becomes the http-basic form, the three lines, comment included, as in the templates:</p>
-<pre tabindex="0"><code class="language-yaml"># Playbook is private on git.wayne.edu (D-169): the job's own CI token is the password of an http-basic
-# login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
-# Top level, so the included Preflight jobs get it too. No stored secret.
-COMPOSER_AUTH: '{&quot;http-basic&quot;:{&quot;git.wayne.edu&quot;:{&quot;username&quot;:&quot;gitlab-ci-token&quot;,&quot;password&quot;:&quot;$CI_JOB_TOKEN&quot;}}}'
+<pre tabindex="0"><code class="language-yaml"><span class="hl-comment"># Playbook is private on git.wayne.edu (D-169): the job's own CI token is the password of an http-basic</span>
+<span class="hl-comment"># login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.</span>
+<span class="hl-comment"># Top level, so the included Preflight jobs get it too. No stored secret.</span>
+<span class="hl-property">COMPOSER_AUTH</span>: <span class="hl-string">'{&quot;http-basic&quot;:{&quot;git.wayne.edu&quot;:{&quot;username&quot;:&quot;gitlab-ci-token&quot;,&quot;password&quot;:&quot;$CI_JOB_TOKEN&quot;}}}'</span>
 </code></pre>
 </li>
 </ul>
@@ -162,12 +162,12 @@ COMPOSER_AUTH: '{&quot;http-basic&quot;:{&quot;git.wayne.edu&quot;:{&quot;userna
 <p><strong>How to verify:</strong> <code>composer ci</code> passes, and the next merge request's pipeline lists a <code>codequality</code> report from <code>composer-ci</code>.</p>
 <h2 id="0-4-0-2026-11-09">0.4.0 <span class="docs-heading-tail"><span>(2026-11-09)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-4-0-2026-11-09">#</a></span></h2>
 <p><strong>Breaking: Pinstripe 0.3 may fail apps that join SQL from strings.</strong> Feed moves every shape to Pinstripe <code>^0.3</code>, and PHPStan now fails code that builds SQL by gluing a variable into the query text. The fix is to bind the value, with the details below. Everything else in this release is pins, pipeline and kit moves.</p>
-<pre tabindex="0"><code class="language-php">// Fails on Pinstripe 0.3: the value is joined into the SQL.
-$rows = $pdo-&gt;query(&quot;SELECT name FROM courses WHERE term = '$term'&quot;);
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">// Fails on Pinstripe 0.3: the value is joined into the SQL.</span>
+<span class="hl-variable">$rows</span> = <span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">query</span>(<span class="hl-string">&quot;</span><span class="hl-keyword">SELECT name FROM</span><span class="hl-string"> courses </span><span class="hl-keyword">WHERE</span><span class="hl-string"> term </span>=<span class="hl-string"> '$</span><span class="hl-variable">term</span><span class="hl-string">'&quot;</span>);
 
-// Passes: the SQL is a literal and the value is bound.
-$stmt = $pdo-&gt;prepare('SELECT name FROM courses WHERE term = :term');
-$stmt-&gt;execute(['term' =&gt; $term]);
+<span class="hl-comment">// Passes: the SQL is a literal and the value is bound.</span>
+<span class="hl-variable">$stmt</span> = <span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">prepare</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT name FROM</span><span class="hl-string"> courses </span><span class="hl-keyword">WHERE</span><span class="hl-string"> term </span>=<span class="hl-string"> :term'</span>);
+<span class="hl-variable">$stmt</span>-&gt;<span class="hl-function">execute</span>([<span class="hl-string">'term'</span> =&gt; <span class="hl-variable">$term</span>]);
 </code></pre>
 <p>This is a minor, not a patch: feeding it moves an app's dev tools across two Pinstripe minors that ban calls, and moves its pipeline pins and deploy kit.</p>
 <p><strong>What <code>sourdough feed</code> brings an app baked with 0.3.0</strong> (it merges each file with your edits):</p>
@@ -223,15 +223,15 @@ $stmt-&gt;execute(['term' =&gt; $term]);
 <p><strong>Breaking:</strong> for new bakes, and for apps you feed. The Inertia shape moves to Inertia 3 (<code>inertiajs/inertia-laravel</code> <code>^3.0</code>, <code>@inertiajs/vue3</code> <code>^3.0</code>: PHP 8.2+, Laravel 11+, ES modules only, Axios no longer bundled). Every shape requires PROCTOR <code>^0.6</code>, and the Laravel shapes' <code>composer proctor</code> script drops <code>--policy</code>, because PROCTOR 0.6 refuses that option in CI.</p>
 <p><strong>Deprecated:</strong> none.</p>
 <p><strong>Steps:</strong> upgrade the CLI, then in each app, on a clean git tree:</p>
-<pre tabindex="0"><code class="language-bash">sourdough feed --dry-run
-sourdough feed
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">sourdough</span> feed <span class="hl-attribute">--dry-run</span>
+<span class="hl-function">sourdough</span> feed
 </code></pre>
 <p>Feed merges the new pins into <code>composer.json</code> (and, in an Inertia app, <code>package.json</code>, <code>resources/views/app.blade.php</code> and <code>resources/js/app.ts</code>, which now hands HELMET's nonce to Inertia so the progress bar's styles pass the CSP) with your own edits. The lock files are yours, so move them next:</p>
-<div class="docs-tabs" data-tabs="every shape|inertia"><div class="docs-tabs__panel" data-tab-label="every shape"><p class="docs-tabs__label">every shape</p><pre tabindex="0"><code class="language-bash">composer update waynestate/proctor --with-all-dependencies
+<div class="docs-tabs" data-tabs="every shape|inertia"><div class="docs-tabs__panel" data-tab-label="every shape"><p class="docs-tabs__label">every shape</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> update waynestate/proctor <span class="hl-attribute">--with-all-dependencies</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="inertia"><p class="docs-tabs__label">inertia</p><pre tabindex="0"><code class="language-bash">composer update inertiajs/inertia-laravel waynestate/proctor --with-all-dependencies
-npm install
-php artisan view:clear
+<div class="docs-tabs__panel" data-tab-label="inertia"><p class="docs-tabs__label">inertia</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> update inertiajs/inertia-laravel waynestate/proctor <span class="hl-attribute">--with-all-dependencies</span>
+<span class="hl-function">npm</span> install
+<span class="hl-function">php</span> artisan view:clear
 </code></pre></div></div>
 <p>What to check by hand in an Inertia app, because feed only knows the template's code, not yours:</p>
 <ul>

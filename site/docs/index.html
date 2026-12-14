@@ -8,8 +8,8 @@
 <meta name="description" content="What Sourdough bakes: install, flags, permutations, plans, the manifest and the checks.">
 <meta name="docs-version" content="1.2.7">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/sourdough.css?v=08346583e9">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/sourdough.css?v=0e8c4eedc9">
 <link rel="alternate" type="text/markdown" href="index.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -48,14 +48,14 @@
 <p><img src="readme/proof.svg" alt="The proof: dough rises past its gold band as WayneUI, SESAME, HELMET, PROCTOR and Preflight go in one by one, over the feeding schedule" /></p>
 <p><sub>The proofing log from the front page: what goes into the tub when you run <code>sourdough new</code>, and the day-to-day check that keeps it alive.</sub></p>
 <h2 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h2>
-<pre tabindex="0"><code>composer global require waynestate/sourdough
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> global require waynestate/sourdough
 </code></pre>
 <p>After <code>composer global require</code>, the <code>sourdough</code> command lives in <code>composer global config bin-dir --absolute</code>; put that directory on your PATH. Or scaffold without installing, with <code>composer create-project waynestate/sourdough</code>. The full instructions are on <a href="install.html">Install</a>.</p>
 <h2 id="first-run">First <span class="docs-heading-tail"><span>run</span><a class="docs-heading-link" aria-label="Link to this section" href="#first-run">#</a></span></h2>
-<pre tabindex="0"><code>sourdough new my-app
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> new my-app
 </code></pre>
 <p>Expected: exit code <code>0</code> (done), a <code>my-app</code> directory holding a Wayne State app with the stack wired in, and Next steps printed for it. Then run the app's own gate from inside <code>my-app/</code>:</p>
-<pre tabindex="0"><code>composer ci
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> ci
 </code></pre>
 <p>The step-by-step version is the <a href="guides/quick-start.html">Quick start</a>.</p>
 <h2 id="pick-your-path">Pick your <span class="docs-heading-tail"><span>path</span><a class="docs-heading-link" aria-label="Link to this section" href="#pick-your-path">#</a></span></h2>
