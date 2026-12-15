@@ -27,7 +27,7 @@ final class SmokeFloorTest extends TestCase
 
         self::assertStringContainsString("\n  extends: .smoke-base\n", $job, 'smoke-floor reuses the smoke tools and cache');
         self::assertStringContainsString(
-            "\n  image: \${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/php:" . $floor . "-cli-trixie\n",
+            "\n  image: \${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/php:" . $floor . "-cli-trixie@sha256:",
             $job,
             'smoke-floor runs on PHP ' . $floor . ', the floor every template pins in config.platform.php',
         );
@@ -42,7 +42,7 @@ final class SmokeFloorTest extends TestCase
 
         self::assertStringContainsString("\n  extends: .smoke-base\n", $job, 'smoke-php84 reuses the smoke tools and cache');
         self::assertStringContainsString(
-            "\n  image: \${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/php:8.4-cli-trixie\n",
+            "\n  image: \${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/php:8.4-cli-trixie@sha256:",
             $job,
             'smoke-php84 runs on PHP 8.4, the line between the floor and the newest',
         );
