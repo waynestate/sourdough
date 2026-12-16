@@ -42,14 +42,14 @@
       <article class="docs-article"><h1 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h1>
 <!-- getting-access:start -->
 <h2 id="getting-access">Getting <span class="docs-heading-tail"><span>access</span><a class="docs-heading-link" aria-label="Link to this section" href="#getting-access">#</a></span></h2>
-<p>Five things stand between you and the first command. Three are one-time setup; two only matter when your app goes live.</p>
+<p>Four things stand between you and the first command. Three are one-time setup; one only matters when you deploy.</p>
 <ol>
 <li><strong>The VPN.</strong> Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A &quot;connection timed out&quot; on port 22 means the VPN is down.</li>
 <li><strong>A git.wayne.edu sign-in.</strong> Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).</li>
-<li><strong>The <code>enterprise-apps</code> group.</strong> Ask Enterprise Applications to add you. Playbook (which <code>sourdough new</code> reads) and <code>images</code> (which <code>parity image get</code> reads) are private, so without it git answers &quot;not found&quot;.</li>
-<li><strong>A registered CAS service URL</strong>, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.</li>
+<li><strong>Access to the repos you need.</strong> Every repo under <code>enterprise-apps</code> on git.wayne.edu is private, and access is per repo: open the repo's page, click <strong>Request access</strong>, and a maintainer approves it. You get access to the repos you asked for, and only those. A first day needs <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/playbook">Playbook</a>, which the app's <code>composer install</code> clones, and <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/images">images</a>, which <code>parity image get</code> pulls Citadel's image from; writing it up adds <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/peregrine">PEREGRINE</a>. Without access, git answers &quot;not found&quot;.</li>
 <li><strong>A Citadel app</strong>, only when you deploy. The Citadel administrators create it.</li>
 </ol>
+<p>CAS sign-in needs nothing from you or anyone else: Playbook tells SESAME where WSU's CAS lives, and CAS accepts any wayne.edu address, so a deployed app signs in with no registration. Local work signs in with SESAME's fake driver.</p>
 <p>Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the Entra roles that come with it. Apps sign in with CAS today.</p>
 <!-- getting-access:end -->
 <p>Sourdough is one PHP command, so it works on Windows, macOS, and Linux.</p>
