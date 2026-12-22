@@ -28,7 +28,8 @@ use Symfony\Component\Console\Output\OutputInterface;
  * Exit codes (matching PROCTOR's 0/1/2): 0 the re-audit is clean (or
  * there was nothing to update), 1 the re-audit still lists advisories,
  * 2 tool error (no composer.json or composer.lock, a failed audit, an
- * update that could not resolve, a composer that would not start).
+ * update that could not resolve, a composer that would not start, a
+ * composer.json the update rewrote).
  */
 final class SecurityUpdateCommand extends Command
 {
@@ -103,6 +104,18 @@ final class SecurityUpdateCommand extends Command
             }
 
             $output->writeln('Running: ' . implode(' ', $update));
+            // A global Composer config can carry bump-after-update, which
+            // would rewrite this file while the update resolves; the
+            // command promises it never writes composer.json, so the bytes
+            // are snapshotted now and held to account after the update.
+            $composerJson = $dir . '/composer.json';
+            $composerJsonBytes = @file_get_contents($composerJson);
+            if (false === $composerJsonBytes) {
+                $this->errorOutput($output)->writeln(sprintf('Could not read "%s".', $composerJson));
+
+                return 2;
+            }
+
             [$code, $out, $err] = $runner->run($update, $dir);
             if (0 !== $code) {
                 // The fix may need a dependency to move with it: one retry
@@ -115,9 +128,14 @@ final class SecurityUpdateCommand extends Command
                     $errorOutput = $this->errorOutput($output);
                     $errorOutput->writeln('composer update failed:');
                     $this->writeComposerOutput($errorOutput, $out, $err);
+                    $this->guardComposerJson($composerJson, $composerJsonBytes, $output);
 
                     return 2;
                 }
+            }
+
+            if (!$this->guardComposerJson($composerJson, $composerJsonBytes, $output)) {
+                return 2;
             }
 
             $after = $this->lockedVersions($dir);
@@ -304,6 +322,39 @@ final class SecurityUpdateCommand extends Command
         $table->setHeaders(['Package', 'Old version', 'New version']);
 
         return $table;
+    }
+
+    /**
+     * Holds the promise that this command never writes composer.json. A
+     * global Composer config can carry bump-after-update, which rewrites
+     * the constraints while the update resolves; the bytes are compared
+     * after the update, and when they moved they are put back and a
+     * warning is printed. Returns false when the file was rewritten, so
+     * the caller can stop: the new lock no longer matches the restored
+     * file, and that mismatch needs a human eye before it is committed.
+     */
+    private function guardComposerJson(string $composerJson, string $bytes, OutputInterface $output): bool
+    {
+        $current = @file_get_contents($composerJson);
+        if (false !== $current && $current === $bytes) {
+            return true;
+        }
+
+        if (false === @file_put_contents($composerJson, $bytes)) {
+            $this->errorOutput($output)->writeln(sprintf(
+                'composer.json changed during the update and the snapshot could not be written back to "%s".',
+                $composerJson,
+            ));
+
+            return false;
+        }
+
+        $this->errorOutput($output)->writeln(sprintf(
+            'composer.json was rewritten during the update (a Composer config such as bump-after-update bumped its constraints); the original bytes were restored to "%s". The new composer.lock no longer matches them, so review before committing.',
+            $composerJson,
+        ));
+
+        return false;
     }
 
     /**

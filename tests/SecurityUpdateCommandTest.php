@@ -188,6 +188,46 @@ final class SecurityUpdateCommandTest extends TestCase
         self::assertSame($before, file_get_contents($dir . '/composer.json'), 'the bypass touches no policy');
     }
 
+    public function testAnUpdateThatRewritesComposerJsonIsRestoredAndFails(): void
+    {
+        // A global bump-after-update config bumps the constraints while the
+        // update resolves; the command must put the bytes back, say so, and
+        // stop, because the new lock no longer matches the restored file.
+        $dir = $this->makeAppDir(lock: ['acme/a' => 'v1.0.0']);
+        $original = file_get_contents($dir . '/composer.json');
+        self::assertIsString($original);
+        $runner = new FakeComposerRunner(
+            advisories: ['acme/a' => [self::advisory()]],
+            afterUpdate: ['acme/a' => 'v1.0.1'],
+            rewriteComposerJson: "{\n    \"name\": \"test/app\",\n    \"require\": {\"acme/a\": \"^1.0.1\"}\n}\n",
+        );
+
+        $tester = $this->executeCommand($dir, $runner);
+
+        self::assertSame(2, $tester->getStatusCode(), $tester->getDisplay());
+        self::assertSame($original, file_get_contents($dir . '/composer.json'), 'the bumped constraints are put back');
+        self::assertStringContainsString('bump-after-update', $tester->getDisplay());
+        self::assertStringContainsString('review before committing', $tester->getDisplay());
+    }
+
+    public function testAFailedUpdateThatRewritesComposerJsonStillRestoresIt(): void
+    {
+        $dir = $this->makeAppDir(lock: ['acme/a' => 'v1.0.0']);
+        $original = file_get_contents($dir . '/composer.json');
+        self::assertIsString($original);
+        $runner = new FakeComposerRunner(
+            advisories: ['acme/a' => [self::advisory()]],
+            updateFailures: [[1, '', 'no resolution']],
+            rewriteComposerJson: "{\n    \"name\": \"test/app\",\n    \"require\": {\"acme/a\": \"^1.0.1\"}\n}\n",
+        );
+
+        $tester = $this->executeCommand($dir, $runner);
+
+        self::assertSame(2, $tester->getStatusCode(), $tester->getDisplay());
+        self::assertSame($original, file_get_contents($dir . '/composer.json'), 'a failed update may have half-rewritten the file too');
+        self::assertStringContainsString('bump-after-update', $tester->getDisplay());
+    }
+
     public function testTheCliRegistersTheSecurityUpdateCommand(): void
     {
         $bin = file_get_contents(dirname(__DIR__) . '/bin/sourdough');
@@ -276,8 +316,10 @@ final class SecurityUpdateCommandTest extends TestCase
 /**
  * The ComposerRunner the command stands on in these tests: it records
  * every command, answers the audits from its constructor, plays queued
- * failures for the updates, and rewrites the fixture lock on a successful
- * update, the way the real binary would.
+ * failures for the updates, rewrites the fixture lock on a successful
+ * update, the way the real binary would, and can overwrite composer.json
+ * on every update attempt, standing in for a global bump-after-update
+ * config that bumps constraints mid-resolution.
  */
 final class FakeComposerRunner implements ComposerRunner
 {
@@ -294,12 +336,14 @@ final class FakeComposerRunner implements ComposerRunner
      * @param array<string, list<mixed>> $remaining what the re-audit finds
      * @param array<string, string>|null $afterUpdate the lock a successful update writes
      * @param list<array{int, string, string}> $updateFailures queued non-zero update results
+     * @param string|null $rewriteComposerJson bytes written over composer.json on every update attempt, standing in for a global bump-after-update config
      */
     public function __construct(
         private readonly array $advisories = [],
         private readonly array $remaining = [],
         private readonly ?array $afterUpdate = null,
         array $updateFailures = [],
+        private readonly ?string $rewriteComposerJson = null,
     ) {
         $this->updateFailures = $updateFailures;
     }
@@ -326,6 +370,9 @@ final class FakeComposerRunner implements ComposerRunner
         }
 
         if ('update' === ($command[1] ?? null)) {
+            if (null !== $this->rewriteComposerJson && null !== $cwd) {
+                file_put_contents($cwd . '/composer.json', $this->rewriteComposerJson);
+            }
             $failure = array_shift($this->updateFailures);
             if (null !== $failure) {
                 return $failure;
