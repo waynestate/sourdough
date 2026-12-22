@@ -1200,7 +1200,7 @@ final class GeneratorSupport
             1,
             $count,
         );
-        if (false === $rewritten || 1 !== $count) {
+        if (null === $rewritten || 1 !== $count) {
             throw new \RuntimeException(sprintf('"%s" holds no content-hash field to refresh.', $lockPath));
         }
         if (false === file_put_contents($lockPath, $rewritten)) {

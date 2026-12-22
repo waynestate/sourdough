@@ -211,6 +211,7 @@ final class TemplateLockTest extends TestCase
      * output. A command that cannot start reports 127.
      *
      * @param list<string> $args
+     * @return array{0: int, 1: string}
      */
     private static function runComposer(array $args, string $cwd, float $timeout = 60.0): array
     {
