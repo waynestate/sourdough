@@ -9,6 +9,7 @@ use Waynestate\Sourdough\Command\CheckCommand;
 use Waynestate\Sourdough\Command\FeedCommand;
 use Waynestate\Sourdough\Command\ManifestCommand;
 use Waynestate\Sourdough\Command\NewCommand;
+use Waynestate\Sourdough\Command\SecurityUpdateCommand;
 use Waynestate\Sourdough\Update\InstallKind;
 use Waynestate\Sourdough\Update\PackagistFetcher;
 use Waynestate\Sourdough\Update\UpdateCache;
@@ -47,6 +48,7 @@ $application->addCommand(new ManifestCommand());
 $application->addCommand(new AdoptCommand());
 $application->addCommand(new FeedCommand());
 $application->addCommand(new CheckCommand());
+$application->addCommand(new SecurityUpdateCommand());
 
 // After any command finishes, one line on stderr when a newer stable
 // release exists. The check never throws, never writes to stdout and

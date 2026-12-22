@@ -188,6 +188,24 @@ A `yours` file gets no step in any feed, so the `sourdough-feed` job stays green
 
 WELD itself is not adopted yet: it was built by hand and checks its drift against a fresh Inertia bake with its own regen check.
 
+## Security fixes inside the cooldown [#](https://sourdough.apps.wayne.edu/docs/guides/keeping-current.html#security-fixes-inside-the-cooldown)
+
+Every app Sourdough bakes carries a three-day release cooldown in its Composer policy: a package release younger than three days is not installed, so a routine update waits out the window before an ordinary `composer update` will take it. That is deliberate for routine updates, but a security advisory does not wait out the clock. When the advisory names a locked package and the fixed release is still inside the cooldown, the update is refused and the app sits exposed until the window closes. The decided rule (D-228) is a one-off, targeted bypass: update exactly the packages the advisory names, with `--no-cooldown`, and leave the cooldown on for everything else. `sourdough security-update` does exactly that and nothing more:
+
+```bash
+sourdough security-update
+```
+
+It audits `composer.lock`, updates only the packages the advisories name (retrying once with `--with-dependencies` when the resolution needs it), re-audits, and prints the old and new version of each package it moved. It never writes `composer.json` and never adds anything to `cooldown.ignore` or an advisory ignore list, so the bypass dies with the command. `--dry-run` stops after the audit and prints the exact composer command it would run; `--composer=<path>` names a composer binary other than the one on PATH. Exit codes: `0` the re-audit is clean (or there was nothing to update), `1` the re-audit still lists advisories, `2` tool error.
+
+By hand, the same move is:
+
+```bash
+composer update vendor/package --no-cooldown
+```
+
+for each package the advisory names. The command exists so nobody has to type that bypass by hand.
+
 ## Versioned template releases [#](https://sourdough.apps.wayne.edu/docs/guides/keeping-current.html#versioned-template-releases)
 
 Tag template releases with semantic versions, and put a short "what changed, what to do" entry in the changelog for each. Copier picks the newest tag by default. An update tool is only as good as the history it can read.

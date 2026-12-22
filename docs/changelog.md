@@ -12,6 +12,7 @@ Versioning once 1.0 is out.
 
 ## Unreleased
 
+- Added: `sourdough security-update`, the one-off targeted update past the release cooldown (D-228): it audits composer.lock, updates exactly the packages the advisories name with `--no-cooldown` (retrying once with `--with-dependencies`), re-audits, and reports each package's old and new version. It never writes composer.json and never touches cooldown.ignore or an advisory ignore list; `--dry-run` prints the exact composer command instead of running it.
 - Docs: Getting access no longer lists a registered CAS service URL. WSU's CAS needs no per-app registration (D-136): any wayne.edu address works, so the list is four items and a line says CAS sign-in needs nothing from anyone.
 - Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 28 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 

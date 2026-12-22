@@ -418,6 +418,28 @@ sourdough adopt --shape laravel-blade --dry-run
 
 The summary line shows more `match` than before the upgrade.
 
+## Updating: sourdough security-update [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#updating-sourdough-security-update)
+
+### composer update refuses a security fix: "still in the cooldown period" (or "no installable version") [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#composer-update-refuses-a-security-fix-still-in-the-cooldown-period-or-no-installable-version)
+
+Cause: the app's Composer policy carries a three-day release cooldown, and the advisory's fixed release is younger than three days, so a plain `composer update` will not install it. `composer audit` reports the advisory; the cooldown is what blocks the fix.
+
+Fix: run the one-off targeted update. It updates exactly the packages the advisories name with `--no-cooldown` and leaves the cooldown on for everything else:
+
+```bash
+sourdough security-update
+```
+
+Review `git diff composer.lock`, run the app's checks, and commit. [Keeping apps current](https://sourdough.apps.wayne.edu/docs/guides/keeping-current.html#security-fixes-inside-the-cooldown) explains the rule behind it.
+
+Check:
+
+```bash
+composer audit
+```
+
+Lists no advisories for the updated packages.
+
 ## Related [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#related)
 
 - [Commands](https://sourdough.apps.wayne.edu/docs/reference/commands.html)

@@ -873,6 +873,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Added: `sourdough security-update`, the one-off targeted update past the release cooldown (D-228): it audits composer.lock, updates exactly the packages the advisories name with `--no-cooldown` (retrying once with `--with-dependencies`), re-audits, and reports each package's old and new version. It never writes composer.json and never touches cooldown.ignore or an advisory ignore list; `--dry-run` prints the exact composer command instead of running it.
 - Docs: Getting access no longer lists a registered CAS service URL. WSU's CAS needs no per-app registration (D-136): any wayne.edu address works, so the list is four items and a line says CAS sign-in needs nothing from anyone.
 - Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 28 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 
@@ -2184,6 +2185,24 @@ sourdough feed --dry-run
 A `yours` file gets no step in any feed, so the `sourdough-feed` job stays green on every release; the day your copy equals the template's, feed records it (`record`) and manages it from then on.
 
 WELD itself is not adopted yet: it was built by hand and checks its drift against a fresh Inertia bake with its own regen check.
+
+### Security fixes inside the cooldown [#](https://sourdough.apps.wayne.edu/docs/guides/keeping-current.html#security-fixes-inside-the-cooldown)
+
+Every app Sourdough bakes carries a three-day release cooldown in its Composer policy: a package release younger than three days is not installed, so a routine update waits out the window before an ordinary `composer update` will take it. That is deliberate for routine updates, but a security advisory does not wait out the clock. When the advisory names a locked package and the fixed release is still inside the cooldown, the update is refused and the app sits exposed until the window closes. The decided rule (D-228) is a one-off, targeted bypass: update exactly the packages the advisory names, with `--no-cooldown`, and leave the cooldown on for everything else. `sourdough security-update` does exactly that and nothing more:
+
+```bash
+sourdough security-update
+```
+
+It audits `composer.lock`, updates only the packages the advisories name (retrying once with `--with-dependencies` when the resolution needs it), re-audits, and prints the old and new version of each package it moved. It never writes `composer.json` and never adds anything to `cooldown.ignore` or an advisory ignore list, so the bypass dies with the command. `--dry-run` stops after the audit and prints the exact composer command it would run; `--composer=<path>` names a composer binary other than the one on PATH. Exit codes: `0` the re-audit is clean (or there was nothing to update), `1` the re-audit still lists advisories, `2` tool error.
+
+By hand, the same move is:
+
+```bash
+composer update vendor/package --no-cooldown
+```
+
+for each package the advisory names. The command exists so nobody has to type that bypass by hand.
 
 ### Versioned template releases [#](https://sourdough.apps.wayne.edu/docs/guides/keeping-current.html#versioned-template-releases)
 
@@ -4533,6 +4552,28 @@ sourdough adopt --shape laravel-blade --dry-run
 ```
 
 The summary line shows more `match` than before the upgrade.
+
+### Updating: sourdough security-update [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#updating-sourdough-security-update)
+
+#### composer update refuses a security fix: "still in the cooldown period" (or "no installable version") [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#composer-update-refuses-a-security-fix-still-in-the-cooldown-period-or-no-installable-version)
+
+Cause: the app's Composer policy carries a three-day release cooldown, and the advisory's fixed release is younger than three days, so a plain `composer update` will not install it. `composer audit` reports the advisory; the cooldown is what blocks the fix.
+
+Fix: run the one-off targeted update. It updates exactly the packages the advisories name with `--no-cooldown` and leaves the cooldown on for everything else:
+
+```bash
+sourdough security-update
+```
+
+Review `git diff composer.lock`, run the app's checks, and commit. [Keeping apps current](https://sourdough.apps.wayne.edu/docs/guides/keeping-current.html#security-fixes-inside-the-cooldown) explains the rule behind it.
+
+Check:
+
+```bash
+composer audit
+```
+
+Lists no advisories for the updated packages.
 
 ### Related [#](https://sourdough.apps.wayne.edu/docs/troubleshooting.html#related)
 
