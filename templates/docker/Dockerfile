@@ -23,8 +23,8 @@ RUN apt-get update \
     && docker-php-ext-install -j"$(nproc)" pdo_mysql intl zip bcmath pcntl mbstring \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer-bin /usr/bin/composer /usr/local/bin/composer
-COPY --from=node:22.23.5-trixie@sha256:c103d7b5aa3bf627c8b98db941d52556f04e0b5d9352b3d7b6391245d26620f8 /usr/local/bin/node /usr/local/bin/node
-COPY --from=node:22.23.5-trixie@sha256:c103d7b5aa3bf627c8b98db941d52556f04e0b5d9352b3d7b6391245d26620f8 /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+COPY --from=node:22.23.5-trixie@sha256:7c1d7ed634ec5ae8e3f90c04dce4711ea396b275cbb47f6ed235354dc0d84062 /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22.23.5-trixie@sha256:7c1d7ed634ec5ae8e3f90c04dce4711ea396b275cbb47f6ed235354dc0d84062 /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 COPY docker/php.ini /usr/local/etc/php/conf.d/zz-app.ini
