@@ -3,8 +3,9 @@
 # The Windows twin of scripts/refresh-template-locks.sh; read that file for
 # what this does and why. Needs PowerShell 7, composer and php on PATH, this
 # checkout's vendor/ (`composer install` first), network to packagist, and
-# anonymous git read access to git.wayne.edu for the playbook variant. Commit
-# the four files it writes.
+# git read access to git.wayne.edu for the playbook variant (a local mirror
+# works too: set $env:PLAYBOOK_REPO to its path). Commit the four files it
+# writes.
 [CmdletBinding()]
 param()
 
@@ -38,6 +39,11 @@ try {
         return [pscustomobject]@{ Exit = $LASTEXITCODE; Output = $output }
     }
 
+    # The playbook variant points at git.wayne.edu by default; PLAYBOOK_REPO
+    # overrides it, for example with a local mirror on a machine that reaches
+    # the host only through credentials this checkout does not carry.
+    $playbookRepo = if ($env:PLAYBOOK_REPO) { $env:PLAYBOOK_REPO } else { 'https://git.wayne.edu/enterprise-apps/playbook.git' }
+
     # The template's own name carries a placeholder Composer refuses to
     # parse, so resolve under a valid stand-in; the hash patch below points
     # each lock back at the template's real composer.json.
@@ -51,55 +57,97 @@ try {
     Copy-Item "$plain/composer.json" "$pb/composer.json"
     $c = Get-Content "$pb/composer.json" -Raw | ConvertFrom-Json
     $c | Add-Member -NotePropertyName repositories -NotePropertyValue @(
-        [pscustomobject]@{ type = 'git'; url = 'https://git.wayne.edu/enterprise-apps/playbook.git' }
+        [pscustomobject]@{ type = 'git'; url = $playbookRepo }
     ) -Force
     $c.require | Add-Member -NotePropertyName 'waynestate/playbook' -NotePropertyValue '^0.3' -Force
     $c | ConvertTo-Json -Depth 16 | Set-Content "$pb/composer.json" -NoNewline
 
-    # Resolve $dir with the cooldown honored. When the cooldown still
-    # withholds a package, exempt that package from the wait
-    # (config.policy.cooldown.ignore) and retry: the scratch equivalent of
-    # D-228's `composer update <names> --no-cooldown`, scoped to the named
-    # advisory packages instead of the whole command.
+    # Seed each scratch dir with the lock the variant ships today: if the
+    # resolve below fails on the cooldown, the audit still has a lock to
+    # name the advised packages from.
+    if (Test-Path 'templates/raw/composer.lock') {
+        Copy-Item 'templates/raw/composer.lock' "$plain/composer.lock"
+    }
+    if (Test-Path 'templates/raw/composer.playbook.lock') {
+        Copy-Item 'templates/raw/composer.playbook.lock' "$pb/composer.lock"
+    }
+
+    # The advisory-named packages out of an audit's JSON: the names the
+    # advisories key on, kept to the ones this variant requires. Exits 4
+    # when nothing is named, 3 when the output is not the audit's JSON.
+    $advisoryNamesCode = @'
+    $raw = (string) file_get_contents($argv[1]);
+    $start = strpos($raw, "{");
+    if (false === $start) {
+        fwrite(STDERR, "no JSON in the audit output\n");
+        exit(3);
+    }
+    $decoded = json_decode(substr($raw, $start), true);
+    if (!is_array($decoded) || !is_array($decoded["advisories"] ?? null)) {
+        fwrite(STDERR, "the audit output carries no advisories section\n");
+        exit(3);
+    }
+    $required = json_decode((string) file_get_contents($argv[2]), true, 512, JSON_THROW_ON_ERROR);
+    $wanted = array_merge(array_keys($required["require"] ?? []), array_keys($required["require-dev"] ?? []));
+    $names = array_values(array_intersect(array_keys($decoded["advisories"]), $wanted));
+    sort($names);
+    if ([] === $names) {
+        exit(4);
+    }
+    echo implode(" ", $names);
+'@
+
+    # Resolve $dir with the template's policy untouched. When the release
+    # cooldown is what blocks the resolution, take the packages the
+    # advisories name out of `composer audit` and update exactly those with
+    # --no-cooldown (D-228's one-off bypass), retrying once with
+    # --with-dependencies. Any other failure stops the script.
     function Resolve-Locks {
         param([string]$Dir, [string]$Label)
-        $attempt = 0
-        while ($true) {
-            $attempt++
-            $r = Invoke-Composer -Workdir $Dir -ComposerArgs @('update', '--no-install', '--no-interaction', '--no-progress')
-            if ($r.Exit -eq 0) { return }
-            # The package whose versions Composer withheld: the name on the
-            # "found NAME[versions] but these were not loaded, because:"
-            # line, counted only when one of its reasons is the cooldown.
-            $cur = $null
-            $withheld = @()
-            foreach ($line in ($r.Output -split "\r?\n")) {
-                # Two shapes: the whole reason sits on the "found NAME[...]"
-                # line, or an indented reason line follows that line.
-                if ($line -match 'still in the cooldown period') {
-                    if ($line -match 'found ([a-z0-9._/-]+)\[') { $withheld += $Matches[1] }
-                    elseif ($cur) { $withheld += $cur }
-                }
-                elseif ($line -match 'but these were not loaded') {
-                    if ($line -match 'found ([a-z0-9._/-]+)\[') { $cur = $Matches[1] }
-                }
-            }
-            $withheld = @($withheld | Sort-Object -Unique)
-            if (-not $withheld -or $attempt -ge 8) {
-                Write-Host "FAIL $label : composer update failed and there is no new cooldown exemption to add (attempt $attempt)."
+        $r = Invoke-Composer -Workdir $Dir -ComposerArgs @('update', '--no-install', '--no-interaction', '--no-progress')
+        if ($r.Exit -eq 0) { return }
+        # Only the cooldown may be bypassed, and only for the packages the
+        # advisories name. Anything else gets Composer's words and a stop.
+        if ($r.Output -notmatch 'cooldown') {
+            Write-Host "FAIL $label : composer update failed for a reason that is not the release cooldown."
+            ($r.Output -split "\r?\n" | Select-Object -Last 40) | ForEach-Object { Write-Host $_ }
+            throw "resolve failed: $label"
+        }
+        # The advisory-named packages: audit the lock (the seeded one when
+        # the update wrote none) and keep the names this variant requires.
+        # An audit exit of 1 is "advisories found", which is what we are
+        # here for.
+        $audit = Invoke-Composer -Workdir $Dir -ComposerArgs @('audit', '--locked', '--format=json', '--no-interaction')
+        if ($audit.Exit -gt 1) {
+            Write-Host "FAIL $label : composer audit could not read the lock."
+            ($audit.Output -split "\r?\n" | Select-Object -Last 40) | ForEach-Object { Write-Host $_ }
+            throw "audit failed: $label"
+        }
+        $auditFile = Join-Path $scratch 'audit.json'
+        Set-Content -Path $auditFile -Value $audit.Output -NoNewline
+        $names = (& php -r $advisoryNamesCode $auditFile (Join-Path $Dir 'composer.json') 2>&1 | Out-String).Trim()
+        $namesExit = $LASTEXITCODE
+        if ($namesExit -eq 4 -or -not $names) {
+            Write-Host "FAIL $label : the cooldown blocks the resolution, but no advisory names a package this variant requires; wait out the cooldown or edit the template's composer.json."
+            throw "resolve failed: $label"
+        }
+        if ($namesExit -ne 0) {
+            Write-Host "FAIL $label : could not read the advisory names from the audit."
+            Write-Host $names
+            throw "resolve failed: $label"
+        }
+
+        Write-Host "note $label : the cooldown withholds the fix; updating past it: $names"
+        $targeted = @('update') + @($names -split ' ') + @('--no-cooldown', '--no-install', '--no-interaction', '--no-progress')
+        $r = Invoke-Composer -Workdir $Dir -ComposerArgs $targeted
+        if ($r.Exit -ne 0) {
+            Write-Host "note $label : retrying with --with-dependencies"
+            $r = Invoke-Composer -Workdir $Dir -ComposerArgs (@('update') + @($names -split ' ') + @('--no-cooldown', '--with-dependencies', '--no-install', '--no-interaction', '--no-progress'))
+            if ($r.Exit -ne 0) {
+                Write-Host "FAIL $label : the targeted --no-cooldown update could not resolve."
                 ($r.Output -split "\r?\n" | Select-Object -Last 40) | ForEach-Object { Write-Host $_ }
                 throw "resolve failed: $label"
             }
-            Write-Host "note $label : the cooldown still withholds $($withheld -join ' '); exempting them from the wait"
-            $p = Join-Path $Dir 'composer.json'
-            $c = Get-Content $p -Raw | ConvertFrom-Json
-            $ignore = @()
-            if ($c.config.policy.cooldown.ignore) { $ignore = @($c.config.policy.cooldown.ignore) }
-            foreach ($pkg in $withheld) {
-                if ($ignore -notcontains $pkg) { $ignore += $pkg }
-            }
-            $c.config.policy.cooldown.ignore = $ignore
-            $c | ConvertTo-Json -Depth 16 | Set-Content $p -NoNewline
         }
     }
 
@@ -134,10 +182,8 @@ foreach ([$plainLock => ["composer.lock"], $pbLock => ["composer.playbook.lock"]
         }
     }
 }
-$exempt = json_decode((string) file_get_contents($argv[7]), true, 512, JSON_THROW_ON_ERROR)["config"]["policy"]["cooldown"]["ignore"];
-echo "cooldown exemptions: ", implode(", ", $exempt), "\n";
 '@
-    & php -r $phpCode 'vendor/autoload.php' 'templates/raw/composer.json' "$plain/composer.lock" "$pb/composer.lock" 'templates/raw' 'templates/raw-vue' "$plain/composer.json"
+    & php -r $phpCode 'vendor/autoload.php' 'templates/raw/composer.json' "$plain/composer.lock" "$pb/composer.lock" 'templates/raw' 'templates/raw-vue'
     if ($LASTEXITCODE -ne 0) {
         throw 'finalize failed: the locks could not be patched and written'
     }
