@@ -151,8 +151,14 @@ final class PlaybookAccess
      */
     private function defaultRun(array $argv, array $env, int $timeoutSeconds): array
     {
+        // On Windows a bare binary name needs the PATH x PATHEXT search
+        // (and a .bat or .cmd match needs cmd.exe), which BinaryResolver
+        // performs against this call's own environment; everywhere else
+        // it comes back unchanged.
+        $start = (new BinaryResolver())->resolve($argv, $env);
+
         $pipes = [];
-        $process = @proc_open($argv, [
+        $process = @proc_open($start, [
             0 => ['pipe', 'r'],
             1 => ['pipe', 'w'],
             2 => ['pipe', 'w'],

@@ -56,8 +56,13 @@ final class ComposerSkeletonSource implements SkeletonSource
 
         $command = $this->command($targetDir);
 
+        // On Windows a bare "composer" needs the PATH x PATHEXT search
+        // (and a .bat or .cmd match needs cmd.exe), which BinaryResolver
+        // performs; everywhere else it comes back unchanged.
+        $start = (new \Waynestate\Sourdough\BinaryResolver())->resolve($command);
+
         $pipes = [];
-        $process = proc_open($command, [
+        $process = proc_open($start, [
             0 => ['pipe', 'r'],
             1 => ['pipe', 'w'],
             2 => ['pipe', 'w'],

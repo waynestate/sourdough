@@ -25,9 +25,14 @@ final class ProcOpenComposerRunner implements ComposerRunner
             throw new \RuntimeException('Could not create a temporary file for composer.');
         }
 
+        // On Windows a bare "composer" needs the PATH x PATHEXT search
+        // (and a .bat or .cmd match needs cmd.exe), which BinaryResolver
+        // performs; everywhere else it comes back unchanged.
+        $start = (new \Waynestate\Sourdough\BinaryResolver())->resolve($command);
+
         $pipes = [];
         $process = @proc_open(
-            $command,
+            $start,
             [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', $errFile, 'w']],
             $pipes,
             $cwd,
