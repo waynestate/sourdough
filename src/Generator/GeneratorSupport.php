@@ -1124,4 +1124,87 @@ final class GeneratorSupport
 
         return json_decode($content, true, 512, JSON_THROW_ON_ERROR);
     }
+
+    /**
+     * The content-hash Composer 2.11 stores in composer.lock for a given
+     * composer.json: the md5 of the ksorted JSON of the keys a resolution
+     * reads (Locker::getContentHash), with config.platform and config.policy
+     * nested under one config key when set. Composer 2.11.1 (the stack's
+     * image) and 2.11.4 compute it the same way, so a hash written here
+     * validates on either.
+     *
+     * @throws \RuntimeException when the file cannot be read, is not valid JSON, or cannot be encoded
+     */
+    public static function composerContentHash(string $composerJsonPath): string
+    {
+        $content = file_get_contents($composerJsonPath);
+        if (false === $content) {
+            throw new \RuntimeException(sprintf('Could not read "%s".', $composerJsonPath));
+        }
+        $composer = json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($composer)) {
+            throw new \RuntimeException(sprintf('"%s" is not valid JSON.', $composerJsonPath));
+        }
+
+        $relevantKeys = [
+            'name' => true,
+            'version' => true,
+            'require' => true,
+            'require-dev' => true,
+            'conflict' => true,
+            'replace' => true,
+            'provide' => true,
+            'minimum-stability' => true,
+            'prefer-stable' => true,
+            'repositories' => true,
+            'extra' => true,
+        ];
+        $relevant = array_intersect_key($composer, $relevantKeys);
+        // Composer hashes the two config keys an update reads, nested under
+        // one config key in that order.
+        if (isset($composer['config']['platform'])) {
+            $relevant['config']['platform'] = $composer['config']['platform'];
+        }
+        if (isset($composer['config']['policy'])) {
+            $relevant['config']['policy'] = $composer['config']['policy'];
+        }
+        ksort($relevant);
+
+        $encoded = json_encode($relevant);
+        if (false === $encoded) {
+            throw new \RuntimeException(sprintf('Could not encode "%s" for its content hash.', $composerJsonPath));
+        }
+
+        return hash('md5', $encoded);
+    }
+
+    /**
+     * Point a composer.lock's content-hash at a composer.json that changed
+     * after the lock was written: the bake renames the app and, in Require
+     * mode, adds Playbook to require and repositories. Only the 32 hex
+     * digits change; the bytes Composer itself wrote stay put.
+     *
+     * @throws \RuntimeException when a file cannot be read or written, or the lock holds no content-hash field
+     */
+    public static function refreshLockContentHash(string $lockPath, string $composerJsonPath): void
+    {
+        $original = file_get_contents($lockPath);
+        if (false === $original) {
+            throw new \RuntimeException(sprintf('Could not read "%s".', $lockPath));
+        }
+        $hash = self::composerContentHash($composerJsonPath);
+        $rewritten = preg_replace(
+            '/"content-hash": "[a-f0-9]{32}"/',
+            '"content-hash": "' . $hash . '"',
+            $original,
+            1,
+            $count,
+        );
+        if (false === $rewritten || 1 !== $count) {
+            throw new \RuntimeException(sprintf('"%s" holds no content-hash field to refresh.', $lockPath));
+        }
+        if (false === file_put_contents($lockPath, $rewritten)) {
+            throw new \RuntimeException(sprintf('Could not write "%s".', $lockPath));
+        }
+    }
 }

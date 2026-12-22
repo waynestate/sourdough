@@ -7,3 +7,7 @@
 
 # scripts/a11y.sh and a11y.ps1 write their checker config and reports here.
 /build/
+
+# scripts/refresh-template-locks.sh and .ps1 resolve the template locks here;
+# the resolved locks are copied back into templates/ and committed from there.
+/.scratch/

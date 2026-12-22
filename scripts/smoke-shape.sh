@@ -318,6 +318,23 @@ has() {
     fi
 }
 
+# installed_from_lock LABEL: the last step's log shows composer taking the
+# seeded lock as it is. A fresh resolve ("Updating dependencies") would mean
+# the bake lost its lock, where the release cooldown can leave nothing
+# installable.
+installed_from_lock() {
+    n=$((n + 1))
+    plain=$(tr -d '\033' <"$log" | sed -E 's/\[[0-9;]*m//g')
+    if printf '%s\n' "$plain" | grep -F -q 'Installing dependencies from lock file' \
+        && ! printf '%s\n' "$plain" | grep -F -q 'Updating dependencies'; then
+        echo "ok $1"
+    else
+        echo "FAIL $1"
+        tail -n 40 "$log"
+        exit 1
+    fi
+}
+
 # laravel_setup: the Next steps every Laravel shape prints, minus serve.
 laravel_setup() {
     step "composer install" composer install --no-interaction --no-progress
@@ -353,6 +370,7 @@ fi
 case "$shape" in
     raw)
         step "composer install" composer install --no-interaction --no-progress
+        installed_from_lock "the install takes the seeded lock, no fresh resolve"
         suite_step "composer test" composer test
         step "composer proctor" composer proctor
         step "composer ci" composer ci
@@ -381,6 +399,7 @@ case "$shape" in
         ;;
     raw-vue)
         step "composer install" composer install --no-interaction --no-progress
+        installed_from_lock "the install takes the seeded lock, no fresh resolve"
         suite_step "composer test" composer test
         step "composer proctor" composer proctor
         step "composer ci" composer ci

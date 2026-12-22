@@ -210,6 +210,52 @@ proof:
     paths:
       - proof-out/
 
+# The seeded composer locks of the raw shapes go stale when an advisory lands
+# or templates/raw/composer.json changes, and a stale lock is exactly what
+# leaves a fresh app un-installable on the days after a security release,
+# where the template's three-day release cooldown withholds the fixed version.
+# This job re-resolves both locks under that cooldown, audits them, and
+# patches each content-hash back at the template's composer.json
+# (scripts/refresh-template-locks.sh). It never runs on a push: start it by
+# hand from any pipeline, or from a pipeline schedule that sets
+# SOURDOUGH_REFRESH_LOCKS to 1. When a regeneration differs from the committed
+# locks, the job fails and keeps the new ones as artifacts, so there is
+# something to review and commit.
+refresh-template-locks:
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0
+  variables:
+    COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.cache/composer"
+  cache:
+    key: composer
+    paths: [.cache/composer/]
+    when: always
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $SOURDOUGH_REFRESH_LOCKS == "1"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - when: manual
+      allow_failure: true
+  timeout: 30m
+  script:
+    - composer install --no-interaction --no-progress --prefer-dist
+    - sh scripts/refresh-template-locks.sh
+    - |
+      mkdir -p refresh-out
+      cp templates/raw/composer.lock templates/raw/composer.playbook.lock \
+         templates/raw-vue/composer.lock templates/raw-vue/composer.playbook.lock refresh-out/
+      if git diff --exit-code --quiet -- templates/raw/composer.lock templates/raw/composer.playbook.lock \
+         templates/raw-vue/composer.lock templates/raw-vue/composer.playbook.lock; then
+        echo "ok the seeded locks are current"
+      else
+        echo "FAIL the seeded locks changed; review refresh-out/ and commit the four files."
+        exit 1
+      fi
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - refresh-out/
+
 # The parts table in README.md is ADVISOR's, not ours: this job installs
 # ADVISOR beside the checkout (../advisor) and runs its stack-parts check.
 # ADVISOR is pinned to one release, like every other tool here: a part a

@@ -40,6 +40,13 @@ use Waynestate\Sourdough\PlaybookMode;
  * .mcp.json git-ignored and an "ADVISOR" section in the README. With
  * $advisor false (--no-advisor) the wiring comes out again.
  *
+ * The app also ships the composer lock that goes with its composer.json:
+ * the template's composer.playbook.lock when Playbook is required (the
+ * default), the template's composer.lock otherwise, with the content-hash
+ * recomputed for the baked composer.json. A fresh bake then installs from
+ * the lock instead of resolving fresh, where the three-day release
+ * cooldown can leave an advisory-flagged package with nothing installable.
+ *
  * Finally the generator writes `.sourdough/manifest.json` so a later
  * `sourdough feed` knows what was generated, including the Squire files.
  *
@@ -62,11 +69,18 @@ final class RawGenerator
      *   the app installed. The first one comes from the template, so a fresh
      *   bake passes `npm ci`; after that npm writes it, and a three-way text
      *   merge of two lock files is a pile of crumbs, not a loaf.
+     * - composer.lock (the raw shapes): the same deal for Composer. The
+     *   first one comes from the template, so a fresh bake's
+     *   `composer install` takes the lock as it is instead of resolving
+     *   fresh, where the three-day release cooldown can leave an
+     *   advisory-flagged package with nothing installable; after that
+     *   composer writes it.
      */
     public const SEEDED_FILES = [
         '.env.example',
         'README.md',
         'package-lock.json',
+        'composer.lock',
     ];
 
     /**
@@ -184,6 +198,7 @@ final class RawGenerator
         }
         $this->support->applyPlaybook($targetDir, $playbook);
         $this->support->applyAdvisor($targetDir, $advisor);
+        $this->seedComposerLock($targetDir, $playbook);
 
         $answers = array_merge(['name' => $name], $answers);
         (new Manifest($this->templateName, $answers, self::SEEDED_FILES))->write($targetDir);
@@ -220,6 +235,40 @@ final class RawGenerator
         $dir = dirname($path);
         if ($dir !== $targetDir && is_dir($dir) && [] === array_diff(scandir($dir) ?: [], ['.', '..'])) {
             rmdir($dir);
+        }
+    }
+
+    /**
+     * Keep the composer lock the mode wants and drop the other. The template
+     * ships two, because a lock must name exactly the packages its
+     * composer.json asks for: composer.lock for an app without Playbook, and
+     * composer.playbook.lock for one that requires it (the default). copyDir
+     * brought both into the target; the kept one then gets its content-hash
+     * recomputed for the baked composer.json, whose name always differs from
+     * the template's and whose require and repositories differ in Require
+     * mode, so a fresh bake installs from the lock instead of resolving
+     * fresh. A template without locks (tests' fixtures) bakes as before.
+     *
+     * @throws \RuntimeException when a lock cannot be moved, removed or refreshed
+     */
+    private function seedComposerLock(string $targetDir, PlaybookMode $playbook): void
+    {
+        $plain = $targetDir . '/composer.lock';
+        $withPlaybook = $targetDir . '/composer.playbook.lock';
+
+        if (PlaybookMode::Require === $playbook && is_file($withPlaybook)) {
+            if (is_file($plain) && !unlink($plain)) {
+                throw new \RuntimeException(sprintf('Could not remove "%s".', $plain));
+            }
+            if (!rename($withPlaybook, $plain)) {
+                throw new \RuntimeException(sprintf('Could not move "%s" to "%s".', $withPlaybook, $plain));
+            }
+        } elseif (is_file($withPlaybook) && !unlink($withPlaybook)) {
+            throw new \RuntimeException(sprintf('Could not remove "%s".', $withPlaybook));
+        }
+
+        if (is_file($plain)) {
+            GeneratorSupport::refreshLockContentHash($plain, $targetDir . '/composer.json');
         }
     }
 
