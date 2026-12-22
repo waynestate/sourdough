@@ -76,6 +76,7 @@ sourdough new my-app --inertia
 - Pins WayneUI 2.0.8 (`https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php`) instead of fetching the floating `main` branch copy.
 - Ships Pinstripe's coding standard: `pint.json` (the per preset, with the fetched `public/wayne-ui.php` kept out and `vendor` excluded) and `phpstan.neon` (Pinstripe's raw preset, level 8 over `src/` and `public/`), with `waynestate/pinstripe` in require-dev and the extension-installer plugin allowed.
 - Ships `scripts` (`test`, `lint`, `fix`, `analyse`, `proctor`, `ci`) and `scripts-descriptions`, so a generated raw app can run its own gate locally with `composer ci`, which runs test, lint, analyse, proctor and audit in that order. `analyse` runs PHPStan through Pinstripe's `pinstripe-phpstan` wrapper, which drops secret-looking environment variables (tokens, passwords, keys) first, so none of them is written into PHPStan's cache.
+- Ships `composer.lock` and `composer.playbook.lock` (seeded: yours after the bake), resolved with real Composer under the template's own three-day release cooldown, so a fresh app's first `composer install` installs from the lock with no fresh resolve; the bake copies the lock the mode needs and refreshes its `content-hash` against the app's `composer.json`.
 - Its `.gitlab-ci.yml` runs an explicit `composer-ci` job (`composer install`, then `composer ci`), mirroring the Laravel overlay, so PROCTOR sees a `composer ci` in the pipeline instead of warning that no job runs it.
 - `phpunit.xml.dist` fails the run on any PHP or PHPUnit deprecation and names the test that raised it (`failOnDeprecation`, `failOnPhpunitDeprecation`), counting the app's own code (`src/`, `public/`, not the fetched `public/wayne-ui.php`) and skipping indirect deprecations, the ones one package raises because of another.
 - Ships `stubs/wayne-ui.php`, a static-analysis stub for the run-time WayneUI functions (`wsu_shell_start`, `wsu_shell_end`) that `phpstan.neon` scans through `scanFiles`, so `composer ci` in a freshly baked raw app no longer fails with function-not-found errors for functions that arrive only with the fetched `public/wayne-ui.php`.
@@ -136,7 +137,7 @@ sourdough new my-app --inertia
 | Manifest | `.sourdough/manifest.json`: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` or `seeded` |
 | Plan | `.sourdough/plan.yaml`: the plan the app was baked from, written after the bake. Not in the manifest, so neither managed nor seeded; feed never touches it. See [The saved plan](https://sourdough.apps.wayne.edu/docs/reference/plan-format.html#the-saved-plan) |
 
-Seeded files are `.env.example` and `README.md`: Sourdough wrote them once and you own them now. Managed files belong to Sourdough; the manifest is the record `sourdough feed` refreshes, merging in any edits you made. See [The manifest](https://sourdough.apps.wayne.edu/docs/guides/manifest.html).
+Seeded files are `.env.example` and `README.md`, `package-lock.json` on the shapes with a front end, and `composer.lock` on the raw shapes: Sourdough wrote them once and you own them now. Managed files belong to Sourdough; the manifest is the record `sourdough feed` refreshes, merging in any edits you made. See [The manifest](https://sourdough.apps.wayne.edu/docs/guides/manifest.html).
 
 Note
 

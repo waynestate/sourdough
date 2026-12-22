@@ -27,7 +27,7 @@ The JSON is pretty-printed with sorted keys and a trailing newline, and paths us
 | Class | Who owns it |
 |---|---|
 | `managed` | Sourdough owns the file and will update it |
-| `seeded` | Sourdough wrote the file once; you own it now (`.env.example`, `README.md`, and `package-lock.json` on the shapes with a front end) |
+| `seeded` | Sourdough wrote the file once; you own it now (`.env.example`, `README.md`, `package-lock.json` on the shapes with a front end, and `composer.lock` on the raw shapes) |
 | `yours` | differed from the template when the app was adopted: you own it; feed takes it over once it matches the template |
 
 Only `sourdough adopt` writes `yours`. Its hash is the template's version of the file, never yours, so the day your copy equals it, `sourdough feed` records the file (`record`) and it is `managed` from then on. Until then feed never writes, merges, removes or reports it. See [Adopt an existing app](./adopt.md).

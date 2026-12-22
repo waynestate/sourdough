@@ -121,7 +121,7 @@ Only one file carries the name hint here, and it takes two for the note: a hand-
 |---|---|---|---|
 | `match` | the app's file is the template's, line endings aside | `managed` | keeps it current, like any file Sourdough baked |
 | `yours` | the file differs, is a symlink (or sits under one), or is named in another case (`readme.md` for `README.md`) | `yours` | never writes, merges, removes or reports it; takes it over the day it matches the template |
-| `seeded` | a file the template seeds (`.env.example`, `README.md`, `package-lock.json`) that the app has | `seeded` | never touches it |
+| `seeded` | a file the template seeds (`.env.example`, `README.md`, `package-lock.json`, and `composer.lock` on the raw shapes) that the app has | `seeded` | never touches it |
 | `missing` | the app has no file at that path | not recorded | adds it, through its "new in the template" path |
 
 Every recorded hash is the template's, never the app's. A Windows checkout with CRLF endings still matches. Files the template does not ship (your own code, `vendor/`, `node_modules/`, uploads) are never read and never recorded.

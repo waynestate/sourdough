@@ -158,8 +158,8 @@ final class AdoptTest extends TestCase
 
         self::assertSame(self::EDITED, $this->pathsWith($plan, AdoptStatus::Yours));
         self::assertSame(self::DELETED, $this->pathsWith($plan, AdoptStatus::Missing));
-        self::assertSame(['README.md'], $this->pathsWith($plan, AdoptStatus::Seeded));
-        self::assertSame(count($baked) - 5, $plan->count(AdoptStatus::Match));
+        self::assertSame(['README.md', 'composer.lock'], $this->pathsWith($plan, AdoptStatus::Seeded));
+        self::assertSame(count($baked) - 6, $plan->count(AdoptStatus::Match));
 
         $paths = array_map(static fn(AdoptEntry $entry): string => $entry->path, $plan->entries);
         $sorted = $paths;
@@ -355,7 +355,7 @@ final class AdoptTest extends TestCase
         self::assertSame('raw', $data['shape']);
         self::assertSame(self::VERSION, $data['sourdough_version']);
         self::assertSame([], $data['notes']);
-        self::assertSame(['match' => count($this->bakedFiles()) - 5, 'missing' => 2, 'seeded' => 1, 'yours' => 2], $data['summary']);
+        self::assertSame(['match' => count($this->bakedFiles()) - 6, 'missing' => 2, 'seeded' => 2, 'yours' => 2], $data['summary']);
         self::assertIsArray($data['files']);
         self::assertContains(['path' => 'pint.json', 'status' => 'missing', 'detail' => 'the next sourdough feed adds it'], $data['files']);
         self::assertCount(count($this->bakedFiles()), $data['files'], 'every template path, match included');

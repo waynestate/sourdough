@@ -66,7 +66,7 @@ The crumb
 - `pint.json` and `phpstan.neon` Pinstripe's standard: Pint on the per preset, PHPStan at level 8
 - `.gitlab-ci.yml` Preflight components: PROCTOR, tests on PHP 8.3 to 8.5, audit, accessibility, SBOM and a secret scan, plus a `sourdough-feed` job
 - `build.sh` and `scripts/release.sh` Squire's Citadel deploy files
-- `.env.example` and `README.md` seeded: yours from day one
+- `.env.example`, `README.md` and `composer.lock` seeded: yours from day one
 - `.sourdough/manifest.json` the label on the jar
 
 Bâtard

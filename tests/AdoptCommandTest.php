@@ -110,6 +110,7 @@ final class AdoptCommandTest extends TestCase
             ['yours', 'phpstan.neon', 'differs from the template: yours, never overwritten'],
             ['yours', 'public/index.php', 'differs from the template: yours, never overwritten'],
             ['seeded', 'README.md', 'yours, as in every Sourdough app'],
+            ['seeded', 'composer.lock', 'yours, as in every Sourdough app'],
             ['missing', '.env.example', 'the next sourdough feed adds it'],
             ['missing', 'pint.json', 'the next sourdough feed adds it'],
         ], $quiet);
@@ -135,7 +136,7 @@ final class AdoptCommandTest extends TestCase
         self::assertSame('Run sourdough adopt without --dry-run to write the manifest.', end($lines));
         $summary = array_values(array_filter($lines, static fn(string $l): bool => str_starts_with($l, 'Plan: ')));
         self::assertCount(1, $summary);
-        self::assertMatchesRegularExpression('/^Plan: \d+ match, 2 yours, 1 seeded, 2 missing\.$/', $summary[0]);
+        self::assertMatchesRegularExpression('/^Plan: \d+ match, 2 yours, 2 seeded, 2 missing\.$/', $summary[0]);
         self::assertStringNotContainsString('Wrote', $tester->getDisplay());
 
         $fileLines = array_values(array_filter($lines, static fn(string $l): bool => str_starts_with($l, '  ')));
@@ -184,8 +185,8 @@ final class AdoptCommandTest extends TestCase
         self::assertSame('raw', $data['shape']);
         self::assertSame(self::VERSION, $data['sourdough_version']);
 
-        $match = count($templatePaths) - 5;
-        self::assertSame(['match' => $match, 'missing' => 2, 'seeded' => 1, 'yours' => 2], $data['summary']);
+        $match = count($templatePaths) - 6;
+        self::assertSame(['match' => $match, 'missing' => 2, 'seeded' => 2, 'yours' => 2], $data['summary']);
 
         self::assertIsArray($data['files']);
         self::assertSame($templatePaths, array_map(static fn(array $f): string => $f['path'], $data['files']));

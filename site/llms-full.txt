@@ -178,7 +178,7 @@ A plan is a small JSON object:
 
 ### The manifest
 
-Every app Sourdough generates carries a `.sourdough/manifest.json` recording what was generated: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` (Sourdough owns it and will update it) or `seeded` (Sourdough wrote it once and you own it now: `.env.example`, `README.md`, and `package-lock.json` on the shapes with a front end). An app `sourdough adopt` took in has a third class, `yours`: a file that differed from the template on adoption day, which you own and feed takes over once it matches the template.
+Every app Sourdough generates carries a `.sourdough/manifest.json` recording what was generated: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` (Sourdough owns it and will update it) or `seeded` (Sourdough wrote it once and you own it now: `.env.example`, `README.md`, `package-lock.json` on the shapes with a front end, and `composer.lock` on the raw shapes). An app `sourdough adopt` took in has a third class, `yours`: a file that differed from the template on adoption day, which you own and feed takes over once it matches the template.
 
 The manifest is the starter's memory: it remembers what went into the loaf, so `feed` knows what to refresh and what to leave to rise on its own. `sourdough feed` reads it to bring template updates into your app without clobbering what you've changed.
 
@@ -210,7 +210,7 @@ Feed bakes your app's shape again with the answers in its manifest, then goes fi
 - a file you both changed is three-way merged by git (`git merge-file`), from the version Sourdough wrote last time; where you both changed the same lines, git's conflict markers go in the file (`<<<<<<< app` and `>>>>>>> sourdough `), never a silent overwrite;
 - new template files are added, and files the template dropped are removed only if you never changed them;
 - a file that already matches the template's new version is only recorded in the manifest (`record`); that is also how an app baked by 0.1.6 with `--sail` or `--docker` gets its oven into the manifest;
-- seeded files (`README.md`, `.env.example`, `package-lock.json`) are never touched.
+- seeded files (`README.md`, `.env.example`, `package-lock.json`, and `composer.lock` on the raw shapes) are never touched.
 
 Then the manifest moves to the new base, and the template's version of each managed file you've changed is kept in `.sourdough/base/`, so the next feed can merge from it even when git history can't. Commit both.
 
@@ -397,7 +397,7 @@ The crumb
 - `pint.json` and `phpstan.neon` Pinstripe's standard: Pint on the per preset, PHPStan at level 8
 - `.gitlab-ci.yml` Preflight components: PROCTOR, tests on PHP 8.3 to 8.5, audit, accessibility, SBOM and a secret scan, plus a `sourdough-feed` job
 - `build.sh` and `scripts/release.sh` Squire's Citadel deploy files
-- `.env.example` and `README.md` seeded: yours from day one
+- `.env.example`, `README.md` and `composer.lock` seeded: yours from day one
 - `.sourdough/manifest.json` the label on the jar
 
 Bâtard
@@ -874,6 +874,7 @@ All notable changes to Sourdough are recorded here. The format follows Keep a Ch
 ### Unreleased [#](https://sourdough.apps.wayne.edu/docs/changelog.html#unreleased)
 
 - Added: `sourdough security-update`, the one-off targeted update past the release cooldown (D-228): it audits composer.lock, updates exactly the packages the advisories name with `--no-cooldown` (retrying once with `--with-dependencies`), re-audits, and reports each package's old and new version. It never writes composer.json and never touches cooldown.ignore or an advisory ignore list; `--dry-run` prints the exact composer command instead of running it.
+- The raw shapes now seed a `composer.lock` (plus a `composer.playbook.lock` for the default Playbook bake), so a fresh app's first `composer install` installs from the lock with no fresh resolve, where the three-day release cooldown could otherwise leave nothing installable on the days after a security release (D-228 follow-up). `scripts/refresh-template-locks.sh` and `.ps1` regenerate both locks, and the schedule-only CI job `refresh-template-locks` fails with the new locks as artifacts when they drift from the committed ones.
 - Docs: Getting access no longer lists a registered CAS service URL. WSU's CAS needs no per-app registration (D-136): any wayne.edu address works, so the list is four items and a line says CAS sign-in needs nothing from anyone.
 - Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 28 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 
@@ -1545,7 +1546,7 @@ Only one file carries the name hint here, and it takes two for the note: a hand-
 | --- | --- | --- | --- |
 | `match` | the app's file is the template's, line endings aside | `managed` | keeps it current, like any file Sourdough baked |
 | `yours` | the file differs, is a symlink (or sits under one), or is named in another case (`readme.md` for `README.md`) | `yours` | never writes, merges, removes or reports it; takes it over the day it matches the template |
-| `seeded` | a file the template seeds (`.env.example`, `README.md`, `package-lock.json`) that the app has | `seeded` | never touches it |
+| `seeded` | a file the template seeds (`.env.example`, `README.md`, `package-lock.json`, and `composer.lock` on the raw shapes) that the app has | `seeded` | never touches it |
 | `missing` | the app has no file at that path | not recorded | adds it, through its "new in the template" path |
 
 Every recorded hash is the template's, never the app's. A Windows checkout with CRLF endings still matches. Files the template does not ship (your own code, `vendor/`, `node_modules/`, uploads) are never read and never recorded.
@@ -1690,6 +1691,10 @@ Automated checks find only part of the problems. axe-core checks a loaded page; 
 ### The npm install and audit [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-npm-install-and-audit)
 
 The shapes with a front end (raw + Vue, Blade + Vue, Inertia) ship a `package-lock.json`, written against the template's `package.json` with npm's one-day release cooldown honored, so a fresh app's first pipeline installs exactly what Sourdough tested (BEST_PRACTICES 4.10). The `frontend` job runs `npm ci --ignore-scripts`, which installs the lock as it is, runs no package's install script, and stops when `package.json` and the lock disagree, then `npm audit --audit-level=high --omit=dev`, which fails the job on a high or critical advisory in a runtime dependency (moderate and low ones are listed, not fatal), then a second `npm audit` that lists every finding, dev tools included, and never fails. The lock is seeded: after the bake it is yours, and npm writes it. Change a dependency with `npm install` and commit `package.json` and `package-lock.json` together. A package that truly needs its install script (a native addon, a binary download) gets an `npm rebuild <name>` line after `npm ci`, by name, so nothing else runs one.
+
+### The seeded composer lock [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-seeded-composer-lock)
+
+The raw shapes (raw PHP and raw PHP + Vue) ship a `composer.lock` beside the template's `composer.json`, resolved with real Composer under the template's own three-day release cooldown (`config.policy.cooldown`), so a fresh app's first `composer install` installs exactly what Sourdough tested instead of resolving fresh. A fresh resolve is where the cooldown bites: on the days after a security release every older version of the affected package is advisory-blocked and the fixed one is still in cooldown, so nothing is installable and the app's first install fails. The bake copies the lock into the app, refreshes its `content-hash` against the app's own `composer.json`, and a plain `composer install` then installs from the lock with no resolve. A default bake requires Playbook, which the template's own `composer.json` does not, so each raw shape also ships a `composer.playbook.lock`, the same resolution plus Playbook, and the bake picks the lock the mode needs. The Laravel shapes install from their skeleton's lock and need no seed. When an advisory lands, `scripts/refresh-template-locks.sh` (and its `.ps1` twin) regenerates both locks the same way, exempts only the packages the cooldown still withholds (D-228), audits them, and re-patches the hashes; the schedule-only CI job `refresh-template-locks` runs it and fails with the new locks as artifacts when they differ from the committed ones, so a stale seed is caught here, not on a newcomer's laptop.
 
 ### The bill of materials [#](https://sourdough.apps.wayne.edu/docs/guides/ci.html#the-bill-of-materials)
 
@@ -2096,7 +2101,7 @@ Feed is the update model of Copier and cruft (ADR-0014), built on plain git inst
 
 A `record` line changes no file, only the manifest, so `sourdough manifest --check` stops calling the file changed. It is how an app baked by Sourdough 0.1.6 with `--sail` or `--docker` catches up: 0.1.6 wrote the manifest before the oven's scaffold ran, so feed reads the oven from the app's files (it says so in a `note:` line) and records them.
 
-Seeded files (`README.md`, `.env.example`, `package-lock.json`) are never touched; a seeded file new to the template is written only where you have none. In an adopted app, `yours` files are never touched either, and get no line in the plan, until your copy equals the template's: then feed records it, and it is `managed` from then on. A feed that changes `package.json` leaves your lock file alone, so run `npm install` and commit both files, or the pipeline's `npm ci` stops on the mismatch. Line endings are forgiven: a Windows checkout with CRLF endings still matches what Sourdough wrote, and the files feed writes keep your checkout's endings. Binary files are never merged: the template's copy lands next to yours as `<file>.sourdough-new`.
+Seeded files (`README.md`, `.env.example`, `package-lock.json`, and `composer.lock` on the raw shapes) are never touched; a seeded file new to the template is written only where you have none. In an adopted app, `yours` files are never touched either, and get no line in the plan, until your copy equals the template's: then feed records it, and it is `managed` from then on. A feed that changes `package.json` leaves your lock file alone, so run `npm install` and commit both files, or the pipeline's `npm ci` stops on the mismatch. Line endings are forgiven: a Windows checkout with CRLF endings still matches what Sourdough wrote, and the files feed writes keep your checkout's endings. Binary files are never merged: the template's copy lands next to yours as `<file>.sourdough-new`.
 
 4. It moves the manifest to the new base (the new loaf's hashes and the new Sourdough version) and keeps the template's version of every managed file you have changed in `.sourdough/base/<file>.base`. Commit both.
 
@@ -2450,7 +2455,7 @@ The JSON is pretty-printed with sorted keys and a trailing newline, and paths us
 | Class | Who owns it |
 | --- | --- |
 | `managed` | Sourdough owns the file and will update it |
-| `seeded` | Sourdough wrote the file once; you own it now (`.env.example`, `README.md`, and `package-lock.json` on the shapes with a front end) |
+| `seeded` | Sourdough wrote the file once; you own it now (`.env.example`, `README.md`, `package-lock.json` on the shapes with a front end, and `composer.lock` on the raw shapes) |
 | `yours` | differed from the template when the app was adopted: you own it; feed takes it over once it matches the template |
 
 Only `sourdough adopt` writes `yours`. Its hash is the template's version of the file, never yours, so the day your copy equals it, `sourdough feed` records the file (`record`) and it is `managed` from then on. Until then feed never writes, merges, removes or reports it. See [Adopt an existing app](https://sourdough.apps.wayne.edu/docs/guides/adopt.html).
@@ -2558,7 +2563,7 @@ From a machine where `sourdough` is installed (see [Install](https://sourdough.a
 - Playbook wiring by default: a git repository entry (`type: git`), so Composer clones Playbook with your own git sign-in (Git Credential Manager or a cached HTTPS login) and no token is needed, the package in `require`, the seven setting names in `.env.example`, a `composer playbook` script that shows whether Playbook is installed, and a "WSU values (PLAYBOOK)" README section.
 - ADVISOR in `require-dev`, a git-ignored `.mcp.json`, and an "ADVISOR" README section.
 - Squire's deploy kit, and a "Run it like Citadel" README subsection: the [Parity](https://git.wayne.edu/enterprise-apps/parity) commands that run the app on Citadel's own PHP image, proxy and MySQL 5.6.51. Parity is a separate install; `parity init` (`parity init --mysql` in the Laravel shapes) reads the folder and writes `parity.json`, so Sourdough bakes none.
-- `.sourdough/manifest.json`, the starter's memory: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` (Sourdough owns it and will update it) or `seeded` (Sourdough wrote it once and you own it now: `.env.example`, `README.md`, and `package-lock.json` on the shapes with a front end).
+- `.sourdough/manifest.json`, the starter's memory: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` (Sourdough owns it and will update it) or `seeded` (Sourdough wrote it once and you own it now: `.env.example`, `README.md`, `package-lock.json` on the shapes with a front end, and `composer.lock` on the raw shapes).
 - `.sourdough/plan.yaml`, the plan the app was baked from: the shape, the name and the stack parts (plus the models and pages, when you baked from a plan file). It bakes the same loaf again with `--plan`; see [The saved plan](https://sourdough.apps.wayne.edu/docs/reference/plan-format.html#the-saved-plan).
 
 Until Citadel publishes the 8.6r1 tar, `parity init` writes the 8.5r3 image into `parity.json`, which is fine for local work (PHP `^8.3`); a deploy runs on 8.6r1. Run `parity image list` to see which images can be downloaded.
@@ -4024,6 +4029,7 @@ sourdough new my-app --inertia
 - Pins WayneUI 2.0.8 (`https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php`) instead of fetching the floating `main` branch copy.
 - Ships Pinstripe's coding standard: `pint.json` (the per preset, with the fetched `public/wayne-ui.php` kept out and `vendor` excluded) and `phpstan.neon` (Pinstripe's raw preset, level 8 over `src/` and `public/`), with `waynestate/pinstripe` in require-dev and the extension-installer plugin allowed.
 - Ships `scripts` (`test`, `lint`, `fix`, `analyse`, `proctor`, `ci`) and `scripts-descriptions`, so a generated raw app can run its own gate locally with `composer ci`, which runs test, lint, analyse, proctor and audit in that order. `analyse` runs PHPStan through Pinstripe's `pinstripe-phpstan` wrapper, which drops secret-looking environment variables (tokens, passwords, keys) first, so none of them is written into PHPStan's cache.
+- Ships `composer.lock` and `composer.playbook.lock` (seeded: yours after the bake), resolved with real Composer under the template's own three-day release cooldown, so a fresh app's first `composer install` installs from the lock with no fresh resolve; the bake copies the lock the mode needs and refreshes its `content-hash` against the app's `composer.json`.
 - Its `.gitlab-ci.yml` runs an explicit `composer-ci` job (`composer install`, then `composer ci`), mirroring the Laravel overlay, so PROCTOR sees a `composer ci` in the pipeline instead of warning that no job runs it.
 - `phpunit.xml.dist` fails the run on any PHP or PHPUnit deprecation and names the test that raised it (`failOnDeprecation`, `failOnPhpunitDeprecation`), counting the app's own code (`src/`, `public/`, not the fetched `public/wayne-ui.php`) and skipping indirect deprecations, the ones one package raises because of another.
 - Ships `stubs/wayne-ui.php`, a static-analysis stub for the run-time WayneUI functions (`wsu_shell_start`, `wsu_shell_end`) that `phpstan.neon` scans through `scanFiles`, so `composer ci` in a freshly baked raw app no longer fails with function-not-found errors for functions that arrive only with the fetched `public/wayne-ui.php`.
@@ -4084,7 +4090,7 @@ sourdough new my-app --inertia
 | Manifest | `.sourdough/manifest.json`: the Sourdough version, the template, the answers you chose, and a sha256 hash of every file, each marked `managed` or `seeded` |
 | Plan | `.sourdough/plan.yaml`: the plan the app was baked from, written after the bake. Not in the manifest, so neither managed nor seeded; feed never touches it. See [The saved plan](https://sourdough.apps.wayne.edu/docs/reference/plan-format.html#the-saved-plan) |
 
-Seeded files are `.env.example` and `README.md`: Sourdough wrote them once and you own them now. Managed files belong to Sourdough; the manifest is the record `sourdough feed` refreshes, merging in any edits you made. See [The manifest](https://sourdough.apps.wayne.edu/docs/guides/manifest.html).
+Seeded files are `.env.example` and `README.md`, `package-lock.json` on the shapes with a front end, and `composer.lock` on the raw shapes: Sourdough wrote them once and you own them now. Managed files belong to Sourdough; the manifest is the record `sourdough feed` refreshes, merging in any edits you made. See [The manifest](https://sourdough.apps.wayne.edu/docs/guides/manifest.html).
 
 Note
 
