@@ -198,7 +198,7 @@ final class RawGenerator
         }
         $this->support->applyPlaybook($targetDir, $playbook);
         $this->support->applyAdvisor($targetDir, $advisor);
-        $this->seedComposerLock($targetDir, $playbook);
+        $this->seedComposerLock($targetDir, $playbook, $advisor);
 
         $answers = array_merge(['name' => $name], $answers);
         (new Manifest($this->templateName, $answers, self::SEEDED_FILES))->write($targetDir);
@@ -239,34 +239,49 @@ final class RawGenerator
     }
 
     /**
-     * Keep the composer lock the mode wants and drop the other. The template
-     * ships two, because a lock must name exactly the packages its
-     * composer.json asks for: composer.lock for an app without Playbook, and
-     * composer.playbook.lock for one that requires it (the default). copyDir
-     * brought both into the target; the kept one then gets its content-hash
-     * recomputed for the baked composer.json, whose name always differs from
-     * the template's and whose require and repositories differ in Require
-     * mode, so a fresh bake installs from the lock instead of resolving
-     * fresh. A template without locks (tests' fixtures) bakes as before.
+     * Keep the composer lock the bake wants and drop the other three. The
+     * template ships one per combination a bake can produce, because a lock
+     * must name exactly the packages its composer.json asks for:
+     * composer.lock without Playbook, composer.playbook.lock for Require
+     * mode (the default), and the no-advisor twins of both, which a
+     * --no-advisor bake needs once ADVISOR is out of require-dev. copyDir
+     * brought all four into the target; the kept one is renamed to
+     * composer.lock and gets its content-hash recomputed for the baked
+     * composer.json, whose name always differs from the template's and
+     * whose require, repositories and require-dev differ by mode, so a
+     * fresh bake installs from the lock instead of resolving fresh. A
+     * template with fewer locks than the bake can produce (tests' fixtures)
+     * keeps the lock the older two-lock convention picked, or none.
      *
      * @throws \RuntimeException when a lock cannot be moved, removed or refreshed
      */
-    private function seedComposerLock(string $targetDir, PlaybookMode $playbook): void
+    private function seedComposerLock(string $targetDir, PlaybookMode $playbook, bool $advisor): void
     {
-        $plain = $targetDir . '/composer.lock';
-        $withPlaybook = $targetDir . '/composer.playbook.lock';
-
-        if (PlaybookMode::Require === $playbook && is_file($withPlaybook)) {
-            if (is_file($plain) && !unlink($plain)) {
-                throw new \RuntimeException(sprintf('Could not remove "%s".', $plain));
-            }
-            if (!rename($withPlaybook, $plain)) {
-                throw new \RuntimeException(sprintf('Could not move "%s" to "%s".', $withPlaybook, $plain));
-            }
-        } elseif (is_file($withPlaybook) && !unlink($withPlaybook)) {
-            throw new \RuntimeException(sprintf('Could not remove "%s".', $withPlaybook));
+        $family = PlaybookMode::Require === $playbook ? 'composer.playbook.' : 'composer.';
+        $keepPath = $targetDir . '/' . $family . ($advisor ? '' : 'no-advisor.') . 'lock';
+        if (!is_file($keepPath)) {
+            $keepPath = PlaybookMode::Require === $playbook && is_file($targetDir . '/composer.playbook.lock')
+                ? $targetDir . '/composer.playbook.lock'
+                : $targetDir . '/composer.lock';
         }
 
+        foreach (['composer.lock', 'composer.playbook.lock', 'composer.no-advisor.lock', 'composer.playbook.no-advisor.lock'] as $file) {
+            $path = $targetDir . '/' . $file;
+            if (!is_file($path)) {
+                continue;
+            }
+            if ($path === $keepPath) {
+                if ($path !== $targetDir . '/composer.lock' && !rename($path, $targetDir . '/composer.lock')) {
+                    throw new \RuntimeException(sprintf('Could not move "%s" to "%s".', $path, $targetDir . '/composer.lock'));
+                }
+                continue;
+            }
+            if (!unlink($path)) {
+                throw new \RuntimeException(sprintf('Could not remove "%s".', $path));
+            }
+        }
+
+        $plain = $targetDir . '/composer.lock';
         if (is_file($plain)) {
             GeneratorSupport::refreshLockContentHash($plain, $targetDir . '/composer.json');
         }

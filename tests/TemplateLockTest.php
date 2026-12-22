@@ -18,12 +18,13 @@ use Waynestate\Sourdough\PlaybookMode;
  * where the three-day release cooldown bites: on the days after a security
  * release, every older version of the flagged package is advisory-blocked
  * and the fixed one is still cooling down, so nothing is installable and
- * the app's first `composer install` fails. The template also ships
- * composer.playbook.lock, the lock for an app that requires Playbook (the
- * default bake), because a lock must name exactly the packages its
- * composer.json asks for.
+ * the app's first `composer install` fails. The template ships one lock per
+ * combination a bake can produce (Playbook required or not, ADVISOR on or
+ * off), because a lock must name exactly the packages its composer.json
+ * asks for: composer.lock, composer.playbook.lock for the default Require
+ * bake, and the no-advisor twins of both.
  *
- * scripts/refresh-template-locks.sh rewrites both locks after a
+ * scripts/refresh-template-locks.sh rewrites all four locks after a
  * composer.json edit; the CI job refresh-template-locks runs it on schedule.
  */
 final class TemplateLockTest extends TestCase
@@ -49,10 +50,20 @@ final class TemplateLockTest extends TestCase
         yield 'raw-vue' => ['raw-vue'];
     }
 
+    /**
+     * One lock per combination a bake can produce, and each lock names
+     * exactly the packages that combination asks for: Playbook only in the
+     * playbook locks, ADVISOR only in the advisor locks.
+     */
     #[DataProvider('shapes')]
-    public function testTheShapeShipsBothLocks(string $shape): void
+    public function testTheShapeShipsAllFourLocks(string $shape): void
     {
-        foreach (['composer.lock', 'composer.playbook.lock'] as $file) {
+        foreach ([
+            'composer.lock' => ['playbook' => false, 'advisor' => true],
+            'composer.playbook.lock' => ['playbook' => true, 'advisor' => true],
+            'composer.no-advisor.lock' => ['playbook' => false, 'advisor' => false],
+            'composer.playbook.no-advisor.lock' => ['playbook' => true, 'advisor' => false],
+        ] as $file => $want) {
             $path = dirname(__DIR__) . '/templates/' . $shape . '/' . $file;
             self::assertFileExists($path, "$shape ships $file");
 
@@ -62,13 +73,27 @@ final class TemplateLockTest extends TestCase
             self::assertGreaterThan(1, count($lock['packages']), "$shape/$file is not empty");
             // A placeholder left in the lock would survive into every bake.
             self::assertStringNotContainsString('{{app_', (string) file_get_contents($path), "$shape/$file holds no template placeholders");
+
+            $names = array_merge(array_column($lock['packages'], 'name'), array_column($lock['packages-dev'] ?? [], 'name'));
+            if ($want['playbook']) {
+                self::assertContains(RawGenerator::PLAYBOOK_PACKAGE, $names, "$shape/$file locks Playbook");
+            } else {
+                self::assertNotContains(RawGenerator::PLAYBOOK_PACKAGE, $names, "$shape/$file locks no Playbook");
+            }
+            if ($want['advisor']) {
+                self::assertContains(RawGenerator::ADVISOR_PACKAGE, $names, "$shape/$file locks ADVISOR");
+            } else {
+                self::assertNotContains(RawGenerator::ADVISOR_PACKAGE, $names, "$shape/$file locks no ADVISOR");
+            }
         }
     }
 
     /**
-     * Bake the shape with and without Playbook and hold the seeded lock to
-     * what a newcomer's machine will do with it: composer validate agrees
-     * with the baked composer.json (the content-hash matches), and a plain
+     * Bake the shape for every combination a bake can produce and hold the
+     * seeded lock to what a newcomer's machine will do with it: composer
+     * validate agrees with the baked composer.json (the content-hash
+     * matches), the lock is the one for that combination (Playbook only in
+     * Require mode, ADVISOR only when the bake kept it), and a plain
      * install takes the lock as it is, no "Updating dependencies" step.
      * Both checks are local-only, so they run offline.
      */
@@ -78,24 +103,41 @@ final class TemplateLockTest extends TestCase
         $this->requireComposer();
 
         foreach ([PlaybookMode::Require, PlaybookMode::None] as $mode) {
-            $target = $this->makeTempDir();
-            $this->bake($shape, $target, $mode);
-            $label = sprintf('%s/%s', $shape, $mode->value);
+            foreach ([true, false] as $advisor) {
+                $target = $this->makeTempDir();
+                $this->bake($shape, $target, $mode, $advisor);
+                $label = sprintf('%s/%s/advisor=%d', $shape, $mode->value, (int) $advisor);
 
-            self::assertFileExists($target . '/composer.lock', "$label: the bake ships composer.lock");
-            self::assertFileDoesNotExist($target . '/composer.playbook.lock', "$label: the unchosen lock does not survive the bake");
+                self::assertFileExists($target . '/composer.lock', "$label: the bake ships composer.lock");
+                foreach (['composer.playbook.lock', 'composer.no-advisor.lock', 'composer.playbook.no-advisor.lock'] as $leftover) {
+                    self::assertFileDoesNotExist($target . '/' . $leftover, "$label: the unchosen lock $leftover does not survive the bake");
+                }
 
-            $manifest = json_decode((string) file_get_contents($target . '/.sourdough/manifest.json'), true, 512, JSON_THROW_ON_ERROR);
-            self::assertSame('seeded', $manifest['files']['composer.lock']['class'] ?? null, "$label: the manifest seeds the lock");
+                $manifest = json_decode((string) file_get_contents($target . '/.sourdough/manifest.json'), true, 512, JSON_THROW_ON_ERROR);
+                self::assertSame('seeded', $manifest['files']['composer.lock']['class'] ?? null, "$label: the manifest seeds the lock");
 
-            [$exit, $output] = self::runComposer(['validate', '--no-check-publish'], $target);
-            self::assertSame(0, $exit, "$label: composer validate agrees with the baked composer.json.\n$output");
+                [$exit, $output] = self::runComposer(['validate', '--no-check-publish'], $target);
+                self::assertSame(0, $exit, "$label: composer validate agrees with the baked composer.json.\n$output");
 
-            [$exit, $output] = self::runComposer(['install', '--dry-run', '--no-interaction', '--no-progress'], $target);
-            $output = self::plain($output);
-            self::assertSame(0, $exit, "$label: composer install --dry-run succeeds.\n$output");
-            self::assertStringContainsString('Installing dependencies from lock file', $output, "$label: the install takes the lock as it is.\n$output");
-            self::assertStringNotContainsString('Updating dependencies', $output, "$label: the install resolves nothing fresh.\n$output");
+                $locked = json_decode((string) file_get_contents($target . '/composer.lock'), true, 512, JSON_THROW_ON_ERROR);
+                $names = array_merge(array_column($locked['packages'] ?? [], 'name'), array_column($locked['packages-dev'] ?? [], 'name'));
+                if (PlaybookMode::Require === $mode) {
+                    self::assertContains(RawGenerator::PLAYBOOK_PACKAGE, $names, "$label: Playbook is locked");
+                } else {
+                    self::assertNotContains(RawGenerator::PLAYBOOK_PACKAGE, $names, "$label: Playbook is not locked");
+                }
+                if ($advisor) {
+                    self::assertContains(RawGenerator::ADVISOR_PACKAGE, $names, "$label: ADVISOR is locked");
+                } else {
+                    self::assertNotContains(RawGenerator::ADVISOR_PACKAGE, $names, "$label: ADVISOR is not locked");
+                }
+
+                [$exit, $output] = self::runComposer(['install', '--dry-run', '--no-interaction', '--no-progress'], $target);
+                $output = self::plain($output);
+                self::assertSame(0, $exit, "$label: composer install --dry-run succeeds.\n$output");
+                self::assertStringContainsString('Installing dependencies from lock file', $output, "$label: the install takes the lock as it is.\n$output");
+                self::assertStringNotContainsString('Updating dependencies', $output, "$label: the install resolves nothing fresh.\n$output");
+            }
         }
     }
 
@@ -109,12 +151,25 @@ final class TemplateLockTest extends TestCase
     {
         $this->requireComposer();
 
-        foreach (['composer.lock', 'composer.playbook.lock'] as $file) {
+        foreach ([
+            'composer.lock' => ['playbook' => false, 'advisor' => true],
+            'composer.playbook.lock' => ['playbook' => true, 'advisor' => true],
+            'composer.no-advisor.lock' => ['playbook' => false, 'advisor' => false],
+            'composer.playbook.no-advisor.lock' => ['playbook' => true, 'advisor' => false],
+        ] as $file => $want) {
             $scratch = $this->makeTempDir();
             // The template's own name carries a placeholder, which Composer
-            // refuses to parse; swap in a valid one for the audit alone.
-            $composer = str_replace('wsu/{{app_slug}}', 'wsu/template-app', (string) file_get_contents(self::templateDir($shape) . '/composer.json'));
-            self::assertNotSame('', file_put_contents($scratch . '/composer.json', $composer));
+            // refuses to parse; swap in a valid one for the audit alone and
+            // shape require the way this variant's composer.json reads.
+            $decoded = json_decode(str_replace('wsu/{{app_slug}}', 'wsu/template-app', (string) file_get_contents(self::templateDir($shape) . '/composer.json')), true, 512, JSON_THROW_ON_ERROR);
+            if ($want['playbook']) {
+                $decoded['repositories'] = [['type' => 'git', 'url' => RawGenerator::PLAYBOOK_REPO_URL]];
+                $decoded['require'][RawGenerator::PLAYBOOK_PACKAGE] = RawGenerator::PLAYBOOK_VERSION;
+            }
+            if (!$want['advisor']) {
+                unset($decoded['require-dev'][RawGenerator::ADVISOR_PACKAGE]);
+            }
+            self::assertNotSame('', file_put_contents($scratch . '/composer.json', (string) json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)));
             self::assertNotSame('', file_put_contents($scratch . '/composer.lock', (string) file_get_contents(dirname(__DIR__) . '/templates/' . $shape . '/' . $file)));
 
             [$exit, $output] = self::runComposer(['audit', '--locked'], $scratch, 180.0);
@@ -156,10 +211,10 @@ final class TemplateLockTest extends TestCase
         self::assertSame($strip($original), $strip($refreshed), 'only the hash digits changed');
     }
 
-    private function bake(string $shape, string $target, PlaybookMode $mode): void
+    private function bake(string $shape, string $target, PlaybookMode $mode, bool $advisor = true): void
     {
         $generator = 'raw-vue' === $shape ? new RawVueGenerator() : new RawGenerator();
-        $generator->generate($target, 'My Cool App', [], $mode, true);
+        $generator->generate($target, 'My Cool App', [], $mode, $advisor);
     }
 
     /**

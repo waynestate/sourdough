@@ -21,9 +21,9 @@ use Symfony\Component\Console\Output\OutputInterface;
  * is younger than three days, a plain `composer update` refuses the fix.
  * This command is the decided answer: audit the lock, update exactly the
  * packages the advisories name with `--no-cooldown`, and re-audit. It
- * never writes composer.json and never touches config.policy,
- * cooldown.ignore or any advisory ignore list: the bypass is one-off and
- * targeted, and the cooldown stays on for everything else.
+ * never writes composer.json and never adds anything to config.policy or
+ * to any ignore list: the bypass is one-off and targeted, and the
+ * cooldown stays on for everything else.
  *
  * Exit codes (matching PROCTOR's 0/1/2): 0 the re-audit is clean (or
  * there was nothing to update), 1 the re-audit still lists advisories,

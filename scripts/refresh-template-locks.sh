@@ -1,26 +1,27 @@
 #!/bin/sh
 # Regenerate the raw shapes' seeded composer locks.
 #
-# templates/raw/composer.lock (and its raw-vue copy) is what a fresh bake
-# installs from; composer.playbook.lock beside it is the same resolution
-# plus Playbook, which the default bake requires. Run this after an edit to
-# templates/raw/composer.json, or when an advisory leaves the committed lock
-# stale: it resolves under a valid stand-in name with the template's own
-# three-day release cooldown honored, and when the cooldown is the only
+# The raw shapes ship one lock per combination a bake can produce:
+# composer.lock without Playbook, composer.playbook.lock for the default
+# Require-mode bake, and the no-advisor twins of both, because a lock must
+# name exactly the packages its composer.json asks for and --no-advisor
+# removes ADVISOR from require-dev. Run this after an edit to
+# templates/raw/composer.json, or when an advisory leaves the committed
+# locks stale: it resolves under a valid stand-in name with the template's
+# own three-day release cooldown honored, and when the cooldown is the only
 # thing standing between the resolution and the fixed release, it takes the
 # packages the advisories name out of `composer audit` and updates exactly
 # those with --no-cooldown (D-228's one-off bypass, scoped to those names
 # instead of the whole command). It never adds anything to an ignore list
-# and never changes config.policy: the scratch
-# composer.json keeps the template's policy byte for byte, and the bypass
-# is one-off, like the command it mirrors. Each lock must pass
-# `composer audit --locked` before it is written, and each lock's
-# content-hash is patched back at the template's own composer.json. Commit
-# the four files it writes.
+# and never changes config.policy: the scratch composer.json keeps the
+# template's policy byte for byte, and the bypass is one-off, like the
+# command it mirrors. Each lock must pass `composer audit --locked` before
+# it is written, and each lock's content-hash is patched back at the
+# template's own composer.json. Commit the eight files it writes.
 #
 # Needs: composer and php on PATH, this checkout's vendor/ (`composer
 # install` first), network to packagist, and git read access to
-# git.wayne.edu for the playbook variant (a local mirror works too: set
+# git.wayne.edu for the playbook variants (a local mirror works too: set
 # PLAYBOOK_REPO to its path). The scheduled CI job refresh-template-locks
 # runs it; scripts/refresh-template-locks.ps1 is the Windows twin.
 set -eu
@@ -40,10 +41,12 @@ trap 'rm -rf "$scratch"' EXIT
 
 plain=$scratch/plain
 pb=$scratch/pb
-mkdir -p "$plain" "$pb"
+noadv=$scratch/noadv
+pbnoadv=$scratch/pbnoadv
+mkdir -p "$plain" "$pb" "$noadv" "$pbnoadv"
 
-# The playbook variant points at git.wayne.edu by default; PLAYBOOK_REPO
-# overrides it, for example with a local mirror on a machine that reaches
+# The playbook variants point at git.wayne.edu by default; PLAYBOOK_REPO
+# overrides them, for example with a local mirror on a machine that reaches
 # the host only through credentials this checkout does not carry.
 playbook_repo=${PLAYBOOK_REPO:-https://git.wayne.edu/enterprise-apps/playbook.git}
 
@@ -53,7 +56,7 @@ playbook_repo=${PLAYBOOK_REPO:-https://git.wayne.edu/enterprise-apps/playbook.gi
 cp templates/raw/composer.json "$plain/composer.json"
 php -r '$p = $argv[1]; $c = json_decode((string) file_get_contents($p), true, 512, JSON_THROW_ON_ERROR); $c["name"] = "wsu/template-app"; file_put_contents($p, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");' "$plain/composer.json"
 
-# The playbook variant is the same composer.json plus the Require-mode
+# The playbook variants are the same composer.json plus the Require-mode
 # wiring RawGenerator bakes in: the git repository and the package.
 cp "$plain/composer.json" "$pb/composer.json"
 php -r '
@@ -65,14 +68,24 @@ $c["require"]["waynestate/playbook"] = "^0.3";
 file_put_contents($p, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
 ' "$pb/composer.json" "$playbook_repo"
 
+# The no-advisor variants drop ADVISOR from require-dev, the way
+# GeneratorSupport::applyAdvisorComposer does for a --no-advisor bake.
+cp "$plain/composer.json" "$noadv/composer.json"
+cp "$pb/composer.json" "$pbnoadv/composer.json"
+for v in "$noadv" "$pbnoadv"; do
+    php -r '$p = $argv[1]; $c = json_decode((string) file_get_contents($p), true, 512, JSON_THROW_ON_ERROR); unset($c["require-dev"]["waynestate/advisor"]); file_put_contents($p, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");' "$v/composer.json"
+done
+
 # Seed each scratch dir with the lock the variant ships today: if the
 # resolve below fails on the cooldown, the audit still has a lock to name
 # the advised packages from.
 if [ -f templates/raw/composer.lock ]; then
     cp templates/raw/composer.lock "$plain/composer.lock"
+    cp templates/raw/composer.lock "$noadv/composer.lock"
 fi
 if [ -f templates/raw/composer.playbook.lock ]; then
     cp templates/raw/composer.playbook.lock "$pb/composer.lock"
+    cp templates/raw/composer.playbook.lock "$pbnoadv/composer.lock"
 fi
 
 # resolve DIR LABEL: resolve with the template's policy untouched. When
@@ -159,29 +172,37 @@ resolve() {
 
 resolve "$plain" "the plain lock"
 resolve "$pb" "the playbook lock"
+resolve "$noadv" "the no-advisor lock"
+resolve "$pbnoadv" "the playbook no-advisor lock"
 
 # The locks must audit clean before they seed any app.
-(cd "$plain" && composer audit --locked --no-interaction)
-(cd "$pb" && composer audit --locked --no-interaction)
+for d in "$plain" "$pb" "$noadv" "$pbnoadv"; do
+    ( cd "$d" && composer audit --locked --no-interaction )
+done
 
 # Patch each lock's content-hash back at the template's own composer.json
-# (placeholder name and all) and write the four committed files. raw-vue
+# (placeholder name and all) and write the eight committed files. raw-vue
 # shares raw's composer.json byte for byte, so it gets the same locks.
 php -r '
 require $argv[1];
 use Waynestate\Sourdough\Generator\GeneratorSupport;
-[$templateComposer, $plainLock, $pbLock, $rawDir, $rawVueDir] = array_slice($argv, 2);
-foreach ([$plainLock => ["composer.lock"], $pbLock => ["composer.playbook.lock"]] as $src => $names) {
+[$templateComposer, $rawDir, $rawVueDir, $plainLock, $pbLock, $noadvLock, $pbNoadvLock] = array_slice($argv, 2);
+$map = [
+    $plainLock => "composer.lock",
+    $pbLock => "composer.playbook.lock",
+    $noadvLock => "composer.no-advisor.lock",
+    $pbNoadvLock => "composer.playbook.no-advisor.lock",
+];
+foreach ($map as $src => $name) {
     foreach ([$rawDir, $rawVueDir] as $dir) {
-        foreach ($names as $name) {
-            $dest = "$dir/$name";
-            file_put_contents($dest, (string) file_get_contents($src));
-            GeneratorSupport::refreshLockContentHash($dest, $templateComposer);
-            $lock = json_decode((string) file_get_contents($dest), true, 512, JSON_THROW_ON_ERROR);
-            echo "wrote $dest (", count($lock["packages"]), " + ", count($lock["packages-dev"] ?? []), " dev packages)\n";
-        }
+        $dest = "$dir/$name";
+        file_put_contents($dest, (string) file_get_contents($src));
+        GeneratorSupport::refreshLockContentHash($dest, $templateComposer);
+        $lock = json_decode((string) file_get_contents($dest), true, 512, JSON_THROW_ON_ERROR);
+        echo "wrote $dest (", count($lock["packages"]), " + ", count($lock["packages-dev"] ?? []), " dev packages)\n";
     }
 }
-' vendor/autoload.php templates/raw/composer.json "$plain/composer.lock" "$pb/composer.lock" templates/raw templates/raw-vue
+' vendor/autoload.php templates/raw/composer.json templates/raw templates/raw-vue \
+    "$plain/composer.lock" "$pb/composer.lock" "$noadv/composer.lock" "$pbnoadv/composer.lock"
 
-echo "ok refresh-template-locks: commit the four templates/*/composer*.lock files."
+echo "ok refresh-template-locks: commit the eight templates/*/composer*.lock files."

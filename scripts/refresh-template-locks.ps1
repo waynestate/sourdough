@@ -1,11 +1,15 @@
 # Regenerate the raw shapes' seeded composer locks.
 #
 # The Windows twin of scripts/refresh-template-locks.sh; read that file for
-# what this does and why. Needs PowerShell 7, composer and php on PATH, this
-# checkout's vendor/ (`composer install` first), network to packagist, and
-# git read access to git.wayne.edu for the playbook variant (a local mirror
-# works too: set $env:PLAYBOOK_REPO to its path). Commit the four files it
-# writes.
+# what this does and why: one lock per combination a bake can produce
+# (Playbook required or not, ADVISOR on or off), resolved under the
+# template's own three-day release cooldown, with the one-off D-228 bypass
+# for the packages the advisories name when the cooldown is the only thing
+# standing between the resolution and the fixed release. Needs PowerShell
+# 7, composer and php on PATH, this checkout's vendor/ (`composer install`
+# first), network to packagist, and git read access to git.wayne.edu for
+# the playbook variants (a local mirror works too: set $env:PLAYBOOK_REPO
+# to its path). Commit the eight files it writes.
 [CmdletBinding()]
 param()
 
@@ -23,7 +27,9 @@ if (-not (Test-Path 'vendor/autoload.php')) {
 $scratch = Join-Path $repoRoot ".scratch/refresh-template-locks-$PID"
 $plain = Join-Path $scratch 'plain'
 $pb = Join-Path $scratch 'pb'
-New-Item -ItemType Directory -Force -Path $plain, $pb | Out-Null
+$noadv = Join-Path $scratch 'noadv'
+$pbnoadv = Join-Path $scratch 'pbnoadv'
+New-Item -ItemType Directory -Force -Path $plain, $pb, $noadv, $pbnoadv | Out-Null
 
 try {
     # Run composer in $workdir and return its exit code and combined output.
@@ -39,9 +45,9 @@ try {
         return [pscustomobject]@{ Exit = $LASTEXITCODE; Output = $output }
     }
 
-    # The playbook variant points at git.wayne.edu by default; PLAYBOOK_REPO
-    # overrides it, for example with a local mirror on a machine that reaches
-    # the host only through credentials this checkout does not carry.
+    # The playbook variants point at git.wayne.edu by default; PLAYBOOK_REPO
+    # overrides them, for example with a local mirror on a machine that
+    # reaches the host only through credentials this checkout does not carry.
     $playbookRepo = if ($env:PLAYBOOK_REPO) { $env:PLAYBOOK_REPO } else { 'https://git.wayne.edu/enterprise-apps/playbook.git' }
 
     # The template's own name carries a placeholder Composer refuses to
@@ -52,7 +58,7 @@ try {
     $c.name = 'wsu/template-app'
     $c | ConvertTo-Json -Depth 16 | Set-Content "$plain/composer.json" -NoNewline
 
-    # The playbook variant is the same composer.json plus the Require-mode
+    # The playbook variants are the same composer.json plus the Require-mode
     # wiring RawGenerator bakes in: the git repository and the package.
     Copy-Item "$plain/composer.json" "$pb/composer.json"
     $c = Get-Content "$pb/composer.json" -Raw | ConvertFrom-Json
@@ -62,14 +68,26 @@ try {
     $c.require | Add-Member -NotePropertyName 'waynestate/playbook' -NotePropertyValue '^0.3' -Force
     $c | ConvertTo-Json -Depth 16 | Set-Content "$pb/composer.json" -NoNewline
 
+    # The no-advisor variants drop ADVISOR from require-dev, the way
+    # GeneratorSupport::applyAdvisorComposer does for a --no-advisor bake.
+    Copy-Item "$plain/composer.json" "$noadv/composer.json"
+    Copy-Item "$pb/composer.json" "$pbnoadv/composer.json"
+    foreach ($v in @($noadv, $pbnoadv)) {
+        $c = Get-Content "$v/composer.json" -Raw | ConvertFrom-Json
+        $c.require-dev | Remove-Member -NotePropertyName 'waynestate/advisor' -Force
+        $c | ConvertTo-Json -Depth 16 | Set-Content "$v/composer.json" -NoNewline
+    }
+
     # Seed each scratch dir with the lock the variant ships today: if the
     # resolve below fails on the cooldown, the audit still has a lock to
     # name the advised packages from.
     if (Test-Path 'templates/raw/composer.lock') {
         Copy-Item 'templates/raw/composer.lock' "$plain/composer.lock"
+        Copy-Item 'templates/raw/composer.lock' "$noadv/composer.lock"
     }
     if (Test-Path 'templates/raw/composer.playbook.lock') {
         Copy-Item 'templates/raw/composer.playbook.lock' "$pb/composer.lock"
+        Copy-Item 'templates/raw/composer.playbook.lock' "$pbnoadv/composer.lock"
     }
 
     # The advisory-named packages out of an audit's JSON: the names the
@@ -153,9 +171,11 @@ try {
 
     Resolve-Locks -Dir $plain -Label 'the plain lock'
     Resolve-Locks -Dir $pb -Label 'the playbook lock'
+    Resolve-Locks -Dir $noadv -Label 'the no-advisor lock'
+    Resolve-Locks -Dir $pbnoadv -Label 'the playbook no-advisor lock'
 
     # The locks must audit clean before they seed any app.
-    foreach ($dir in @(@{ Dir = $plain; Label = 'the plain lock' }, @{ Dir = $pb; Label = 'the playbook lock' })) {
+    foreach ($dir in @(@{ Dir = $plain; Label = 'the plain lock' }, @{ Dir = $pb; Label = 'the playbook lock' }, @{ Dir = $noadv; Label = 'the no-advisor lock' }, @{ Dir = $pbnoadv; Label = 'the playbook no-advisor lock' })) {
         $r = Invoke-Composer -Workdir $dir.Dir -ComposerArgs @('audit', '--locked', '--no-interaction')
         if ($r.Exit -ne 0) {
             Write-Host "FAIL $($dir.Label) : composer audit --locked failed."
@@ -165,30 +185,35 @@ try {
     }
 
     # Patch each lock's content-hash back at the template's own composer.json
-    # (placeholder name and all) and write the four committed files. raw-vue
-    # shares raw's composer.json byte for byte, so it gets the same locks.
+    # (placeholder name and all) and write the eight committed files.
+    # raw-vue shares raw's composer.json byte for byte, so it gets the same
+    # locks.
     $phpCode = @'
 require $argv[1];
 use Waynestate\Sourdough\Generator\GeneratorSupport;
-[$templateComposer, $plainLock, $pbLock, $rawDir, $rawVueDir] = array_slice($argv, 2);
-foreach ([$plainLock => ["composer.lock"], $pbLock => ["composer.playbook.lock"]] as $src => $names) {
+[$templateComposer, $rawDir, $rawVueDir, $plainLock, $pbLock, $noadvLock, $pbNoadvLock] = array_slice($argv, 2);
+$map = [
+    $plainLock => "composer.lock",
+    $pbLock => "composer.playbook.lock",
+    $noadvLock => "composer.no-advisor.lock",
+    $pbNoadvLock => "composer.playbook.no-advisor.lock",
+];
+foreach ($map as $src => $name) {
     foreach ([$rawDir, $rawVueDir] as $dir) {
-        foreach ($names as $name) {
-            $dest = "$dir/$name";
-            file_put_contents($dest, (string) file_get_contents($src));
-            GeneratorSupport::refreshLockContentHash($dest, $templateComposer);
-            $lock = json_decode((string) file_get_contents($dest), true, 512, JSON_THROW_ON_ERROR);
-            echo "wrote $dest (", count($lock["packages"]), " + ", count($lock["packages-dev"] ?? []), " dev packages)\n";
-        }
+        $dest = "$dir/$name";
+        file_put_contents($dest, (string) file_get_contents($src));
+        GeneratorSupport::refreshLockContentHash($dest, $templateComposer);
+        $lock = json_decode((string) file_get_contents($dest), true, 512, JSON_THROW_ON_ERROR);
+        echo "wrote $dest (", count($lock["packages"]), " + ", count($lock["packages-dev"] ?? []), " dev packages)\n";
     }
 }
 '@
-    & php -r $phpCode 'vendor/autoload.php' 'templates/raw/composer.json' "$plain/composer.lock" "$pb/composer.lock" 'templates/raw' 'templates/raw-vue'
+    & php -r $phpCode 'vendor/autoload.php' 'templates/raw/composer.json' 'templates/raw' 'templates/raw-vue' "$plain/composer.lock" "$pb/composer.lock" "$noadv/composer.lock" "$pbnoadv/composer.lock"
     if ($LASTEXITCODE -ne 0) {
         throw 'finalize failed: the locks could not be patched and written'
     }
 
-    Write-Host 'ok refresh-template-locks: commit the four templates/*/composer*.lock files.'
+    Write-Host 'ok refresh-template-locks: commit the eight templates/*/composer*.lock files.'
 }
 finally {
     Remove-Item -Recurse -Force $scratch -ErrorAction SilentlyContinue

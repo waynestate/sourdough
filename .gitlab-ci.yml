@@ -242,12 +242,16 @@ refresh-template-locks:
     - |
       mkdir -p refresh-out
       cp templates/raw/composer.lock templates/raw/composer.playbook.lock \
-         templates/raw-vue/composer.lock templates/raw-vue/composer.playbook.lock refresh-out/
+         templates/raw/composer.no-advisor.lock templates/raw/composer.playbook.no-advisor.lock \
+         templates/raw-vue/composer.lock templates/raw-vue/composer.playbook.lock \
+         templates/raw-vue/composer.no-advisor.lock templates/raw-vue/composer.playbook.no-advisor.lock refresh-out/
       if git diff --exit-code --quiet -- templates/raw/composer.lock templates/raw/composer.playbook.lock \
-         templates/raw-vue/composer.lock templates/raw-vue/composer.playbook.lock; then
+         templates/raw/composer.no-advisor.lock templates/raw/composer.playbook.no-advisor.lock \
+         templates/raw-vue/composer.lock templates/raw-vue/composer.playbook.lock \
+         templates/raw-vue/composer.no-advisor.lock templates/raw-vue/composer.playbook.no-advisor.lock; then
         echo "ok the seeded locks are current"
       else
-        echo "FAIL the seeded locks changed; review refresh-out/ and commit the four files."
+        echo "FAIL the seeded locks changed; review refresh-out/ and commit the eight files."
         exit 1
       fi
   artifacts:
