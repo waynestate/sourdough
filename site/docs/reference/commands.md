@@ -99,7 +99,7 @@ The app name (from `--name`, from the plan, or from the basename of `<dir>`) mus
 Every plan, dry run or real, prints two lines under `Target:`:
 
 ```
-PHP:         PHP ^8.3, tested on 8.3, 8.4 and 8.5 (from waynestate/creed, refreshed 2026-10-29)
+PHP:         PHP ^8.3, tested on 8.3, 8.4, 8.5 and 8.6 (from waynestate/creed, refreshed 2026-12-07)
 Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security fixes until 2028-03-17
 ```
 

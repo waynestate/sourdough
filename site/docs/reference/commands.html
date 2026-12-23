@@ -221,7 +221,7 @@
 <p>The app name (from <code>--name</code>, from the plan, or from the basename of <code>&lt;dir&gt;</code>) must start with a letter or number and use only letters, numbers, spaces, dots, dashes and underscores, at most 63 characters; anything else is refused before anything is written.</p>
 <h3 id="php-floor-and-support-lines">PHP floor and support <span class="docs-heading-tail"><span>lines</span><a class="docs-heading-link" aria-label="Link to this section" href="#php-floor-and-support-lines">#</a></span></h3>
 <p>Every plan, dry run or real, prints two lines under <code>Target:</code>:</p>
-<pre tabindex="0"><code>PHP:         PHP ^8.3, tested on 8.3, 8.4 and 8.5 (from waynestate/creed, refreshed 2026-10-29)
+<pre tabindex="0"><code>PHP:         PHP ^8.3, tested on 8.3, 8.4, 8.5 and 8.6 (from waynestate/creed, refreshed 2026-12-07)
 Support:     supported, owned by Sourdough maintainers; Laravel 13 gets security fixes until 2028-03-17
 </code></pre>
 <p>The floor comes from CREED's policy at bake time; when the policy cannot be read, the first line ends <code>(pinned fallback: &lt;reason&gt;)</code> and the bake uses the pinned values. A shape that is deprecated also prints <code>Deprecated: The &lt;shape&gt; shape is deprecated since Sourdough &lt;x&gt; and is removed in &lt;y&gt;; move to &lt;shape&gt;. See &lt;page&gt;</code> to stderr; it never changes the exit code. With <code>--dry-run --json</code> the plan gains a <code>php</code> object and a <code>support</code> object with the same facts. See <a href="../guides/support.html">Support and sunset</a>.</p>
