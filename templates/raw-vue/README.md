@@ -108,7 +108,7 @@ or causes (`failOnDeprecation` in `phpunit.xml.dist`), so the CI matrix's
 newest PHP finds it before an upgrade does.
 
 The GitLab pipeline (`.gitlab-ci.yml`) carries the same checks: the Preflight
-components for PROCTOR, the test suite on PHP 8.3, 8.4 and 8.5,
+components for PROCTOR, the test suite on PHP 8.3, 8.4, 8.5 and 8.6,
 `composer audit`, one `composer-ci` job that runs `composer install`
 followed by `composer ci`, and a `frontend` job that installs from the lock
 file with `npm ci --ignore-scripts`, fails on a high or critical
@@ -163,7 +163,7 @@ credential goes in:
 
 **Nightly.** Create a pipeline schedule for the default branch (Build >
 Pipeline schedules, for example daily at 02:00). A scheduled run is the
-whole pipeline, the PHP 8.3, 8.4 and 8.5 test matrix included, so a
+whole pipeline, the PHP 8.3, 8.4, 8.5 and 8.6 test matrix included, so a
 deprecation that a new PHP patch brings fails a pipeline before your next
 push does. It costs nothing until you create it.
 

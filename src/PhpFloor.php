@@ -29,7 +29,7 @@ use Waynestate\Sourdough\Generator\ComposerSkeletonSource;
  * 3. The test matrix is every line from the floor up that is supported on
  *    the as-of date and has a Docker image in the policy (the image
  *    Preflight's php-test job pulls), capped at the Laravel major's maximum
- *    PHP for a Laravel shape and at DEFAULT_MAX (8.5) for the raw shapes.
+ *    PHP for a Laravel shape and at DEFAULT_MAX (8.6) for the raw shapes.
  *    A supported line above the cap is not required: it goes to the
  *    advisory list, which Preflight's php-test runs allowed to fail.
  *
@@ -49,7 +49,7 @@ final class PhpFloor
      *
      * @var list<string>
      */
-    public const FALLBACK_VERSIONS = ['8.3', '8.4', '8.5'];
+    public const FALLBACK_VERSIONS = ['8.3', '8.4', '8.5', '8.6'];
 
     /**
      * The highest PHP line the required test matrix carries for the raw
@@ -57,7 +57,7 @@ final class PhpFloor
      * line goes to the advisory list instead, where Preflight's php-test
      * runs it allowed to fail.
      */
-    public const DEFAULT_MAX = '8.5';
+    public const DEFAULT_MAX = '8.6';
 
     /**
      * How far past the policy's refreshed_on date the floor must still be
@@ -249,14 +249,14 @@ final class PhpFloor
         return $this->floor . '.0';
     }
 
-    /** The matrix as prose: "8.3, 8.4 and 8.5". */
+    /** The matrix as prose: "8.3, 8.4, 8.5 and 8.6". */
     public function prose(): string
     {
         return self::proseOf($this->versions);
     }
 
     /**
-     * A list of versions as prose: "8.3, 8.4 and 8.5", "8.4 and 8.5", "8.5".
+     * A list of versions as prose: "8.3, 8.4, 8.5 and 8.6", "8.4 and 8.5", "8.5".
      *
      * @param list<string> $versions
      */
@@ -270,7 +270,7 @@ final class PhpFloor
         return implode(', ', $versions) . ' and ' . $last;
     }
 
-    /** The matrix as a YAML flow list: ["8.3", "8.4", "8.5"]. */
+    /** The matrix as a YAML flow list: ["8.3", "8.4", "8.5", "8.6"]. */
     public function yamlList(): string
     {
         return self::yamlListOf($this->versions);

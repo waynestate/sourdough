@@ -11,7 +11,7 @@ include:
       image_prefix: "${IMAGE_PREFIX}"
   - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
-      php_versions: ["8.3", "8.4", "8.5"]
+      php_versions: ["8.3", "8.4", "8.5", "8.6"]
       test_command: vendor/bin/phpunit
       image_prefix: "${IMAGE_PREFIX}"
   - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0

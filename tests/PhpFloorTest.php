@@ -115,7 +115,7 @@ final class PhpFloorTest extends TestCase
 
         self::assertSame(PhpFloor::SOURCE_POLICY, $floor->source, (string) $floor->reason);
         self::assertSame('8.4', $floor->floor);
-        self::assertSame(['8.4', '8.5'], $floor->versions);
+        self::assertSame(['8.4', '8.5', '8.6'], $floor->versions);
         self::assertSame('^8.4', $floor->constraint());
         self::assertSame('8.4.0', $floor->platform());
         self::assertSame('2028-12-31', $floor->floorSecurityUntil);
@@ -125,12 +125,12 @@ final class PhpFloorTest extends TestCase
     {
         $data = $this->bundled();
         $major = ComposerSkeletonSource::laravelMajor();
-        // A newer PHP line with an image: the raw shapes test on it, the
-        // Laravel shapes stop at the major's maximum.
-        $data['components']['php']['versions']['8.6'] = [
+        // A newer PHP line with an image, above every cap: advisory only.
+        // The Laravel shapes additionally stop at the major's maximum.
+        $data['components']['php']['versions']['8.7'] = [
             'active_until' => '2028-12-31',
             'security_until' => '2030-12-31',
-            'images' => ['docker' => 'php:8.6-cli-trixie'],
+            'images' => ['docker' => 'php:8.7-cli-trixie'],
         ];
         $data['components']['laravel']['versions'][$major]['requires']['php'] = ['min' => '8.4', 'max' => '8.5'];
 
@@ -138,11 +138,11 @@ final class PhpFloorTest extends TestCase
         $laravel = PhpFloor::fromData($data, 'test', $major);
 
         self::assertSame('8.3', $raw->floor);
-        self::assertSame(['8.3', '8.4', '8.5'], $raw->versions, 'the raw shapes cap at 8.5');
-        self::assertSame(['8.6'], $raw->advisory, 'a newer line is advisory only');
+        self::assertSame(['8.3', '8.4', '8.5', '8.6'], $raw->versions, 'the raw shapes cap at 8.6');
+        self::assertSame(['8.7'], $raw->advisory, 'a newer line is advisory only');
         self::assertSame('8.4', $laravel->floor, 'raised to the Laravel major\'s minimum');
         self::assertSame(['8.4', '8.5'], $laravel->versions, 'capped at the Laravel major\'s maximum');
-        self::assertSame(['8.6'], $laravel->advisory, 'above the major\'s maximum 8.5');
+        self::assertSame(['8.6', '8.7'], $laravel->advisory, 'above the major\'s maximum 8.5');
         self::assertSame($major, $laravel->laravelMajor);
         self::assertNotNull($laravel->laravelSecurityUntil);
     }
@@ -152,7 +152,7 @@ final class PhpFloorTest extends TestCase
         $data = $this->bundled();
         unset($data['components']['php']['versions']['8.5']['images']);
 
-        self::assertSame(['8.3', '8.4'], PhpFloor::fromData($data, 'test')->versions);
+        self::assertSame(['8.3', '8.4', '8.6'], PhpFloor::fromData($data, 'test')->versions);
     }
 
     /**
@@ -185,13 +185,13 @@ final class PhpFloorTest extends TestCase
         self::assertSame([], $fallback->toArray()['advisory']);
 
         $data = $this->bundled();
-        $data['components']['php']['versions']['8.6'] = [
+        $data['components']['php']['versions']['8.7'] = [
             'active_until' => '2028-12-31',
             'security_until' => '2030-12-31',
-            'images' => ['docker' => 'php:8.6-cli-trixie'],
+            'images' => ['docker' => 'php:8.7-cli-trixie'],
         ];
 
-        self::assertSame(['8.6'], PhpFloor::fromData($data, 'test')->toArray()['advisory']);
+        self::assertSame(['8.7'], PhpFloor::fromData($data, 'test')->toArray()['advisory']);
     }
 
     /**
@@ -203,20 +203,20 @@ final class PhpFloorTest extends TestCase
     public function testApplyPhpFloorReplacesAnExistingAdvisoryLineAndWritesNothingWhenEmpty(): void
     {
         $data = $this->bundled();
-        $data['components']['php']['versions']['8.6'] = [
+        $data['components']['php']['versions']['8.7'] = [
             'active_until' => '2028-12-31',
             'security_until' => '2030-12-31',
-            'images' => ['docker' => 'php:8.6-cli-trixie'],
+            'images' => ['docker' => 'php:8.7-cli-trixie'],
         ];
         $floor = PhpFloor::fromData($data, 'test');
-        self::assertSame(['8.6'], $floor->advisory);
+        self::assertSame(['8.7'], $floor->advisory);
 
         $dir = $this->makeTempDir();
         $ci = implode("\n", [
             'include:',
             '  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@fb73b538f3980292119b5b306ff64383d760a214 # 0.9.0',
             '    inputs:',
-            '      php_versions: ["8.3", "8.4", "8.5"]',
+            '      php_versions: ["8.3", "8.4", "8.5", "8.6"]',
             '      php_advisory_version: "8.9"',
             '      test_command: vendor/bin/phpunit',
             '',
@@ -227,7 +227,7 @@ final class PhpFloorTest extends TestCase
         (new GeneratorSupport())->applyPhpFloor($dir, $floor);
         $updated = (string) file_get_contents($path);
         self::assertStringContainsString(
-            "      php_versions: [\"8.3\", \"8.4\", \"8.5\"]\n      php_advisory_version: \"8.6\"\n      test_command: vendor/bin/phpunit",
+            "      php_versions: [\"8.3\", \"8.4\", \"8.5\", \"8.6\"]\n      php_advisory_version: \"8.7\"\n      test_command: vendor/bin/phpunit",
             $updated,
         );
         self::assertStringNotContainsString('8.9', $updated);
@@ -290,49 +290,50 @@ final class PhpFloorTest extends TestCase
             self::assertSame('8.4.0', $composer['config']['platform']['php'], "$shape config.platform.php");
 
             $ci = (string) file_get_contents($target . '/.gitlab-ci.yml');
-            self::assertStringContainsString('php_versions: ["8.4", "8.5"]', $ci, "$shape CI matrix");
+            self::assertStringContainsString('php_versions: ["8.4", "8.5", "8.6"]', $ci, "$shape CI matrix");
             self::assertStringNotContainsString('"8.3"', $ci, "$shape CI matrix");
             if ($laravel) {
                 self::assertStringContainsString('My Cool App requires PHP ^8.4, so the test matrix starts at 8.4.', $ci, "$shape CI comment");
             } else {
-                self::assertStringContainsString('the test suite on PHP 8.4 and 8.5', (string) file_get_contents($target . '/README.md'), "$shape README");
+                self::assertStringContainsString('the test suite on PHP 8.4, 8.5 and 8.6', (string) file_get_contents($target . '/README.md'), "$shape README");
             }
         }
     }
 
     /**
-     * A supported line above the cap (CREED 0.1.14's 8.6) is not required
-     * of the app: the matrix stops at 8.5 and the line goes to Preflight
-     * php-test's php_advisory_version input, allowed to fail (D-2).
+     * A supported line above the cap is not required of the app: the matrix
+     * stops at the cap and the line goes to Preflight php-test's
+     * php_advisory_version input, allowed to fail (D-2). The policy's newest
+     * line (8.6) is inside the cap now, so the test adds a synthetic 8.7.
      */
     public function testARawBakeKeepsANewerLineOutOfTheRequiredMatrix(): void
     {
         $data = $this->bundled();
         // A newer PHP line with an image: supported, so it is tested, but
         // above every cap, so it is advisory only.
-        $data['components']['php']['versions']['8.6'] = [
+        $data['components']['php']['versions']['8.7'] = [
             'active_until' => '2028-12-31',
             'security_until' => '2030-12-31',
-            'images' => ['docker' => 'php:8.6-cli-trixie'],
+            'images' => ['docker' => 'php:8.7-cli-trixie'],
         ];
         putenv(PhpFloor::ENV_POLICY . '=' . $this->writePolicy($data));
 
         $rawTarget = $this->makeTempDir();
         (new RawGenerator())->generate($rawTarget, 'My Cool App', [], PlaybookMode::Suggest);
         $ci = (string) file_get_contents($rawTarget . '/.gitlab-ci.yml');
-        self::assertStringContainsString('php_versions: ["8.3", "8.4", "8.5"]', $ci);
-        self::assertStringContainsString('php_advisory_version: "8.6"', $ci);
+        self::assertStringContainsString('php_versions: ["8.3", "8.4", "8.5", "8.6"]', $ci);
+        self::assertStringContainsString('php_advisory_version: "8.7"', $ci);
         // The whole php_versions line is the capped list: no newer line in it.
-        self::assertMatchesRegularExpression('/^ *php_versions: \["8\.3", "8\.4", "8\.5"\]$/m', $ci, 'no newer line inside the php_versions list');
+        self::assertMatchesRegularExpression('/^ *php_versions: \["8\.3", "8\.4", "8\.5", "8\.6"\]$/m', $ci, 'no newer line inside the php_versions list');
 
         $skeleton = new FixtureSkeletonSource(__DIR__ . '/fixtures/laravel-skeleton');
         $laravelTarget = $this->makeTempDir();
         (new LaravelBladeGenerator($skeleton))->generate($laravelTarget, 'My Cool App', [], PlaybookMode::Suggest);
         $ci = (string) file_get_contents($laravelTarget . '/.gitlab-ci.yml');
-        self::assertStringContainsString('php_versions: ["8.3", "8.4", "8.5"]', $ci);
-        self::assertStringContainsString('php_advisory_version: "8.6"', $ci);
+        self::assertStringContainsString('php_versions: ["8.3", "8.4", "8.5", "8.6"]', $ci);
+        self::assertStringContainsString('php_advisory_version: "8.7"', $ci);
         // The whole php_versions line is the capped list: no newer line in it.
-        self::assertMatchesRegularExpression('/^ *php_versions: \["8\.3", "8\.4", "8\.5"\]$/m', $ci, 'no newer line inside the php_versions list');
+        self::assertMatchesRegularExpression('/^ *php_versions: \["8\.3", "8\.4", "8\.5", "8\.6"\]$/m', $ci, 'no newer line inside the php_versions list');
     }
 
     public function testTheBundledPolicyBakesTheTemplateAsWritten(): void
@@ -345,7 +346,7 @@ final class PhpFloorTest extends TestCase
             self::assertSame('^8.3', $composer['require']['php'], $shape);
             self::assertSame('8.3.0', $composer['config']['platform']['php'], $shape);
             $ci = (string) file_get_contents($target . '/.gitlab-ci.yml');
-            self::assertStringContainsString('php_versions: ["8.3", "8.4", "8.5"]', $ci, $shape);
+            self::assertStringContainsString('php_versions: ["8.3", "8.4", "8.5", "8.6"]', $ci, $shape);
             self::assertStringNotContainsString('php_advisory_version', $ci, $shape);
         }
     }
@@ -366,10 +367,7 @@ final class PhpFloorTest extends TestCase
 
     /**
      * The Docker base and the Sail runtime stay pinned (by digest, moved by
-     * Renovate), but they must be a line the policy's matrix tests. The Docker
-     * base may also be PHP 8.6, the stack's current PHP, which the policy
-     * matrix does not list yet; remove that exception when the bundled policy
-     * adds 8.6.
+     * Renovate), but they must be a line the policy's matrix tests.
      */
     public function testTheDockerBaseAndSailRuntimeAreOnThePolicyMatrix(): void
     {
@@ -380,8 +378,8 @@ final class PhpFloorTest extends TestCase
         foreach ($matches[1] as $line) {
             self::assertContains(
                 $line,
-                array_merge($versions, ['8.6']),
-                'the Docker base PHP ' . $line . ' (the policy matrix, or 8.6, the stack\'s current PHP by D-198, until the policy lists it)',
+                $versions,
+                'the Docker base PHP ' . $line . ' (the policy matrix)',
             );
         }
 

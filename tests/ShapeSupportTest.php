@@ -109,7 +109,7 @@ final class ShapeSupportTest extends TestCase
 
             $data = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
             self::assertSame('^8.3', $data['php']['constraint'], $permutation->value);
-            self::assertSame(['8.3', '8.4', '8.5'], $data['php']['versions'], $permutation->value);
+            self::assertSame(['8.3', '8.4', '8.5', '8.6'], $data['php']['versions'], $permutation->value);
             self::assertSame(PhpFloor::SOURCE_POLICY, $data['php']['source'], $permutation->value);
             self::assertSame($permutation->value, $data['support']['shape']);
             self::assertSame('Sourdough maintainers', $data['support']['owner']);
@@ -127,7 +127,7 @@ final class ShapeSupportTest extends TestCase
         $tester->execute(['dir' => sys_get_temp_dir() . '/sourdough-shape-support-text', '--dry-run' => true, '--inertia' => true, '--no-playbook' => true]);
 
         $display = $tester->getDisplay();
-        self::assertMatchesRegularExpression('/PHP: +PHP \^8\.3, tested on 8\.3, 8\.4 and 8\.5 \(from waynestate\/creed, refreshed \d{4}-\d{2}-\d{2}\)/', $display);
+        self::assertMatchesRegularExpression('/PHP: +PHP \^8\.3, tested on 8\.3, 8\.4, 8\.5 and 8\.6 \(from waynestate\/creed, refreshed \d{4}-\d{2}-\d{2}\)/', $display);
         self::assertMatchesRegularExpression('/Support: +supported, owned by Sourdough maintainers; Laravel \d+ gets security fixes until \d{4}-\d{2}-\d{2}/', $display);
     }
 

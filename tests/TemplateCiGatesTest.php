@@ -70,7 +70,7 @@ final class TemplateCiGatesTest extends TestCase
     /**
      * A pipeline schedule is the generated app's nightly run: the workflow
      * ends in `when: always`, so a schedule reruns the whole pipeline, the
-     * PHP 8.3, 8.4 and 8.5 test matrix included (BEST_PRACTICES 4.13). Since
+     * PHP 8.3, 8.4, 8.5 and 8.6 test matrix included (BEST_PRACTICES 4.13). Since
      * D-177 the workflow skips the merge request pipeline too, and nothing
      * else.
      */
